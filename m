@@ -1,126 +1,93 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D3B2B606A68A
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 08:55:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ZknZ2Jj7
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F92D606A685
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 09:01:35 +0000 (UTC)
 Received: by kanga.kvack.org (Postfix)
-	id D6C6D6B05B6; Thu, 31 Dec 2026 03:55:42 -0500 (EST)
+	id 90B5F6B05B0; Thu, 31 Dec 2026 04:01:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id D1BA56B05B7; Thu, 31 Dec 2026 03:55:42 -0500 (EST)
+	id 8BB6D6B05B2; Thu, 31 Dec 2026 04:01:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id C0B0B6B05B8; Thu, 31 Dec 2026 03:55:42 -0500 (EST)
+	id 7D2A96B05B8; Thu, 31 Dec 2026 04:01:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 8A2426B05B6
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:55:42 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 092F512020A
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 08:55:42 +0000 (UTC)
-X-FDA: 85603670124.04.83AF4D1
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	by imf04.hostedemail.com (Postfix) with ESMTP id 225E840008
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 08:55:39 +0000 (UTC)
-Authentication-Results: imf04.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=ZknZ2Jj7;
-	spf=pass (imf04.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.42 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
+	by kanga.kvack.org (Postfix) with ESMTP id 5B4596B05B0
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 04:01:34 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 162CC120D23
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 09:01:33 +0000 (UTC)
+X-FDA: 85603684866.09.FEA7C85
+Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
+	by imf20.hostedemail.com (Postfix) with ESMTP id 67B8C1C0004
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 09:01:31 +0000 (UTC)
+Authentication-Results: imf20.hostedemail.com;
+	dkim=none;
+	spf=pass (imf20.hostedemail.com: domain of 36hk2awkbAFcHNO9zAA3GzEE72.5DD5A3JH3G1DCI3CI.1DB@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 74.125.231.75 as permitted sender) smtp.mailfrom=36hk2awkbAFcHNO9zAA3GzEE72.5DD5A3JH3G1DCI3CI.1DB@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none)
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798707340;
-	b=4vPKeL7/yHVOHNwPZNcXj8FJiIpO+1VHywN//FU3IIE23Eqg06jwOgRsEJ5Iw4/8UQm2W1
-	PjFtjz06l+kaLVOJhtkVuh5OMB2UWI311VrTU6T9wP+gAuVp065beExT+48pfudiRJEMZH
-	OcfB7mFTfMQiyImMqMI+SWsFNf4KWFQ=
+	t=1798707691;
+	b=tYODo2ooNV183M3NawsONqZE59DcHfTJo/7PhJXMmpVbz8+rAC1xgxBY5kMXH+yfj+KlDM
+	dhPpohh+26UrvTihDDq8Dz2pt7DBAMScHolT5wOOicY7Hx7jD2G8xHlEfd5ueqsRzf37f2
+	Nz3lL7rwujxICzcVvhWJfF+Zqtq+y+g=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798707340;
+	s=arc-20220608; t=1798707691;
 	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=vnW9lF1G+6TQwxNGiUZNG4jlKIgogNLp+36D05xVrUE=;
-	b=gOX/h9W3RLZeo9PaqZRuqh1eB4FCfGIzB42Ji5bigtVkxMennK4qSB2PBeguFVn+5j3WyA
-	pDQuLNo/qR6f8AOdIw9JwSI0L4H8XgYIQjcpdLQAJKsVn+Nld1yqmytm0z9ti6wVmG92Wi
-	iUIANMXII/PSny1XsBX5AOxnAb2aRtg=
+	 message-id:message-id:to:to:cc:mime-version:mime-version:
+	 content-type:content-type:content-transfer-encoding:in-reply-to:
+	 references; bh=LSQ/pNjqbtGYh1XCV0Ff/K8rLigJQsCQxPJbfRY/DNk=;
+	b=qO6ewoqx83lGLJtztVyL8F4JRi28stSurHFeh4h3DYTW0bsFHrcP63tuEdNrTWbY7Snlh1
+	QGRUeAT1qlcT0tQmsVad0QeN1LYVJWYMUMLKW4TLJm6eoAVCqSrb+8aPQyZOL53eleYhni
+	m4skJdNJJz+7K7q8+ASeoaf3ecibMHo=
 ARC-Authentication-Results: i=1;
-	imf04.hostedemail.com;
-	dkim=pass header.d=suse.com header.s=google header.b=ZknZ2Jj7;
-	spf=pass (imf04.hostedemail.com: domain of mhocko@suse.com designates 209.85.221.42 as permitted sender) smtp.mailfrom=mhocko@suse.com;
-	dmarc=pass (policy=quarantine) header.from=suse.com
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso6970112f8f.1
-        for <linux-mm@kvack.org>; Thu, 31 Dec 2026 00:55:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798707339; x=1799312139; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vnW9lF1G+6TQwxNGiUZNG4jlKIgogNLp+36D05xVrUE=;
-        b=ZknZ2Jj7z0YFXt5e6mrFZTCEp5yIO7R/4muFJfUpLAphYXd5f3DWiuoCBFbO/PIqEJ
-         F6wgQtLka5WYutuaAWq1UNDIdLwIIYKMX8uJbm84EREGEDjuE74aFo7s5pUrMscsvPqM
-         os42NodHCx9SwvP2ZdpAdkL8ya7DyIhJOx/D9yraOpy2wHHOwnlq1D0WDrsVwpXfrR10
-         6weAbk+g5CfTuPCUMFX1/jxlR2n+Tkuhy4feYenZF3BkHEprPswgyTyGwoR8vmtkqbNI
-         SOgD6Un8uJtEEFceEvvrfUvQOEC4Hrk6Ko1z0JBxEHcklzfR7jJw1PE+asZlgcMUEf2w
-         vaPg==
+	imf20.hostedemail.com;
+	dkim=none;
+	spf=pass (imf20.hostedemail.com: domain of 36hk2awkbAFcHNO9zAA3GzEE72.5DD5A3JH3G1DCI3CI.1DB@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 74.125.231.75 as permitted sender) smtp.mailfrom=36hk2awkbAFcHNO9zAA3GzEE72.5DD5A3JH3G1DCI3CI.1DB@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none)
+Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-531a20046f5so344113fac.1
+        for <linux-mm@kvack.org>; Thu, 31 Dec 2026 01:01:31 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798707339; x=1799312139;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798707690; x=1799312490;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vnW9lF1G+6TQwxNGiUZNG4jlKIgogNLp+36D05xVrUE=;
-        b=TARjQgq9RusEhrMqaYW+2XSjEaVCr/nE47gpQXj7YAvvBuoewHYSy42vsJHVbGDnQl
-         oOINjeSHrd01a5qb1378DKWPU9iC/HFGDLa1w9daTPIUr8vs2naLrsKjQnOk9bAi+QGU
-         1EMOeVQw5Fvo6Mqy3YSyWA8FX2V+Z1r13jsWJfUuvT7Ux1nomm9MoqM9mjHn10vsdDyB
-         BH2OV2N97wWbM7DrrV9MBINk6PMYIaN94bRZ+B7knOl5cRpQEDSFmnbH7JGK7VmIn4Zl
-         dcoi4jO4aFps7c0HN/0y8pniOpgtH3mz5a8aWwHqksCIjUYPW4lpoEpSR2IyWWq9yvvj
-         eVUw==
-X-Gm-Message-State: AB4q+uFL6CZ5749YfZZUakcnCmgtTT5lNoCEuC0JC79kCxvP2lKnu6zO
-	TEGUkIzFMPi5up9ud8R2AWtcH+ISH47OloVzUqYM/+hjLRgHOsRmBRiGHHmT2FElKII=
-X-Gm-Gg: AZFdTZc2SuN68CUfj3VbGJeQPsmV3PDibdWvm+YY5bSnGm8Q8hbPM8wJICGQmwBqf41
-	yJnND76U21ZedqXj09NK7i0W6ylIR0YZf/ExYhmvE1UfmspASSC6YKkj95SyM3q4uF+LvJAJgro
-	qywQI3HnyF+2k49CjB+M6ryGA98TtE3eQbtEIEBaERSYNXhK3qrZ8XgAzff5NQ5NB9hfN6tuFzq
-	i7vQky1RPkNsDFsthQgGf77WL7kWQQ2Dx4u+siWltjCZuUVhB2EjKgXJQP3IVgRsuzpz1UCNmz1
-	4DNxrsXexJblJcXouU43flwXAVDH/cATtML6XG2adAG3QEU+EqmpxPV/muNg6+gP8tWonHZfHOi
-	bi7Af9O+OHTSa8CjhnAuuBWz09eePmkN8RqSea0w7nxypNm9cmXtyk6Uwj2qNb1EWlQ7dS3zbBt
-	WepvEoeDTgqM9UlnH25kWaEryMZdUK7kLwCua137uXsjlDBdgvRQzS+P9IDcpbuMeGXqjF6z5vz
-	TgNK8MMoNpxgtR7El8Ki/ab3MOFkPHOarnMUL+6tk8J6xraBLsxvOEA88Y3Gvk1Jq6rFu8/QQsA
-	iuA5r8Y/6FhIpLc0Ugz9ziCGOFHufkKpzdlThaCVmpp20tfLnObxiBJTSy87Rg==
-X-Received: by 2002:a05:6000:420d:b0:4f1:5e0a:4abe with SMTP id ffacd0b85a97d-4f15e0a4d33mr28522106f8f.2.1798707338840;
-        Thu, 31 Dec 2026 00:55:38 -0800 (PST)
-Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm77058514f8f.44.2026.12.31.00.55.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:55:38 -0800 (PST)
-Date: Thu, 31 Dec 2026 09:55:37 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Robert Kolchmeyer <rkolchmeyer@google.com>,
-	Roman Gushchin <roman@kernel.org>
-Subject: Re: [PATCH 4/4] mm/memcontrol: scale the memory.high delay cap with
- the charge size
-Message-ID: <azYYiYTyPLCPGQgn@tiehlicka>
-References: <e0a356c2f0bc4db08483e21f4409601e.0@linux-foundation.org>
- <e0a356c2f0bc4db08483e21f4409601e.4@linux-foundation.org>
+        bh=LSQ/pNjqbtGYh1XCV0Ff/K8rLigJQsCQxPJbfRY/DNk=;
+        b=NknUAVgykHbI1/5NLQMQOmoDIiZnlKJv/3E/imFg7PTenlOrtbgc3D5AA+aLulO7Hm
+         Iom75NuVzECIXgcIETSNYbkYXJYiJH7f/8pml3LiodSlK6NoA55S3Fg5AImlj7/EVjSG
+         RMOmg73DwUOPBdvdXQX5g+0K9bAseie4FjWjx7LLru28/9I+/XO381cu1u9dQ207st+N
+         2ep76GnAu14UTdNHOCxtcMZ86IYCCV9goH3SDkmNYwDdncWhQzvhxA8jyr+/oD41zRr4
+         eEpcky6sdbmg3hbhj/f6mULhK3hvNwOxTWPLYBUo5mKz0VxXKQPzlhtrsK7TvMHQGdq8
+         jTog==
+X-Forwarded-Encrypted: i=1; AL+hErG+5gHMW5Uaf4MxS/l6/P/cNDa+HxHsW8pvhBAR5UaGt//++tIvIhPvKZPffHHKv75rU33qM/txMQ==@kvack.org
+X-Gm-Message-State: AB4q+uEA9h6xSHVx+oQe3QGJG4MsBOdIQBQxqH3z2T+wFrLXOO/Vj0JM
+	5d7z8mzU9Fcnkjlc7i7ciEF3xiBF/MawvkNFl7Fht0Q7pB6Ch7xclxl0uhJfDIjfOXM+QHhqQED
+	MmDGtxzKztXmJ3VmnmWoSjQ0Ned0q9x8UWftsv1KYVR8/FX+NXFsprBb90N0=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e0a356c2f0bc4db08483e21f4409601e.4@linux-foundation.org>
+X-Received: by 2002:a05:6808:660c:b0:599:db03:f533 with SMTP id
+ 5614622812f47-599db03f820mr253591b6e.15.1798707690444; Thu, 31 Dec 2026
+ 01:01:30 -0800 (PST)
+Date: Thu, 31 Dec 2026 01:01:30 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b3619ea.2d87765f.1a89df.0022.GAE@google.com>
+Subject: [syzbot] [mm?] KMSAN: uninit-value in sw842_decompress (3)
+From: syzbot <syzbot+c57728cc946747c9f5fd@syzkaller.appspotmail.com>
+To: davem@davemloft.net, haren@us.ibm.com, herbert@gondor.apana.org.au, 
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+X-Stat-Signature: 73uyoohds5jfqg5e6h7bxw6by8ggz8wy
 X-Rspam-User:
-X-Rspamd-Queue-Id: 225E840008
-X-Rspamd-Server: rspam03
-X-Stat-Signature: 6fqrz3ztwax99j8pmf7y5n3xy3ip5d9o
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798707339-239011
-X-HE-Meta: U2FsdGVkX19rxxclhRukUOR1krpI2trLWRTXbLfNtkb6HXC9Ftk6HZBLYRB+Sdt0I16LvrlWzpMsHqxVOGe+e4mCYO31MtB0rsyNV0DNu7ZmrkyyHNDookcy2yzKbapr0FhCcNhoo+0Cda1a3+vFQoN1ocTV/eN4DZEiDoEciHM9dxEc4JuGZFpX5E5vBCZvpTw8ElS5MFaAvGt3gm08ccjxtPAyYF4rrKRRCu6iJ5i2jtVKBm6bExgPUvKMiq99J/wm6EVc2xnvv6JWr7XhcyrcFYpXlo7Kr/639y4edNsWKFit8aBG4uvindZVmZ3/atMm0u+OeOjzzafDDSFC0hWWGlg0S0Xa0wHSQ6woPogZnnK+/V2SoLLWK5rf+PG9HzwcVW0pt6xoKlZvmm3b5AZAJ/WG+nYvK4MUcIU32dS541oQplC724a8vpDjtfZWfaOdXX8PoNKQ9iIXcw7eaw6fx4vYegt8UAQg3EIwnv+zDXseILlb6wI+xSG1wifvyA+e3UuXFlCGTKYj54KrtY/m8lLIQvcNJIxlJzbfXCvQ2Nhm6aKSG1rt282z/FLT08p2j8dcQoqzGJB+n+2L3GRIg/owaqYjutcKLKN9a276N6MV+2OOJnofmCeRHjtQS2V/xe2gEONAsc8HeNj9LIQ8vzZ6MoFRmawqV8iODRB0ClfAWjUzYTvRv1Ikj+gttFWHon9DBSHy8YNQ5cydND5RWt3+AINwvmprYRcw8HFBu1ISgiPd9v2sOUwA/ZQW17UrpIT9rAMjb/9Tjs2XlwKXpie1dLXTAt2fPKd2H49AeQXScZrXLJxYmOQ9xX9NoFoOMTJ5dfmYigO911I6QrcOhFWHi3jOmR55MLespGg4hSCwLZlgHUpOl8TaSA5gYdnM/tqrXsY1FigR8vBCICeq3gX1uzznvDo+ht+0we4o+g8PZn2siifjbosuXJSfUrznQIPD97W2bMw/xUc
- Yft/Tqie
- /YhUmC/g+faiZmbeeF6tFZiiVGAVWQRHpQW+MLSyd2F8ubTKAtkrV9oST9QKfTMr3ZwnmE6Q/df1r2Q6ToBib6B2QZkcoJTaJerJ5nS5aGduI341JXoULWtSX3F6olADpqxUEJXwjP63yV/RNU51TGRl4OqUp2C4cDwqpQEmIzfIdmWiWoMFtx5iHAJ27Ne1Z8CnTRhML17npMhoWDTV+TSPWI0AtSSVD1xgatyliWEomNVVPXzojrOlN9+dDySBt37sJnRQjUN5ytljoTcyBq+vC/QeV6ONkypbilibZj6yzk90DNrBAu5vsDqmEf82zPGfALFXqH6twbBf/WNR3vlJNKvqblbkt8f9dXFargU1xrGDVpy3UczXEVvJ3FlQqJcaVoXUn/dhdFIkfEQrX1/mALY9rB/c5fd2KV0hiNxEJQ2l00tr1OQJTV9fwuhdTbBrzWIukX5UiQn6WC+pCwWBHw+bk6vP6tnrirb0lUfv08vQbwCZ5UvTpTs1lYPQ3Q8pRgnhVrCk00rU5pEptfPkNlOBYgDeGyL+SHw+ygp2Dq6KwXoEpMaY0jYPgEJouyHlTZBB4JjKlvYh9oJWVNCqauqD3Sd2oFPk+WlOs1AuTloQV0Xds8uI7YFn2hKzeYFtBL4lOTxpkKEpadbxFnqliIjM+vCfPWcPbYFTB4Ac6EA4e3lJuPuC2Zg8OcwSf9ks/ccOXuCcspeCYMb6cUCEEnyLcARYME6AtaL7HIvgfLuG9doPzFywUL/OLFeOkd5s5IxjlJpY6zngdHt3Ki83Fimk4NRv6w1M7c+5kn6uLDZI=
+X-Rspamd-Queue-Id: 67B8C1C0004
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,FROM_LOCAL_HEX,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798707691-533135
+X-HE-Meta: U2FsdGVkX18Qh875YoReBQWCs1aK+lAlWq6IbZvM4hNqIoIcBifk6ib1V65r+asSJbyLszz+8dB8L482nPxiWnUIpXewggnb6GHdIWMNR1MNhJMiB+ukmpyOgT72XBSDgppnCw8r4hcfhk+CrF+SKccJ+wHLBhXsQL+7RiLQUpE6WhOcNECe1U8VRXMD+kKtSoNHQaKld5ZJaql6Qx0XqbAXWIqGzhqgwp6X5UL9nqUf6VyGoWQl9mI/42pPCnPK+wmU+lMUvIHrGx8EVF/tW4CrfuzQ942eTCud+bVnp3F48SacODa/TXh/D9GKHBhlp+3bcpB0iZJawkFv314Bxr/fld3j6uQS1AtaiQIYwOmZU1sBzp7bqbv6KZfoyDrzj2z8ctuzm3kKSEI1ckgiInMFrHtlsLimn7S2uW7hcGjzpzfl5f59zHyEzzsVlRcKgxtjvtPmKOaWU6UXMAwNayCdE6f8NDOYZAbleVdupnNc7pJIeEKO0yOjH9PirylN53QJzQP+QPku6otrLcKlKECG/uHLKj8eCOBLzVYEjcmcRB+BzmkygmCZeruNmxciktjGEWdpxRbA5kVXjzDHzmvO5hNOr/CEC+H3Jvwk6lxxwX0EvZ6uudRmXrEwdeMxLxEqD2sWhDo3qJ28r9Z0YBbhvC+iA83oA/HRsaQeiNrmnxb6ITDA8FQJZ+Tn7UGenLrUDRn++WBOv9jRidSgD3VQ1ULzJeu138/rh9s9cMqZvXrI4QejIBjRIdsmADYG6kYS0ag/iGMfrB7GozluPdNALE6r+dDIkkyqiwNTwLfSxDe3vbYV/j8GdF2ClGuGqJi3AiwO+ckgwTtR6KJRsURdPmutDRpH7FKtyYl86z0Y3puA0NAs7iV6pi2r4cfFBLhAGlNGum3cI0Fmxxi0pACNhWSfVoYeyMB+cFVjnJ1a5Nu6hO4YTzVZLdeK33g/sLYRrXr3R/M7p16N5WZ
+ IZ7pZzrx
+ bYpfGj9RKE2JOtkFwKxFX8NYy4IarFW8LasxRDMy+2nmCoIFZScmixhlhtx/seCafCs9b0uM2AqstwKA4ZBiwoz2d5QV92K0GKSFGDHdWQe6rsPGudTZ64siw2rQl1VQz3XVpPzYgVHJbhXjAolenTJE+BSYVHJp8Pc3P+2jP07KFhKWbUok7pACHVxgZxXRdb35qyTJPSnVbvjfSTLHWkUmugs8hMOf+LEoGYUxge6lOyZYoeYt+SV7hLEK+V9fAjmXzjWryIM5+ika+/mWCJUUGfhIZlFfs2iP/6BeVT517O2faBkm54llYT9e+yPVix9FO2KGlg1xj7SvjHGyT6IV+QXBc3YQAlLx1TaggEwZ8xcdaQ/YBnKKV35yGEiQBkFVZ8SQXn15zUAPu7fiEmlJh/9pn5fqhEQ9gF2XEJRmTxb4GSbmu1clYVxf4hrp3bCjq1III1EpY7X6brfc4YH1gtuDQP6UKZH4TqhFEL6Mnv5JBvX0s1ObpmY2Rf+Zut7yNcgniQfPQrIM7EYY/74erj0pK5NCHjlgHthI6tC9SHIqd2RwLSqaNPjIuuAyjTk9/1hcVSUoBE81AIIic1hfe15jFxjBl+cVmzhXclC1+JOhK+BYw1G4et79PoUWiryvuhAo5wBm9FYDZ7JfYyhYWVlLeh9MH/gt4ocd8gEHeh009Wa3MHpNTuxkBvVH+h40hgYScvzMkAnrJcR8kHgbV2aq4h2ZN5uFh9UyEv4dbxb4SYcS420A/ym/g9rgw/bSTprjFGiVrRy367PcQRHl2lWg3johYGxO1Qfrdb79HwTWeTPSKJpSt/SQMiWxlgVMl+gbT7dxYpJSb6aDLludQFXUAdf4QzvmTbHm7d5jCRGlkhOkpzyF6mDy9HPTJmpMdPDQ/RnfYzo0yaDlyha4g7pG01VHsI7DG/uFp0/5SpLGYujgG1kEPOVGNFP1WxFhzOI2aQyfJOkjHYvplcAs6KH0u
+ 2n5hqnN8
+ y1Wd4/8en8U5W+WWHhd7W7BdFOY7YOxeRSMFBWhGX65zhPdqUrnFtRlOpF/7zu004la11cScdCDIEEclSnSnNbSXCwoNSXzw7X42FH8nvA9/nFcMtx8nA1s3qh/riGvz6kWm8013QVpkrzeaxAp9jheAtAyro3kPiLw+4VKYBA92TDs/cuWL6JhGpsMi+CPraL7iHka+ekozlOPNmd5/a6gvLm6Fzg2x8Ji22obhGg6Dtep38k6YigZgoFM0nA4DEfHuqvm/je/OeW0PT4/xzCnbKtmr6Jg/3GzI8kvzcyKoMgTblqSZ+VpuDE3Y1mf6A0O+lrVsxB6DPHmMvGgIwnl2eg9bvimv0i3r/crTp798ZUVKRUh7Lh57SVSR/YwJ4t9I7ZCtrP6/h6rGt7f5N3RbqZ4nMnjls7zTIyrAUr/mwpUJpwfsE50TQQdlDn1aD7iYjRRRT0guC0w2Z2NDRBXjmVOe+M0kuBalmrr9zMh3VdyrWbex44InAyuVjuBcQMyH15YUDftu69tyyO4n048GP/HMFyU8JLHJRnarq6s4PL0RtgYTy+HLm6Uka23yX4gZgbf/MaAugyTzPdUb+pNYAoXxqFfAYc7AwsXZ6IXG8gX/TDuu9rSciyyjgGv2hTyGnukL2zVQT7+fl4Xa2Q==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -129,92 +96,140 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Shakeel is working on some changes in the high limit reclaim IIRC, so I
-will defer to him here.
+Hello,
 
-On Wed 30-12-26 17:38:31, Andrew Morton wrote:
-> On a 64K kernel a task faulting in 16MB of anonymous memory took 45
-> seconds with four-page charge batches, up from eight seconds with 64-page
-> batches.  The cgroup had memory.high=8M, memory.max=50M and no swap.  With
-> memory.high=max both runs took about 13ms.
-> 
-> calculate_high_delay() scales the delay by the number of pages charged,
-> but the two-second cap applies to each sleep.  Once the task is far enough
-> over memory.high, it can sleep for two seconds every four pages instead of
-> every 64 pages.  The task can return to userspace and be throttled after
-> each fault that refills the stock.
-> 
-> Scale the cap in proportion to the number of pages charged, up to the
-> existing two seconds for 64 pages.  Use a full stock batch as the minimum
-> when the charge succeeds only after retrying with the exact page count. 
-> This preserves the existing cap on 4K kernels.
-> 
-> This also applies to the combined memory.high and memory.swap.high delay. 
-> It leaves the threshold for skipping short sleeps alone.
-> 
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Michal Hocko <mhocko@kernel.org>
-> Cc: Johannes Weiner <hannes@cmpxchg.org>
-> Cc: Roman Gushchin <roman.gushchin@linux.dev>
-> Cc: Shakeel Butt <shakeel.butt@linux.dev>
-> Cc: Muchun Song <muchun.song@linux.dev>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Robert Kolchmeyer <rkolchmeyer@google.com>
-> Cc: Roman Gushchin <roman@kernel.org>
-> ---
-> Testing on 72-CPU emulated arm64 with 64K pages:
-> The intermediate kernel differed from the complete kernel only by
-> this patch.  With memory.high=8M, memory.max=50M, swap.max=0 and
-> 16 MiB of anonymous faults, elapsed time was 39,256 ms before
-> this patch and 3,928 ms after it.  The longest fault fell from
-> 2016 ms to 133 ms; these were single uninstrumented runs.
-> With memory.high and memory.swap.high active, elapsed time fell
-> from 133,448 ms to 8,863 ms.  The 9 MiB modest-overage test was
-> 235 ms on both kernels.  An exact-charge fallback completed on
-> both.  On 4K-page x86 controls, the high-limit run was 65,085 ms
-> before the stack and 63,033 ms after it.
-> 
-> The minimum sleep threshold remains unchanged.  This patch does
-> not repair insufficient throttling at small overages.
-> 
->  mm/memcontrol.c |   14 ++++++++++----
->  1 file changed, 10 insertions(+), 4 deletions(-)
-> 
-> --- a/mm/memcontrol.c~mm-memcontrol-scale-the-memoryhigh-delay-cap-with-the-charge-size
-> +++ a/mm/memcontrol.c
-> @@ -2673,6 +2673,7 @@ static u64 calculate_high_delay(unsigned
->  void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
->  {
->  	u64 penalty_jiffies;
-> +	unsigned int batch;
->  	unsigned long pflags;
->  	unsigned long nr_reclaimed;
->  	unsigned int nr_pages = current->memcg_nr_pages_over_high;
-> @@ -2719,11 +2720,16 @@ retry_reclaim:
->  						swap_find_max_overage(memcg));
->  
->  	/*
-> -	 * Clamp the max delay per usermode return so as to still keep the
-> -	 * application moving forwards and also permit diagnostics, albeit
-> -	 * extremely slowly.
-> +	 * A task can sleep on each stock refill.  With smaller stocks,
-> +	 * charging MEMCG_CHARGE_BATCH pages can incur several sleeps.
-> +	 * Scale their cap just as we scale the delay, allowing at least
-> +	 * one stock refill for a charge that bypassed batching.
->  	 */
-> -	penalty_jiffies = min(penalty_jiffies, MEMCG_MAX_HIGH_DELAY_JIFFIES);
-> +	batch = clamp_t(unsigned int, nr_pages, MEMCG_STOCK_HIGH,
-> +			MEMCG_CHARGE_BATCH);
-> +	penalty_jiffies = min_t(u64, penalty_jiffies,
-> +				DIV_ROUND_UP(MEMCG_MAX_HIGH_DELAY_JIFFIES * batch,
-> +					     MEMCG_CHARGE_BATCH));
->  
->  	/*
->  	 * Don't sleep if the amount of jiffies this memcg owes us is so low
-> _
+syzbot found the following issue on:
 
--- 
-Michal Hocko
-SUSE Labs
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=140f51ff980000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
+dashboard link: https://syzkaller.appspot.com/bug?extid=c57728cc946747c9f5fd
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/dc93d7dc8743/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/e63cc7dc2670/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/28639e7c025c/bzImage-a79543c1.xz
+
+AI-generated root cause summary:
+KMSAN reports an uninitialized-value read in `sw842_decompress()`
+(`lib/842/842_decompress.c:306`) on the 5-bit opcode `op` loaded by
+`next_bits(&p, &op, OP_BITS)` at line 300, whose origin points directly to
+`alloc_zpdesc()` (`mm/zsmalloc.c:299`) inside `zs_store() -> alloc_zspage()`
+with no intermediate `__msan_memcpy` origin chain. Static audit ruled out the
+obvious hypotheses: `mm/zsmalloc.c` is KMSAN-instrumented (not excluded in
+`mm/Makefile`), `obj_write()` and `zs_obj_read_sg_begin()` use matching offset
+and `ZsHugePage()` calculations, `zs_store()` holds `zspage_read_lock()` across
+`obj_write()` on reused zspages (and new zspages are not yet published or
+movable), `__zs_compact()` and `zs_page_migrate()` hold
+`zspage_write_trylock()`, `zswap_store_page()` handle/xarray lifecycle is
+consistent, and `lib/842/842_decompress.c` bit-reader helpers properly bound
+reads against `p->ilen`. Because the verified code paths appear sound, the exact
+trigger that left the byte read by `next_bits()` with the original untouched
+`alloc_zpdesc()` KMSAN poison/origin remains inconclusive (potentially an
+elusive race, state corruption, or KMSAN metadata-propagation edge case not
+captured in the report).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c57728cc946747c9f5fd
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+c57728cc946747c9f5fd@syzkaller.appspotmail.com
+
+=====================================================
+BUG: KMSAN: uninit-value in sw842_decompress+0x78f/0x1860 lib/842/842_decompress.c:306
+ sw842_decompress+0x78f/0x1860 lib/842/842_decompress.c:306
+ crypto842_sdecompress+0x46/0x60 crypto/842.c:53
+ scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
+ scomp_acomp_decompress+0x30/0x40 crypto/scompress.c:286
+ crypto_acomp_decompress+0x598/0xe10 crypto/acompress.c:297
+ __zswap_decompress+0x388/0x910 mm/zswap.c:996
+ zswap_decompress+0x336/0x470 mm/zswap.c:1034
+ zswap_load+0x1b3/0x6c0 mm/zswap.c:1771
+ swap_read_folio+0x9d5/0x13d0 mm/page_io.c:513
+ swapin_sync+0x1b1/0x210 mm/swap_state.c:768
+ do_swap_page+0x13e7/0x8a70 mm/memory.c:5118
+ handle_pte_fault mm/memory.c:6775 [inline]
+ __handle_mm_fault mm/memory.c:6924 [inline]
+ handle_mm_fault+0x3256/0x7760 mm/memory.c:7091
+ do_user_addr_fault+0x181f/0x2610 arch/x86/mm/fault.c:1343
+ handle_page_fault arch/x86/mm/fault.c:1483 [inline]
+ exc_page_fault+0x70/0xb0 arch/x86/mm/fault.c:1536
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:595
+
+Uninit was stored to memory at:
+ next_bits+0xabe/0xd90 lib/842/842_decompress.c:118
+ sw842_decompress+0x1bc/0x1860 lib/842/842_decompress.c:300
+ crypto842_sdecompress+0x46/0x60 crypto/842.c:53
+ scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
+ scomp_acomp_decompress+0x30/0x40 crypto/scompress.c:286
+ crypto_acomp_decompress+0x598/0xe10 crypto/acompress.c:297
+ __zswap_decompress+0x388/0x910 mm/zswap.c:996
+ zswap_decompress+0x336/0x470 mm/zswap.c:1034
+ zswap_load+0x1b3/0x6c0 mm/zswap.c:1771
+ swap_read_folio+0x9d5/0x13d0 mm/page_io.c:513
+ swapin_sync+0x1b1/0x210 mm/swap_state.c:768
+ do_swap_page+0x13e7/0x8a70 mm/memory.c:5118
+ handle_pte_fault mm/memory.c:6775 [inline]
+ __handle_mm_fault mm/memory.c:6924 [inline]
+ handle_mm_fault+0x3256/0x7760 mm/memory.c:7091
+ do_user_addr_fault+0x181f/0x2610 arch/x86/mm/fault.c:1343
+ handle_page_fault arch/x86/mm/fault.c:1483 [inline]
+ exc_page_fault+0x70/0xb0 arch/x86/mm/fault.c:1536
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:595
+
+Uninit was created at:
+ __alloc_frozen_pages_noprof+0x801/0x1160 mm/page_alloc.c:5606
+ __alloc_pages_noprof mm/page_alloc.c:5617 [inline]
+ alloc_pages_node_noprof+0x96/0x190 mm/page_alloc.c:5631
+ alloc_zpdesc mm/zsmalloc.c:299 [inline]
+ alloc_zspage+0x28e/0x1820 mm/zsmalloc.c:1048
+ zs_store+0x8ba/0x1fc0 mm/zsmalloc.c:1341
+ zswap_compress mm/zswap.c:950 [inline]
+ zswap_store_page mm/zswap.c:1550 [inline]
+ zswap_store+0x2888/0x4340 mm/zswap.c:1663
+ swap_writeout+0x720/0x1230 mm/page_io.c:249
+ pageout mm/vmscan.c:619 [inline]
+ shrink_folio_list+0x7264/0x9bd0 mm/vmscan.c:1857
+ evict_folios mm/vmscan.c:5451 [inline]
+ evict_folio_lists+0x47d4/0x6ef0 mm/vmscan.c:5630
+ try_to_shrink_lruvec+0x14b6/0x4000 mm/vmscan.c:5685
+ shrink_one+0x545/0xc40 mm/vmscan.c:5750
+ shrink_many mm/vmscan.c:5816 [inline]
+ lru_gen_shrink_node mm/vmscan.c:5903 [inline]
+ shrink_node+0xa246/0xb2e0 mm/vmscan.c:6928
+ kswapd_shrink_node mm/vmscan.c:7720 [inline]
+ balance_pgdat mm/vmscan.c:7891 [inline]
+ kswapd+0x4f2b/0x7800 mm/vmscan.c:8166
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+CPU: 0 UID: 0 PID: 5240 Comm: dhcpcd Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
 
