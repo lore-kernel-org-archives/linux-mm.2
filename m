@@ -1,93 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 700FB606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 17:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1B5A0606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 17:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef01lA44
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVqd54ME
 Received: by kanga.kvack.org (Postfix)
-	id 0C1986B05B2; Thu, 31 Dec 2026 12:21:06 -0500 (EST)
+	id B42B16B05B2; Thu, 31 Dec 2026 12:35:43 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 071FD6B05B3; Thu, 31 Dec 2026 12:21:06 -0500 (EST)
+	id AF3776B05B3; Thu, 31 Dec 2026 12:35:43 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id EA2D86B05B4; Thu, 31 Dec 2026 12:21:05 -0500 (EST)
+	id A09026B05B4; Thu, 31 Dec 2026 12:35:43 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 6BD236B05B2
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 12:21:05 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E9F79C0313
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 17:21:04 +0000 (UTC)
-X-FDA: 85604943648.20.85B8BBD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf09.hostedemail.com (Postfix) with ESMTP id 438EE140010
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 17:21:03 +0000 (UTC)
-Authentication-Results: imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ef01lA44;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 33D8D6B05B2
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 12:35:43 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A30058035C
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 17:35:42 +0000 (UTC)
+X-FDA: 85604980524.02.3664D6B
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf07.hostedemail.com (Postfix) with ESMTP id E4E6B40003
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 17:35:40 +0000 (UTC)
+Authentication-Results: imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eVqd54ME;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798737663;
-	b=3s9qFwZdh7rk8iiUgg5BV8XEAA4du1CrT2H24F77fs+8gf8E7WKxf5Q9JmehhHnrV1x2H7
-	Ml3NcqkzfH18AEF19oZp5IQi2HMtPYWjRyirqFZUGD1Wei7djaRtZTp6PYE1VcBz1woxu/
-	pkzWw8RN70fgxDGKeB7keV2rvYqoFlw=
+	t=1798738541;
+	b=DQcYngJ89cfZQrpc1d0KbHrfMmHS1zEHm47S/oj7VqKukr2+E8YWKJCxpw/+OeevyjHQtC
+	DNCpVpYD5YfrXgKeI+WGb0WQXciy1dDCdo5YdtaPlxEWXs/PqqaEZ7is+jJ/CBuE6Lm7ap
+	9eN+B6U0408t1v8cy7u6Uz5mUMhz9yk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798737663;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798738541;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Hg2HEf02LBnxzFUSxfFIyaRvXR2D5rGGc31sQsS8aXI=;
-	b=oUtJt/pGa5Bj4xBEv6VpmgxrAFyBbNaQIwSFCo77yy7snVMBtY/qc1WI/W8qih0DZQJ0GH
-	McZ9yd+y0PrP+Wr1WKPqZf0i1+vt1qclbFstVHivpulD5F5pMi6p71A8A8z7tQnx5IM8z6
-	fvTesc/x6x5YvroEVv3fSswax/KCqK8=
+	bh=LEA+d1O7aVtMA0A3aBzMJbM8trpsFTqk4kFL5oEiRGI=;
+	b=5s34b6mgIrrCMcpqsIrrck9yeoIHdEWEbwWHUk9YaLoU3+I/K2jksqKwcJv2WRKadmXk4+
+	9Z94b2xoi3v3r4W5jJ/z1XtcMHfKasmTa1rXI3m7sF0yXlTkMxvGH7qI2AzYjjOJz+7DUX
+	yI9qGxX7BlHK4fx+iSm6Uuj8h/JcZ8s=
 ARC-Authentication-Results: i=1;
-	imf09.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=ef01lA44;
-	spf=pass (imf09.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	imf07.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=eVqd54ME;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf07.hostedemail.com: domain of harry@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=harry@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7C691613AA;
-	Thu, 31 Dec 2026 17:21:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C3691F000CA;
-	Thu, 31 Dec 2026 17:21:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 497A2424B4;
+	Thu, 31 Dec 2026 17:35:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B93C21F000CA;
+	Thu, 31 Dec 2026 17:35:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798737662;
-	bh=Hg2HEf02LBnxzFUSxfFIyaRvXR2D5rGGc31sQsS8aXI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ef01lA44TuCfBdUpEWsJagcO/EGzRulORsa15qAVYa6miWf1+NIy4pcWaqaRg1vUS
-	 AcNtXsbuNYkAhtBBp6gYP6GillLW2hIRz5d+McxpTFzOZCz0LiwiUDQ2bYVZ1/eINY
-	 IvIS+JVH7LiscLbAi9O+bMTdze0iuAHv0i2SrNFdVZ5LNDEvwk7HTXI/K3vfMWYCpa
-	 wnzH8zoWlkhKAH3Hj/Z/AuiO4FUrP0/BWNtDE2M0eMlhCwlbewc+fql4zMRrsiqkbR
-	 QZa8oSteF988gsnV3X5xlJB8hWB3j/0vizo1skYwg1wxpsrKLm868ULRrbepYFMb+J
-	 E1sbr9PIYY7VA==
-Message-ID: <sashiko-outbox-294113@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] mm: zswap: allow large swap-in for ranges not
- present in zswap
-Reply-To: sashiko-reviews@lists.linux.dev
-To: mohamedalibouhaouala@gmail.com, vbabka@kernel.org, liam@infradead.org, rppt@kernel.org, mhocko@suse.com, baolin.wang@linux.alibaba.com
-Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, david@kernel.org, akpm@linux-foundation.org, hughd@google.com, linux-mm@kvack.org
-In-Reply-To: <20261230172014.17106-2-mohamedalibouhaouala@gmail.com>
-References: <20261230172014.17106-1-mohamedalibouhaouala@gmail.com>
- <20261230172014.17106-2-mohamedalibouhaouala@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798738539;
+	bh=LEA+d1O7aVtMA0A3aBzMJbM8trpsFTqk4kFL5oEiRGI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eVqd54MEULlP/k6XtSB8asX2XpXZnpsWWwuBq5QCrXYt9/d4EguCggzz8nZ+sUA5U
+	 0n9GaU1sMsDljp+DxEIIZ9EsWpScn7pcgdrKLpf1uJBqSvVzBuFJL9d9A6G58DhKpG
+	 fh3tFe3wdqSQWWqIut5dMm6lRvv+zRI2GX+pLXFlowbIHpRedOW8Q3YNXFjuCAn4lL
+	 7fjrJbpcfWQ1+z/qGN1AJ5RqEyQB6y2tTf7tTptILZQSjmkcO8hmJziNu47lplCk9m
+	 pyVRSjoq+FsHQ8KhZZCWWW9Mq90m1FnWwD+7Hlmn3pXrlMfilCIv34/LngxCvE+ckv
+	 5ESAOQmxcIsMw==
+Date: Thu, 31 Dec 2026 17:35:37 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-mm@kvack.org, 
+	Robert Kolchmeyer <rkolchmeyer@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Andrew Morton <akpm@linux-foundation.org>, Muchun Song <muchun.song@linux.dev>
+Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
+Message-ID: <azaMrG4OEoFftzsp@kernel.org>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+ <20261230095927.237372-1-mhocko@kernel.org>
+ <sashiko-outbox-293833@kernel.org>
+ <azYzsGozPa-4Mr_l@tiehlicka>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 17:21:01 +0000
-X-Stat-Signature: 9n85ewjhwzbfuan13pt5rod8sscz8kde
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <azYzsGozPa-4Mr_l@tiehlicka>
+X-Rspamd-Queue-Id: E4E6B40003
+X-Stat-Signature: 1ucpnk81fre3zdr6fs5fd7d9b7qwwidk
 X-Rspam-User:
-X-Rspamd-Queue-Id: 438EE140010
-X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798737663-406693
-X-HE-Meta: U2FsdGVkX1+4s7oHd67HIeW/mSXdrZpoeQ7AhHnKts9IgNXK6W932ww+7z5zySeyaZnyU3zDKmORYHsZbOnXicB9HxeYvrdanRuOlTdT0f0UFdVe2+hxopCKg2XJM9hV/YgNcbd/hwSM+WZdYi0rHv6Vfu79PzB/JDhGIjJYUspvqlNw8y49oAwothuQ9KMRFhmmR7K10+06wJMRMf1AOlvu228Fx5cmzdqoGHGK+cn4hlbxWWwruBBN7dU05d0ZPggzbfYp4G7IV1TjUChgyymSi+LfDBF2D5lfB1Upp80/GM5L+uIMP1axp8g/yN3ySs5/Ux0GOv3BcGi4zW01amRsmdKyq/+Urqz58tphAnAdQYTokTiTz0HlOIWhksoLYjE2lOHzvI8R8HcLkHeQ9AMbgeWnVOMPyToSzXHOVPFfEoJikP0h5xxF5s2z/9Uq7M39XSuUOPuEVqzu+Jcj+KpXKaGRkrVNJaWk/xg1ZMvi1xpXT5AgRp3sQqD/lWLal1qtTt0hPlrpYWm+eOs1JiffICqBDe6og0yjxmRmSSWxHMBAwdgDEDOhe2owfV07qSKxAzKHlvLxCgv3H3lEqIXXnL2cubKzJiDvbOmgRbfFK9WlVv/IECA+J24LHRBAwy+p04MAeaiXPYseBOmzQ+AuATlzmIKRnnAvW6t5A++jI1n4w5eRseeiZRfvbQE8dJtyoRXhk/V9JBfieJ+cEDRWpiDCPv4F0/s/dC9DNjFTDsofzUrpf8GeZb0EACtKrB2BigGWhpVOdAAzADaswJgxU+LixOq975pk8ulhDkghf/YhKklx0PldcJyNPBVvjBZelYhFBb+YrSiA/UDHlzG+rQQVVH/49YzYdBXmSQyStDkIlJoFJBCONWE2D6p5i0Gmn/9ltlPVU45RI/dcJ065veWuf7MLLfugSNDQeOmkXABI2+vpi0BjkOChmh8F5gAGwuqKdVAlaLYfLOk
- H8HpY9jM
- v0+s+5Vp+VbXt4UVP1/5+wwjxzewQwrFzFIKDKW+f1vNM+5te3DLRZJd7acKxpw5AP9nBmOel+nNmR4llpQkVxQmLKRjXFlI+Sh5CUe5V/ySEvv8jIT78JBOUoI8HxkK9ydRup4ey42S8A9TAt7E/HX0nrNdkiROgM7zYQVGDs9xuIeLco6hPlR1EnPTxWx0K8X68SDG9s6zV3Ln75fit3wE/0CVThquvEGZ7Th+ggkkZpDgFWaIWRD6d36YCGOkPbv5AXcDYsjz0dllh9W9tqVMquMhYpBldC8iAH0EBahfz2/SRb4D2/a2uykdGku7GmaIcml5CSOvmpuFvTEK2cLT+ISd8+2kgACpkWGIUf1hXcdzW9zeTvysoeGtUxE4tk8qatGXZKCTYUg1ZwRl1w6JIsqUdePCnf6hCC4Mu8lYzuXkzh2p7Y0V517Ob+0kfe9fisQ5tJ837bk5Poe4cZtxP74jIPjxeI1DyP60c2EO3jQ6nE1NonR/gDEbcHh7jxiPmn4NAXSzupHkdCP9pBtl71paVVHxSI+Y83xruxABOQFYSFl0iMPKVOI90Jbjudm+WpKP8r8HR5wk5sa16eUb9V+hl1ulxlrCQ5uGlebq/erOidD2hLPFiKNN272uRBicY34fWC9/PhBrRNSBRqX4UhAIPqMUUTYyWE7nZP+1qLkOtoWKj8lABeCLldDjr+FDjHL1OIPQUzdjiHVz8u3fRrRc5l+0HA12BfX1i+vOdyw4IJSUte9RV7WjWrfZiobqzy7y4bE0sNlc=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798738540-334516
+X-HE-Meta: U2FsdGVkX1/jGnkt5Mlyk0AAYQkjFjfrFckjkKbTrvezgKO7mxTRzV85cU5Jd5/iyeQWZtc/oQwhluUnTL2U3tHsxyM8EfdVLROhXtYcA2UtfzP6xpN0COLCnhhdkg1p2ZlinImJXCpTI9jNaRtw1VNwDuleDJiMkcAtLImDdDiyB44nHugSQCq3lo7KKewdZ85tv1P0y92kIxz3myg8j7IVeVibVwYhPdJsPkT3Y617ZPDkxi4uX7JY/hASHDdafBjA3e/CIMSWidK5qnfmcXuvY3CV+ciry+28nSOnStQgaAueIVALlfZdpw5KXDXR3IDzBkvMphz5kdgINjTh8CMS67RH8leHXhYp3DKrW7oIi3WlqA4EeCQGL+jbfbJpRfGC2hmUk9csTY99TW/bq1AhXWAdEkBCVgRX6hH6Bnqt3xo0gTXDxUzbzYtHyJJy6ITSItorGTgxb15OZKhHxuET3Q/qTfW6xqZQeAbo8xHVGoL7pauo6Cj0YFZTTutHjeUBmtR4Cmmxodg0x8GKdXczToQK9DLUaBKbp/Wb/5xE1ipdu3mB62Gu7+GhsbtMyDUSP6sM99Xt/hPdG59OLGhg+1ZgdNo5JfxKgEd7ajWkEShZMJVXlRXIEAWzpG9EBsAF4ULBuwB54keUH+gETXW9ZYolyWGQGmSBUTpTSq46ESOoehgu0EC4nj7VUsvc1YblUeqMcWBH76G1rxOERcVgqezOa0m97sJuI/FAciKVWZmbOumZwYUmt1fVFWvVhPTegdbKCrUbLo32skbcx1P73BqWxaCWNcHdCXbTP5JOzn5nc7155POKe0R9jBK1NiIqD9ZSbuG7huTfr/cy8OQ2GQ9sQi6sQEumm4nB+2s098jvE1E89ki6YphzDS6CUo/6uUc4oGAkVasGak4YY19wn4/NkvGoMxmzmGH9QEZHV2ZOfjb9E6uW4gjo1o2UnssvhXomEAZSLrjr3ro
+ EiEgd+Qo
+ nlKtNg5L10+x2RCVzcAn0eBofBiw+uzy+FoG5NUFE8yPP4yPvCSjrDdlexeluUJ1wOPysTrfh8Bbflof2ALeJY1E5Kp5qUX26xLWGvUdSOZCcIHIzaMliTEBJuWdUtzk2QUm98ndYfRmNfxxLV+qUligjYQWiXV8psJpd7epOHL00jw7cfWEKnZudLETTE76uSPP6b1opnPQw4tv+T3Z53SeyA1p/JIjtrIM4Bs/LPRQFubpenkU83DGRLAlBY3cfC9eV4yspmEENoDirraWaWdPUytX6Mq2zB4g6aGouq8nD/faSUr5gCgzeb5DreZo5WfxilX6dxy0gYaQvSXBYI1ZhdbIWhcvt/vW62yMywHBdnxRDJwNrgt03XF480oQecR8TVsyWdvVWw4HI7cSTYht8OEssQ6kX1h3d8ofJ3NopjkKB5Uh8i6HY+le9hlGjOGRDc6dLalFMYV0J0v9UzrnJrFUIc0EF/5YqORxqzXLWkLkgNhbJfaUwKUAsIgG8NObaab9cYBAncAU3sSXlZkpTseI2t+GLFGaiAAoS1wRgEYo=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,184 +98,91 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] mm: zswap: unpinned zswap_large_swapin_ok() race hits
-  zswap_load() -EIO
-- [Medium] mm: zswap: PTL contention and redundant scans on zswap-backed
-  faults
-- [Low] mm: zswap: inaccurate kernel-doc and missing context on
-  zswap_large_swapin_ok()
---
+On Thu, Dec 31, 2026 at 11:51:28AM +0100, Michal Hocko wrote:
+> On Thu 31-12-26 10:00:02, sashiko-bot@kernel.org wrote:
+> > [Severity: Low]
+> > The "Cc: stable" trailer is missing an email address, which
+> > scripts/checkpatch.pl rejects and automated stable pickup can miss.
+> > Should this be "Cc: stable@vger.kernel.org"?
+> 
+> Fixed
+> 
+> > > diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> > > index 886ca2fe62106..a2703af7b71e8 100644
+> > > --- a/include/linux/memcontrol.h
+> > > +++ b/include/linux/memcontrol.h
+> > > @@ -360,7 +360,7 @@ struct mem_cgroup {
+> > >   * TODO: maybe necessary to use big numbers in big irons or dynamic based of the
+> > >   * workload.
+> > >   */
+> > > -#define MEMCG_CHARGE_BATCH 64U
+> > > +#define MEMCG_CHARGE_BATCH (SZ_256K >> PAGE_SHIFT)
+> > >  
+> > >  extern struct mem_cgroup *root_mem_cgroup;
+> > 
+> > [Severity: Medium]
+> > Can this leak offlined memcgs on CONFIG_PAGE_SIZE_256KB kernels?
+> 
+> Is this a real thing?
+> Hmm
+> arch/hexagon/Kconfig:   select HAVE_PAGE_SIZE_256KB
+> arch/powerpc/Kconfig:   select HAVE_PAGE_SIZE_256KB
+> 
+> > With PAGE_SHIFT == 18, MEMCG_CHARGE_BATCH becomes 1 and MEMCG_STOCK_LOW
+> > (MEMCG_CHARGE_BATCH / 2) truncates to 0.  On a second 1-page uncharge for
+> > the same non-root memcg on the same CPU, refill_stock() sees
+> > stock_pages > MEMCG_STOCK_HIGH and writes 0 to stock->nr_pages[i].
+> > 
+> > It then uncharges the pages without clearing stock->cached[i] or calling
+> > css_put(&memcg->css).  When that memcg is offlined,
+> > mem_cgroup_css_offline() -> drain_all_stock() checks
+> > is_memcg_drain_needed(), which skips slots with stock->nr_pages[i] == 0.
+> > 
+> > The dead memcg CSS reference then stays pinned indefinitely until other
+> > memcgs evict the slot or the CPU goes offline.
+> 
+> yes, all correct. I will fold the following in
 
-commit 6895833a63f143e560f1eb0ce9524eec0d6ecc7c
-Author: Mohamed Ali Bouhaouala <mohamedalibouhaouala@gmail.com>
+I think it is more straightforward to have:
 
-mm: zswap: allow large swap-in for ranges not present in zswap
+#define MEMCG_CHARGE_BATCH MAX(SZ_256K >> PAGE_SHIFT, 2U)
 
-This commit replaces the zswap_never_enabled() gate in
-thp_swapin_suitable_orders() and shmem_swap_alloc_folio() with a new
-zswap_large_swapin_ok() helper that allows large swap-in when no slot in
-the aligned range is present in zswap.
+/* refill_stock() relies on nr_pages[] > 0 for reference counting */
+static_assert(MEMCG_STOCK_LOW != 0U);
 
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 440dc5370b07b..795715e0b5d06 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -4925,14 +4925,6 @@ static unsigned long thp_swapin_suitable_orders(st=
-ruct swap_info_struct *si,
->  	if (unlikely(userfaultfd_armed(vma)))
->  		return 0;
-> =20
-> -	/*
-> -	 * A large swapped out folio could be partially or fully in zswap. We
-> -	 * lack handling for such cases, so fallback to swapping in order-0
-> -	 * folio.
-> -	 */
-> -	if (!zswap_never_enabled())
-> -		return 0;
-> -
->  	/*
->  	 * Neighbouring slots of a swap file can lie in two extents, and a folio
->  	 * is read with one bio. The flag is set in swapon() and stays, so the
-> @@ -4962,12 +4954,16 @@ static unsigned long thp_swapin_suitable_orders(s=
-truct swap_info_struct *si,
-> =20
->  	/*
->  	 * For do_swap_page, find the highest order where the aligned range is
-> -	 * completely swap entries with contiguous swap offsets.
-> +	 * completely swap entries with contiguous swap offsets. zswap cannot
-> +	 * serve a large folio, so skip orders whose range has a zswap slot.
->  	 */
->  	order =3D highest_order(orders);
->  	while (orders) {
->  		addr =3D ALIGN_DOWN(vmf->address, PAGE_SIZE << order);
-> -		if (can_swapin_thp(vmf, pte + pte_index(addr), 1 << order))
-> +		if (can_swapin_thp(vmf, pte + pte_index(addr), 1 << order) &&
-> +		    zswap_large_swapin_ok(
-> +			    softleaf_from_pte(ptep_get(pte + pte_index(addr))),
-> +			    order))
->  			break;
->  		order =3D next_order(&orders, order);
->  	}
+IMHO we should try to avoid breaking an invariant (MEMCG_STOCK_LOW > 0)
+that the existing implementation has relied on for correctness,
+at least when backporting patches to -stable.
 
-[Severity: Medium]
-Does this add an extra PTE lock acquisition and multi-order PTE and XArray
-scans on every zswap-backed anonymous fault?
-
-do_swap_page() calls thp_swapin_suitable_orders() whenever
-swap_entry_synchronous() is true, which on non-SWP_SYNCHRONOUS_IO block swap
-devices happens only because zswap_is_present(entry, 1) already succeeded.
-With the early zswap_never_enabled() return removed, every zswap hit with
-mTHP enabled now takes pte_offset_map_lock() and loops through all enabled
-orders running swap_pte_batch() and xa_find() under the PTE lock, even
-though the faulting entry is already known to be in zswap and every order
-will fail.
-
-On SWP_SYNCHRONOUS_IO devices, zswap-backed faults hit the same
-guaranteed-to-fail scans under the PTE lock, and shmem_swap_alloc_folio()
-similarly repeats the XArray range scan when !(si->flags &
-SWP_SYNCHRONOUS_IO).
-
-Gating large swap-in on data_race(si->flags & SWP_SYNCHRONOUS_IO) (or
-filtering orders with zswap_large_swapin_ok() before taking the PTE lock)
-would avoid the extra lock contention and redundant XArray walks.
-
-[ ... ]
-
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index cbaf928f869af..5a247761febe8 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-> @@ -1719,6 +1719,29 @@ bool zswap_is_present(swp_entry_t entry, unsigned =
-int nr)
->  	return xa_find(tree, &index, offset + nr - 1, XA_PRESENT);
->  }
-> =20
-> +/**
-> + * zswap_large_swapin_ok() - Check whether a large swap-in can bypass zs=
-wap.
-> + * @entry: Swap entry identifying the first page of the swap-in range.
-> + * @order: Allocation order of the swap-in range.
-> + *
-> + * Returns true if the swap-in can proceed without requiring pages from
-> + * zswap. Large swap-ins are allowed when zswap is disabled or when no
-> + * pages within the aligned swap-entry range are present in zswap.
-> + *
-> + * Returns false if any page in the range is present in zswap.
-> + */
-
-[Severity: Low]
-Does this kernel-doc match zswap_large_swapin_ok()'s actual contract?
-
-@entry is documented as identifying the first page of the range, but the
-function aligns it with round_down() and shmem_swapin_folio() passes a
-sub-entry that can point into the middle of a large swap entry.
-
-The description also says large swap-ins are allowed when zswap is disabled,
-whereas the code checks zswap_never_enabled() and still returns false if
-zswap was disabled at runtime with entries remaining in the pool.
-
-As a new public helper wrapping zswap_is_present(), it should also document
-its context requirements (holding a get_swap_device() pin against
-zswap_swapoff() and whether the swap range must be pinned).
-
-> +bool zswap_large_swapin_ok(swp_entry_t entry, unsigned int order)
-> +{
-> +	unsigned long nr =3D 1UL << order;
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 56bfb621034a..e9e9bef6520c 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -2327,6 +2327,17 @@ static void refill_stock(struct mem_cgroup *memcg, unsigned int nr_pages)
+>  		if (unlikely(stock_pages > MEMCG_STOCK_HIGH)) {
+>  			WRITE_ONCE(stock->nr_pages[i], MEMCG_STOCK_LOW);
+>  			stock_pages -= MEMCG_STOCK_LOW;
 > +
-> +	if (!order || zswap_never_enabled())
-> +		return true;
-> +
-> +	entry =3D swp_entry(swp_type(entry), round_down(swp_offset(entry), nr));
-> +
-> +	return !zswap_is_present(entry, nr);
-> +}
+> +			/*
+> +			 * Odd page size configurations when MEMCG_STOCK_LOW
+> +			 * is 0 need to clean up the slot to not leak the slot
+> +			 * memcg ref. count. This should be compiled out by
+> +			 * default
+> +			 */
+> +			if (MEMCG_STOCK_LOW == 0) {
+> +				css_put(&cached->css);
+> +				WRITE_ONCE(stock->cached[i], NULL);
 
-[Severity: High]
-Can calling zswap_is_present() on an unpinned range race with zswap_store()
-and leave a non-uptodate large folio stuck in the swap cache or poison shmem
-data?
+Commit 30a397468e10 ("mm/memcontrol: publish null pointer before
+dropping css reference") changed the ordering.
 
-zswap_is_present() requires the caller to keep the range pinned, but both
-thp_swapin_suitable_orders() and shmem_swap_alloc_folio() check it before
-swapin_sync() -> __swap_cache_alloc() sleeps in folio allocation and pins
-the range under ci->lock without re-checking zswap_is_present():
+> +			}
+>  		} else {
+>  			WRITE_ONCE(stock->nr_pages[i], stock_pages);
+>  			stock_pages = 0;
+>  
 
-CPU0 (do_swap_page / shmem)       CPU1 (reclaim / swapout)
-thp_swapin_suitable_orders()
-  zswap_large_swapin_ok(S, order)
-    zswap_is_present() -> false
-pte_unmap_unlock()
-swapin_sync()
-  __swap_cache_alloc()
-    vma_alloc_folio()  [sleeps]
-                                  swap_writeout() -> zswap_store(S+k)
-                                  evict S+k from swap cache
-    spin_lock(&ci->lock)
-    __swap_cache_do_add_folio()
-    spin_unlock(&ci->lock)
-  swap_read_folio()
-    zswap_load(large_folio)
-      zswap_is_present() -> true  <-- WARN_ON_ONCE, returns -EIO
-
-Because recoverable large-folio handling in zswap_load() is deferred to a
-follow-up patch, zswap_load() hits WARN_ON_ONCE, returns -EIO, and unlocks
-the non-uptodate large folio in the swap cache.
-
-In do_swap_page(), folio_free_swap() refuses to remove that folio while swap
-slots remain referenced, causing persistent VM_FAULT_SIGBUS on subsequent
-faults in the range.  In shmem_swapin_folio(), shmem_set_folio_swapin_error=
-()
-poisons all nr_pages in the mapping and calls swap_range_free() ->
-zswap_invalidate(), permanently destroying intact swap and zswap data.
-
-Making the large-folio zswap_load() failure path recoverable before lifting
-zswap_never_enabled(), or re-checking zswap_is_present() under ci->lock in
-__swap_cache_alloc() and returning -EBUSY to fall back to smaller orders,
-would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230172014.1710=
-6-1-mohamedalibouhaouala@gmail.com?part=3D1
+-- 
+Cheers,
+Harry / Hyeonggon
 
