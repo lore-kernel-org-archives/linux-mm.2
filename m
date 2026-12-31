@@ -1,93 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 887F0606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 03:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0AC70606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 03:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mh2cxPka
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJdid8n9
 Received: by kanga.kvack.org (Postfix)
-	id 9670B6B05B1; Wed, 30 Dec 2026 22:00:46 -0500 (EST)
+	id 0E2F16B05B0; Wed, 30 Dec 2026 22:03:37 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 908D76B05B2; Wed, 30 Dec 2026 22:00:46 -0500 (EST)
+	id 0934C6B05B3; Wed, 30 Dec 2026 22:03:37 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 806F76B05B3; Wed, 30 Dec 2026 22:00:46 -0500 (EST)
+	id EEB256B05B4; Wed, 30 Dec 2026 22:03:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 5F7506B05B1
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 22:00:46 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id CC41C6B05B0
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 22:03:36 -0500 (EST)
 Received: from smtpin23.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id CE68A1601FB
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:00:45 +0000 (UTC)
-X-FDA: 85602775650.23.7A342D7
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf26.hostedemail.com (Postfix) with ESMTP id 37E7F14000A
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:00:44 +0000 (UTC)
-Authentication-Results: imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mh2cxPka;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 4EFCCA89FA
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:03:36 +0000 (UTC)
+X-FDA: 85602782832.23.344F858
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf13.hostedemail.com (Postfix) with ESMTP id A13522000C
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:03:34 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iJdid8n9;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798686044;
-	b=mc6LDpjx2UkYqXSBbKau2n9oCLI+uxljDMrNn8LK+qE0R3AwhBBTfYbw1sqO1o6eih3sAe
-	c4/Du6zVL3LZVFcj1DYmvnAsQj9LXGtGX9yTJVZti8LQqPHgVHW6hdsbRzoCPXddV8FOxL
-	Ku0NkCy9jUt0krpmu9rPqxSPsJf9lvU=
+	t=1798686214;
+	b=yTrurW34Zjum2ZWbWBC+kiY0xVNCwfSpIV2c8cS2tpZNT2sRwA+OwZzVpNL6QcXVxNErAq
+	czm7OeeU6gnY8DrcHCl+wygv9l1ugajmJOiXRVb2xvRGQ8HV+aw4BGRSyN/JBdvpOAKD8B
+	0EV1+koEp1Tr8DFKlRaZFLPO+jKQLuc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798686044;
+	s=arc-20220608; t=1798686214;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=hFkF4NZRmJAxAhs7hiX5v0yXQEiXH/65RRy5KK3gKQA=;
-	b=cVJyIWHGy0YgGbsj2y5R++Yv+Yq4M3m4sJVjXBXBD6NZ3LiGBdjWFEdZcILSkOPcD0EwbP
-	iJtYJMGFxvGJT9uxxi5dY/5uTa0/ohGBsXLr+p+dTTn0fwb+2/DZjx4S/tSos96GXZ9bK8
-	zJB3CpPMENXt1+fbLRbZlG+emJBc+rE=
+	bh=jGxarw6etebCJWl0l4H6amJ4vkyJFKzIRR4MatnPyQQ=;
+	b=0URiIZSFI9QZPDoZm5Z1NwQHMOzMmCiHREO4lG8NdPJOouyzdHgpNsk9KNRqp7gCAYCJG8
+	768JO2QoukAiWektOY5XJUW29OHnIn9pShW+IYmKAK+EfYnDAH8IpJPuGGPc3CAVpWZx0M
+	kCQoaRxeru7jkSmnwSNVw1qvZTYvZQg=
 ARC-Authentication-Results: i=1;
-	imf26.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Mh2cxPka;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf26.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf13.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=iJdid8n9;
+	spf=pass (imf13.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A81E9600DC;
-	Thu, 31 Dec 2026 03:00:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5F51F000DB;
-	Thu, 31 Dec 2026 03:00:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DDF8D4436D;
+	Thu, 31 Dec 2026 03:03:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B39D1F000DA;
+	Thu, 31 Dec 2026 03:03:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798686043;
-	bh=hFkF4NZRmJAxAhs7hiX5v0yXQEiXH/65RRy5KK3gKQA=;
+	s=k20260515; t=1798686213;
+	bh=jGxarw6etebCJWl0l4H6amJ4vkyJFKzIRR4MatnPyQQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mh2cxPkal/VE1AWVwf5CnC/Um336To3ckqnOz+OLNmoUkoF0aDretX1w9yNT9rTx7
-	 3nvW2POYbBITqNXTIso/2jhNgNTbvDSmn6IlSsvuZnVbPOFdbe+fBxosBrUwyiVjus
-	 akUw54z+Y2t6XYSUNC3v3paHiuT2U5fYYnG7av+3ji7/RaDTtHyNp2uMse0cyLfBnO
-	 1Wc9go0wObTpORbCyPwnYzAtDKkkP+v2i7EUd2CZXvXsCuE5k2m5UI4SyNVkjuX/oQ
-	 AUst7iKImUSIqoNaCBzGQs44WbVmS3B/B1+iwAyNSFID+5owzDzBTeAB/4ppsU0+I0
-	 sMPns+D9/9hVw==
-Message-ID: <sashiko-outbox-293511@kernel.org>
+	b=iJdid8n9W5+Tcms+j+Lci1LtQt0Bc9+SWiMCxSrgR+Gcf/a2jA7UV8XByJJg16ou0
+	 P9cIIITpf6lfIer1lYgES1clVDiFzfoSI0FzQKNkVB1OM3dPb1q98N4ezCeiH6Dy2X
+	 7VwJrRl1GzSL7Ar0FlR8RuPX9SEt+2lcEW/7JsZMY9vu66scuyZuRG76jVPZwx4U5u
+	 v5DuMEed+Uu0/XK7xvUIjnnMAZEE1elYuLVCUlkhgNgc0CKp5pbNCjyhPnOigryNSE
+	 isbyup06UYfe2diEvJXQnO+Xx7y9huqmAfXYoJO3FR/xSXLNuO+xWGEzV7jLotq94R
+	 BO2OocLqwhEaw==
+Message-ID: <sashiko-outbox-293513@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ARM: tlb: make pmd_free_tlb() a no-op for folded PMD
+Subject: Re: [RFC PATCH] mm/zsmalloc: show objs_per_zspage in class stats
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Victor Hassan" <victor@allwinnertech.com>, "Russell King" <linux@armlinux.org.uk>
-Cc: "Will Deacon" <will@kernel.org>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>, "Nick Piggin" <npiggin@gmail.com>, "Peter
- Zijlstra" <peterz@infradead.org>, linux-mm@kvack.org, allwinner-opensource-support <allwinner-opensource-support@allwinnertech.com>
-In-Reply-To: <9ce3a23c-6481-2b4b-afca-8502607ef1ea@allwinnertech.com>
-References: <9ce3a23c-6481-2b4b-afca-8502607ef1ea@allwinnertech.com>
+To: "Liew Rui Yan" <aethernet65535@gmail.com>, "Minchan Kim" <minchan@kernel.org>, "Sergey
+ Senozhatsky" <senozhatsky@chromium.org>, "Andrew Morton" <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>
+Cc: linux-mm@kvack.org
+In-Reply-To: <20261230030253.658145-1-aethernet65535@gmail.com>
+References: <20261230030253.658145-1-aethernet65535@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 03:00:42 +0000
-X-Rspamd-Server: rspam02
+Date: Thu, 31 Dec 2026 03:03:32 +0000
 X-Rspam-User:
+X-Rspamd-Queue-Id: A13522000C
+X-Rspamd-Server: rspam03
+X-Stat-Signature: sdhrihfbct83sgj5yt7kj4f4qqeqwhbr
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Stat-Signature: ne9k4oe4168usyzorjsm3rqjyaguoqkz
-X-Rspamd-Queue-Id: 37E7F14000A
-X-HE-Tag: 1798686044-35228
-X-HE-Meta: U2FsdGVkX18Xr3Oax+gPT+AeBO20JdO/S/rIDtUSxhUopgMSHnO+GrNjl/9h7jqpdKjJDJz6UuGXG9LFHAfkSgeHVpslGcw/hL1y9HWHTZi4ZannZ187WyhYy4BkJ/6XB/mR8/WawosvI2rt5+tXdKmWiAAGw/jkBCWu/SEBWKMSuGWUPjZWSBaMjgzKOylZ6L9efGo2Srwei6d93jSHyxQk3BKcBtHfM8krpudtBLB1rT7Ab9IgK26CpsmFZQJyECH7C9p/waBqbPKZ8vvuDOHZXv0PtVA8jzjIsRrgt6ABbpbXTHxiwWVZ4pTkf1G+hDBi1ERhkogHh5m+24/9mRUX+hhp+2/TSnHZc+xtuStH0KGP3FAGL0/xMNZM73MK6POLm37fFVivyleIVKwUB5QX0ASXYsnuCzj1DFWxHqe53Vgn/zzhp9j72cKRdks4HnOoT1g+IbCT/T9T7xgldeHtpZ5dOiIk1FeHRuVLs1BfhICnM0WzXVYxqp6cWeCEY1XLJ/5pElHWBL5V3TN8AAXOCX8s/DqLhVgL7SXOAR6zxaPJiYY1h0P0xHpgqSjlTV2HGxRUXmi23rCZ5JR6tanS9VWyhb1rYJihRLKnpOEUoG/SmBMrAUttIB5vy+8AmkSehNikkQFN7WpNoisFqwj97d9Y8VOqz0tMZ53F7X+bRqzk2guwBbjSaSb5T1F2e+5HJ3O0jOZUDgvyTw2ZRegSg4/diqEGvcsWTslpcid0W3/iDcYKvpQj+M8k5XGIi4ztfyGOLpRRmFu1owDUkOVtqwVoSRAQjV67aNmF0sXVofZMnSnRE0A50K3p2IktVmD0SEdjVaQd075AMYVhNL8kd9z3MB6jc4wQV72Cz9Ef9FQlwQWt8iZFehQcyacAtrBpPYlUZclW+UMGKGQmmNove5SN91XgMsve7m5LEGm14a+dWH/yZqlrAw7krRFc7sV9G45M51JCSZOKJ5e
- ud+4E7YE
- juEPFYcSLtJhcNCEYXihp1Nwddp4UcHMg4kz56SkCcUw7LlDwGgmsR1di1F0IhX1hlBe1WGmmYb/a3vnQrAZ+g0OhhExQCOh8WqAQ0fos0jbUowoK2CF68LuqCQDjj792+vHLYUK+CtYPqiOxOcp2+XZfx28zDqnfS4xX79MciaTPfZWQAZPi0b86qQscrAOw7GEHd8mImhJzz9s9O4F2tQeDvBwtjQRmZO1nVBA9Rs5D2RqDijAa7NZHqijL7qUGomWyBC+yYEPK2clhuYfEJeMIftyEToh0yvW7l9sicowi6pl/oew3TfOBC0DxjVUXvOAYOWayrNGTNvdi3yunXr4/vHPdakZbBY8dgzQ8lAGycy8D0Lh/B9zCAwKsL2pHv395dcgJ31fIqMuzQzV+8+BAFUiDvFXJqFtAYTI27meNoZWvuQZm4EA+wcuybIFhAdk8iOD+NCsphkjAY9u1CocQME1gG1Ij4z7Hphf9hE9JvlaDFHPaJIX4O4enueIwwtgIvRg5jo+4F30OCShq6UnNiSHSq3Y5ohAAYpZzFsu5lXC/hL2u/KPukRMQnxK+zVuTKyHk7o0R9AwysM+RxV6eczmctzZaARZitu5fmengrJ1ZY7NRtQiN0aWmoTm2m22VVnVfTYT37XuQr8e+EJShDsBGO2eX/SnGQYPJWRNqDMB37g8Q0WxEfMsd5FTzjk8GUPzu6JwfeQ7QrKzAVPfCQUVE1scW8aXA5+6fSE57vEa+EfA3Uuph7QXzpD0XvgCR7n72/bfjp2PlazC0uh8w8Xiwe/u2KbNG1EbqcCBs9V65vBxqbXklXMO7fWWY8tg8A0PduCSXtv72nIzyn28CAd9LV7QiyrIQ
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798686214-126136
+X-HE-Meta: U2FsdGVkX18lyakS1IzHbPZDw9ceUtfYfKi9ytrds2+ACiIZczp79tCZ7SI33bfkaw6bxu+wsBDYoOcat3xoQvDwo+nwkV5h7YUdB6WOAJFgDdpYLmEgGsQFO2EFrt6D+oxnzPQm6/jc4fOFSWtwKf73pt14zcM3COJRXfbAHpNqPtlrhrayXlrF9YL3dAOKdmpulnVPBr1ghneCgclDq8OKNngvRMoi/HBkc5bzqjr/ijQJg0Bv5x1WmJF82c7xyg+8E7MLt8DlrtS32Jbe2kXGGNyciVcv6ACFhM8UkAilC4UeAw6MW1RvXmnEw/hcx9hu9u4OfY7W6uzNA0hiCzBZEYCMsxFM6G7ui6G8gWMSxYGD4I1/+qX8mA29v3PKl6iSjCwG/ENamtz5Mb8iYDsKt9nFICZ3obB4ydQUTn3bJEEAm+NjNqIJ4nBJtsiU993pKOqVeBik1/FueIu3e1b/kmZL5yRp3ta9/1Zmx7DPQjhxH3EkUnYrrZCaXwAUcmedZF4cGxu/86zMuv/g7V96Nluh5pjZtjEk1Nd2WVIyCg8dEPnR7YUN0iEL9oGyj5WaUJNy+o1gqcOxuOE8YWJdeNr3RTjm6PcTRX+po0cDWVnbb3YMS13Zj6ou/UqFYp2/GZ36M7bGxNMOGJB3cGxQu0/ApMMsyIZGF9vIgVcMQEYAbh9cFRdtBgrlApN9XdvmlpXOu1nRbQhEOKmXnJBuuTIUTo7N5pj7GsnjEgyN8+NB1jLfJ1XEUjBaPLNaB8JmiV+DYV7BQ3q8iblUIYhBZ2BsMdPw+GcilDmmcCB28qIcpKvWJMC9oFUwBKW7LjYz2ZqXuhRkhYMvUbuFZ5nEzvaIx5SevF9qYqyh5tPnfCNm1r4yJo7joTXwWe/tkxKJYwkZcfNfmMN0LFB8+KyFa0ha4Wpt1x9FmmUN3cHg/LtHzCcPdvajGiWdW44u5aEuC1MkbNGuRmwtpDz
+ Ddr1jGDR
+ XO8f+MgQGgCXWJfdDRWkUl/HdW1Qs7DNTWflKSpoS+1wZ/t28rKlO63nrZvwitWkIXtN+u3AqOAjyTnaqSjvCsGphRBPkupgWg0Fdq0VIQPt6tKpwrDauKn0Ui/5iSuK0mnT7bC7rUYiwou4fuZhcu+iA4l5u0rh31gx89GTe3Hx1CQEHRqHA0GVdO1UEh9NLwZjz3MgBSXjxx+WC7msL+u7t8neIUyXttCUAhTIqwHfzp24UDBJn25KEIvnQV0Mf+RheZG/YjaUXasQKkDnhbLHjtNuHpuXxm559wmvN2bJeNCqqvrV3aOcdV6/irLDK91JHJh3r8sj7yY3MkOtvr620rqb/x8piouRI/nsvXUKY0YKYV+tcfKslrklWlL6hHgYC1x4dswMPn4XjbFur8q5AtdJ0P35D6BT5dYZPBGRvkCLpYg5F6R9+1fjOYaoL69mD2e2npShzhGFDasrysrOVs+5CRWbhjSrPx0ywMMBahE9A9On5xw6SZ+CefaTGz6YakxPPGU4MbwtlF9hR+gR6vZ8rIVXxH5pe9uOwzqZ3t5lHzREEuPnmee9VDlv2TpFTEayuajradwWlIic64v6PokVJ0zBKUJP8ph8PaAeZhX9SI4gkaMipdZGQuuNRhnGmmG2GGOmrAIRXUm/TPKB1FO0Do4xREzThdAdTDeq2pvqcDHISZ9JjqCwvBScUnadpp5jxvYrbtmb+uoRooG7buxKpEKI1fDdoLEpJ79bhVxklG9YVYJfTSZ0yX/hGsoiHEoojVe8Sp299VJYOoodLLyoz1q7/9+ah3bTv8Lyp0t//pRjL2ADO983hpQGmwd3k
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,57 +99,124 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ARM: tlb: missing Fixes trailer for commit b78180b97dcf
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm/zsmalloc: Total row in zs_stats_size_show() missing
+  objs_per_zspage column
+- [Low] Documentation/mm/zsmalloc.rst: remaining sample tables omit
+  objs_per_zspage
 --
 
-commit ef0fca89685daa20e48bae4d13d9619f0ea98e5e
-Author: Victor Hassan <victor@allwinnertech.com>
+commit f10de636917372c7a274c8246312727208bc0be3
+Author: Liew Rui Yan <aethernet65535@gmail.com>
 
-> ARM: tlb: make pmd_free_tlb() a no-op for folded PMD
->
-> With CONFIG_ARM_LPAE=3Dn, arch/arm uses the classic 2-level page tables:
-> the PMD level is folded into the PGD (pgtable-2level.h defines
-> __PAGETABLE_PMD_FOLDED), so there is no PMD page to free.
->
-> free_pmd_range() still calls pmd_free_tlb() once for every fully
-> covered 2 MiB range.  ARM defines its own pmd accessors and so cannot
-> include asm-generic/pgtable-nopmd.h, whose pmd_free_tlb() is a no-op;
-> instead the call resolves to the generic macro.  That macro marks a
-> cleared PUD, sets tlb->freed_tables, and calls __pmd_free_tlb(), which
-> is an empty function without LPAE.  As a result,
-> tlb_flush_mmu_tlbonly() does not take its early return and tlb_flush()
-> calls flush_tlb_range() across a range extended by every covered block,
-> although no page table page was freed or cleared.  On ARMv7 this calls
-> v7wbi_flush_user_tlb_range(), which issues one TLBIMVA per 4 KiB page.
->
-> This was measured on an ARMv7 system (Cortex-A55 in 32-bit mode) running
-> Linux 5.15 with CONFIG_ARM_LPAE=3Dn, using a populate=3D0 mmap()/munmap()
-> microbenchmark: a 16 MiB anonymous mapping takes 79.6 us before the fix
-> and 3.5-4.4 us after, while a 32 MiB mapping takes 162 us before and
-> 5.6 us after.  A 1 MiB mapping, which covers no complete 2 MiB range,
-> measures 4.8 us and is not affected.
->
-> The affected code path is unchanged in v7.4-rc7, on which this patch is
-> based: free_pmd_range() still calls pmd_free_tlb(), the generic macro
-> still sets freed_tables and extends the invalidation range, and ARMv7
-> still issues one TLBIMVA per page.
->
-> Make pmd_free_tlb() a no-op when !CONFIG_ARM_LPAE, matching
-> asm-generic/pgtable-nopmd.h.  The real page table freeing path still
-> uses pte_free_tlb(), and the LPAE path is unchanged.
->
-> Signed-off-by: Victor Hassan <victor@allwinnertech.com>
+mm/zsmalloc: show objs_per_zspage in class stats
+
+This commit adds the objs_per_zspage column to the zsmalloc debugfs
+classes output and updates the sample output and field list in
+Documentation/mm/zsmalloc.rst.
+
+> diff --git a/Documentation/mm/zsmalloc.rst b/Documentation/mm/zsmalloc.rst
+> index 8132cd70a61f2..178cd8b74c02f 100644
+> --- a/Documentation/mm/zsmalloc.rst
+> +++ b/Documentation/mm/zsmalloc.rst
+> @@ -42,12 +42,12 @@ With CONFIG_DEBUG_FS, we could see zsmalloc internal =
+information via
+> =20
+>   # cat /sys/kernel/debug/zsmalloc/zram0/classes
+> =20
+> - class  size       10%       20%       30%       40%       50%       60%=
+       70%       80%       90%       99%      100% obj_allocated   obj_used=
+ pages_used pages_per_zspage freeable
+> + class  size       10%       20%       30%       40%       50%       60%=
+       70%       80%       90%       99%      100% obj_allocated   obj_used=
+  objs_per_zspage pages_used pages_per_zspage freeable
+>      ...
+>      ...
+> -    30   512         0        12         4         1         0         1=
+         0         0         1         0       414          3464       3346=
+        433                1       14
+> -    31   528         2         7         2         2         1         0=
+         1         0         0         2       117          4154       3793=
+        536                4       44
+> -    32   544         6         3         4         1         2         1=
+         0         0         0         1       260          4170       3965=
+        556                2       26
+> +    30   512         0         0         0         0         0         0=
+         0         0         0         0         0             0          0=
+                8          0                1        0
+> +    31   528         0         0         0         0         0         0=
+         0         0         0         0         0             0          0=
+               31          0                4        0
+> +    32   544         0         0         0         0         0         0=
+         0         0         0         0         0             0          0=
+               15          0                2        0
+>      ...
+>      ...
 
 [Severity: Low]
-This fixes a regression introduced when ARM was converted to the generic
-mmu_gather implementation and dropped its own pmd_free_tlb() definition,
-leaving non-LPAE builds using the generic macro.  Should this include:
+Should the remaining six sample classes tables later in
+Documentation/mm/zsmalloc.rst also include the new objs_per_zspage
+column?  The Internals and A synthetic test sections still show the old
+column layout without it.
 
-  Fixes: b78180b97dcf ("arm/tlb: Convert to generic mmu_gather")
+[ ... ]
+
+> diff --git a/mm/zsmalloc.c b/mm/zsmalloc.c
+> index a1b6161fd2378..10da186cecc13 100644
+> --- a/mm/zsmalloc.c
+> +++ b/mm/zsmalloc.c
+> @@ -581,11 +581,11 @@ static int zs_stats_size_show(struct seq_file *s, v=
+oid *v)
+>  	unsigned long total_freeable =3D 0;
+>  	unsigned long inuse_totals[NR_FULLNESS_GROUPS] =3D {0, };
+> =20
+> -	seq_printf(s, " %5s %5s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %13=
+s %10s %10s %16s %8s\n",
+> +	seq_printf(s, " %5s %5s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %9s %13=
+s %10s %16s %10s %16s %8s\n",
+>  			"class", "size", "10%", "20%", "30%", "40%",
+>  			"50%", "60%", "70%", "80%", "90%", "99%", "100%",
+> -			"obj_allocated", "obj_used", "pages_used",
+> -			"pages_per_zspage", "freeable");
+> +			"obj_allocated", "obj_used", "objs_per_zspage",
+> +			"pages_used", "pages_per_zspage", "freeable");
+> =20
+>  	for (i =3D 0; i < ZS_SIZE_CLASSES; i++) {
+> =20
+> @@ -611,9 +611,9 @@ static int zs_stats_size_show(struct seq_file *s, voi=
+d *v)
+>  		pages_used =3D obj_allocated / objs_per_zspage *
+>  				class->pages_per_zspage;
+> =20
+> -		seq_printf(s, "%13lu %10lu %10lu %16d %8lu\n",
+> -			   obj_allocated, obj_used, pages_used,
+> -			   class->pages_per_zspage, freeable);
+> +		seq_printf(s, "%13lu %10lu %16d %10lu %16d %8lu\n",
+> +			   obj_allocated, obj_used, class->objs_per_zspage,
+> +			   pages_used, class->pages_per_zspage, freeable);
+> =20
+>  		total_objs +=3D obj_allocated;
+>  		total_used_objs +=3D obj_used;
+
+[Severity: Medium]
+Does the Total summary row at the end of zs_stats_size_show() also need
+an empty %16s placeholder for the new objs_per_zspage column?
+
+Right now it still prints only five trailing fields:
+
+mm/zsmalloc.c:zs_stats_size_show() {
+	...
+	seq_printf(s, "%13lu %10lu %10lu %16s %8lu\n",
+		   total_objs, total_used_objs, total_pages, "",
+		   total_freeable);
+}
+
+Without the extra %16s blank between total_used_objs and total_pages,
+total_pages lands under objs_per_zspage and total_freeable shifts left
+under pages_per_zspage.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/9ce3a23c-6481-2b4b-=
-afca-8502607ef1ea@allwinnertech.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230030253.6581=
+45-1-aethernet65535@gmail.com?part=3D1
 
