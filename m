@@ -1,131 +1,96 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA13B606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 02:23:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 683B9606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 02:25:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=LvphIBxP
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oRvXxEO3
 Received: by kanga.kvack.org (Postfix)
-	id 89F016B05B2; Wed, 30 Dec 2026 21:23:32 -0500 (EST)
+	id 3234D6B05B3; Wed, 30 Dec 2026 21:25:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 84ED16B05B3; Wed, 30 Dec 2026 21:23:32 -0500 (EST)
+	id 2FB066B05B4; Wed, 30 Dec 2026 21:25:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7657E6B05B4; Wed, 30 Dec 2026 21:23:32 -0500 (EST)
+	id 210FA6B05B5; Wed, 30 Dec 2026 21:25:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 462A86B05B2
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 21:23:32 -0500 (EST)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id BB1376B05B3
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 21:25:01 -0500 (EST)
 Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 6A16F1C4504
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:23:31 +0000 (UTC)
-X-FDA: 85602681822.06.0430126
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	by imf21.hostedemail.com (Postfix) with ESMTP id BD9F51C000E
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:23:28 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=LvphIBxP;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf21.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.54 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 4E9DF1A0C0F
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:25:01 +0000 (UTC)
+X-FDA: 85602685602.06.0CAD023
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf16.hostedemail.com (Postfix) with ESMTP id 7FB13180002
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:24:59 +0000 (UTC)
+Authentication-Results: imf16.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=oRvXxEO3;
+	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798683809;
-	b=VMJCZ+DB9RsF/jfYR1p0T3q1TqzVVU4YY63KHVYDeG88q7oSJ8Z428ddIBxA6WlDXdo7Gn
-	+SmPiDMUU8+LPnzOTwVgB+a0toh9vKu9JOS8pzqapMGwFxow8RVD5naphyB+qsJDCu3GWC
-	h+yo6V6yTWm+Jk+If1SssEuYHEMtMS0=
+	t=1798683899;
+	b=JK3ZDyyPlsayb2n3/W4R/wySED2D9gh0lmihMC17oohmEH7K5xucQl5TeBdW7XjfQ47OLK
+	Jf++ucfKco3ixW3okfSqtYfFr5hZXqEEriWl8Vf5whZPJCKkUe+eDjTf/5xQEGs15Ja03o
+	BrTShUvjH7tHF/Gvw3WE2EDspte1Umg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798683809;
+	s=arc-20220608; t=1798683899;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Tc/UA3C5t0q0mxCHKZamCQdutpsnT6/HNEi07XgkhM8=;
-	b=xacf2uKQ7ba26oCodFl1vJViNZgO7a8BYwiCuHwc8VV3YjCMUeAZqmoUrzRINOq77yC4ZI
-	zuHBbnvNujBYgAzIMkq8OELaoyUtBxWWKhVdFohqHvlufEI4JJkcCrCTKBrS6ZTp7yorbh
-	sFETJAgaJarGtHtZ3WEIOgDX9VM+Cks=
+	bh=Q7jt7AJJLn3YtDY8TCR2LjuFWp7knIu9EN2Kr8YEQR0=;
+	b=5RCE9KXO0jCCVHF3IiHupQcQKUDwoUY48jdY0omEXjUV9VfpPfHU/edkgcrcjovh2cr+P7
+	OyOKUZX3P4vVGHekkAo5Q/XmZuxz9d5snSAp0wfbJqb4S9rZo/RX6Vl6+J05KZDFARJmXm
+	kLDrjkmsUuUxJLOSzq6PZvZuPCwacDo=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=bytedance.com header.s=google header.b=LvphIBxP;
-	dmarc=pass (policy=quarantine) header.from=bytedance.com;
-	spf=pass (imf21.hostedemail.com: domain of songmuchun@bytedance.com designates 209.85.216.54 as permitted sender) smtp.mailfrom=songmuchun@bytedance.com
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso4943099a91.2
-        for <linux-mm@kvack.org>; Wed, 30 Dec 2026 18:23:28 -0800 (PST)
+	imf16.hostedemail.com;
+	dkim=pass header.d=linux-foundation.org header.s=korg header.b=oRvXxEO3;
+	spf=pass (imf16.hostedemail.com: domain of akpm@linux-foundation.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=akpm@linux-foundation.org;
+	dmarc=none
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 96A4B6060E;
+	Thu, 31 Dec 2026 02:24:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06A91F000DA;
+	Thu, 31 Dec 2026 02:24:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798683807; x=1799288607; darn=kvack.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Tc/UA3C5t0q0mxCHKZamCQdutpsnT6/HNEi07XgkhM8=;
-        b=LvphIBxPIVYgl23ViBofFdM+FNhfUnhQvwGeaQ7e/QQn103Z6Ma2xb3jtVVZ49ffqB
-         DA3FwOEd8+GS1RW1HIAfu2NQt+iK5juYSznG5IpEA5gjL34ArGHnoTGeR79LIMm7YtSZ
-         DGQuUk88zoDRbsoESnOkYBRDuzZLnn9SGtq7twywtUSWip7UvK8jn6GWLBYHAhKsp2Gq
-         TwTv3m6ryEoAEF3fRJ05V1udE2RPcYFHyENCryoI1ojKEw0w0FYtKiW73TdGahh9YWtO
-         gSBWee0W/LZV5/sMDRLZQI393b0wyffA7pD+NJd41os8q8MKBgrudkf+pknBHEhFV9Q7
-         rTjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798683807; x=1799288607;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Tc/UA3C5t0q0mxCHKZamCQdutpsnT6/HNEi07XgkhM8=;
-        b=pY2KHC2ene3lnEtLlgdSN7rFvyNWx75oPpYeYXN03YDj+FvjVCShse9R/i/f9Oh1TQ
-         lJtXq48c717QPK3o/6IzX1XCsdYyufWPzOW3e9zg+i3Znq/WhQzUMDJUT6CZ6HUPhVPY
-         O+LiEkOwaPkocxNQ51SkUus1W1DOZMN4kgHKQxEF1awh5CKC/HHlSVaMZvHYYiZ+P5yU
-         nMPW9WbDY/toLIC0/gBhMto3wQnXgg+i5ZDnxSQmiwfFpR4B06pqwzqRtEWmQeZVJhNz
-         TGVsdoKGgvSoIQmpWHr3RMg9hnCklVp1nqRZPEFxcIj5Dxsjzt1KKjXTydChANj2FEXM
-         MUBg==
-X-Forwarded-Encrypted: i=1; AL+hErHnoxu9UWQtw88fsfcjK9T2+FJbVDn/cSF/SqEgnkEbQmeUCsshgmgJBMF84ggwFa668LmkjGRSKw==@kvack.org
-X-Gm-Message-State: AB4q+uE6b73qBotIQ1NorIa+ScIvPswayYu5k5FmE6WkUsl4h/ZBWUNY
-	1GFzcR/tr6MkcSrDs9xl6e5BN1PjeK0t6Wy5qdththG8hR855fIqHUxC2KoKCdynnXA=
-X-Gm-Gg: AZFdTZdggaqZKY1RFpPpl+lS9DcbJhv3APtD7XMTqx1OE1sQrDiL7CFaawAreqeniBR
-	IhaZgFF8xkzdMRe4zho5eNbtZfJR4TeMXgHvMxgreJJ7+ArJIeN5Iatvy/47FXOyb9pEvVI2BLv
-	xZQdWBsw/pq/zLsv87MRPzLdYsDNv7ffieRzQwCuqunvBMkqz+2EfKXK2sMatlFKEg8K6Ho354y
-	0+uDHamOIwFKxSHFNFFddPRTShyMURs7MxijUCAB/eTDFWUvXDSyc8I1Dl58LTKHqx4rEATPFWK
-	dwZAkRmwvlMQffgNc3eFn8srr5R/ewUbJb91phltecRcj0zhX4j1FeFM573kZFERNaMhTDSWK/N
-	hxVD+QvN+mI4W7kAga2MSKQC+zbqzYceN4n417KXXHHDObHJqijHT3PtWHF4kmwes0TGb61GRW1
-	lE/aO06SdrgiJla0Y4RErg1gnYQuWlCS7xkw9sm44AGp7iEB/5JL10dwNIBoVJWCpIdeQ6AsAKX
-	Tq9YMW0dkJGkEdi72YAok2louNSalYfeWNjz50PeLYW3ugqUG0UfRuL5FOFaAt0OCMuoYOQxVX3
-	D58o0Ix8QUBE4oLXmWbthpRwLVW7RWJzkBw4IBrmVRYcNfTy/0lBsqwHamMaE0fggOgTHk4yYng
-	ad+UGmSFF+j3zo/rSQQ==
-X-Received: by 2002:a17:90b:39af:b0:3b8:d7ee:8fbf with SMTP id 98e67ed59e1d1-3bbbb6b5b45mr23656640a91.32.1798683807132;
-        Wed, 30 Dec 2026 18:23:27 -0800 (PST)
-Received: from n232-176-004.byted.org ([36.110.163.103])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm44409143a91.11.2026.12.30.18.23.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 18:23:26 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Heiko Carstens <hca@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	linux-mm@kvack.org,
-	linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mm/sparse-vmemmap: reject unexpected PMD mappings for HVO sections
-Date: Thu, 31 Dec 2026 10:23:20 +0800
-Message-ID: <20261231022320.2555944-1-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210115613.2684136-1-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
+	d=linux-foundation.org; s=korg; t=1798683898;
+	bh=Q7jt7AJJLn3YtDY8TCR2LjuFWp7knIu9EN2Kr8YEQR0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oRvXxEO3cNGOXKSM+5kUoowM7aZz2VmPZgV13SZZqYfvZJe9ZXIOlgBj5Y+8hOHrI
+	 Z1XTxGD30g8Z6vp9gA0BffpCJG1PsJ/ssJneTz2pX4W3sObidHsPlXgfMe90p9u7Nl
+	 WhTKVRs2JHNePCbYtx8RCh/wQXlWxy8RMEuxEl/Y=
+Date: Wed, 30 Dec 2026 18:24:57 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: sashiko-bot@kernel.org, "Michal Hocko" <mhocko@suse.com>,
+ linux-mm@kvack.org, "Robert Kolchmeyer" <rkolchmeyer@google.com>,
+ "Johannes Weiner" <hannes@cmpxchg.org>, "Shakeel Butt"
+ <shakeel.butt@linux.dev>, "Muchun Song" <muchun.song@linux.dev>,
+ "Roman Gushchin" <roman.gushchin@linux.dev>, "Michal Hocko"
+ <mhocko@kernel.org>, "Roman Gushchin" <roman@kernel.org>
+Subject: Re: [PATCH 1/4] memcg: make the per-CPU charge stock page size
+ aware
+Message-Id: <20261230182457.ecb09bb1ca31d65c6816ac8c@linux-foundation.org>
+In-Reply-To: <sashiko-outbox-293478@kernel.org>
+References: <e0a356c2f0bc4db08483e21f4409601e.0@linux-foundation.org>
+	<e0a356c2f0bc4db08483e21f4409601e.1@linux-foundation.org>
+	<sashiko-outbox-293478@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: dzj7r6yet95na6dsxstrw7zc9yjzpxi5
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: BD9F51C000E
-X-HE-Tag: 1798683808-874299
-X-HE-Meta: U2FsdGVkX1//FAKGXMmTEnZxBzGSRhH2MzZt7u7ry931d2H5lHFxhpH+Jw9Ym2GHRJXgcfNkY4yM16qUrbEHkP1FKUL0l04DtJckV8hRGAyviL2depKN0GEkYJYHlogGyBKze2ozSc15woeYFf6mI886ILIdMy6A22SZpCQ+YqKGpDs7eVazaOExaN7+VtAKJBU1E8Af2MT5qqpsKXxaxUjv7CKfr1ClkH1yv6K8IP9hLeSlm5+auJbktkTyt0LTqnYi+gv7bc6NU77vDR+9gYXnQ3E6zMUlMxT/IXMS/OYZQWYZEk/2gYpRciDYaB/R6zIjjg0RbHhoWDg8pj2SxvZ3SejQx4NUBGJyXy1rLB4/JhEQK6rgVDb8cQqB+WbTurlkMaQAiOIDR7IcGxWcPfttLBqjYH8+Hd2Tz0qKEj3AnayeLNejlAp4YGUs/0MgXiXVFf/rABXR6ALvG/FqiJe9x5OVoSwpm8G2xtfoe3O10IC9ZBFOboCLE5OkXa7j2P/Hq3bTFItDZCvpS0RIf8AUfyn33QWpCs2LWyF9FVfOOYhJFPT2bpnlNaTfEoNZ1oEWVtw8j7dFokVWz67RQPfnujQ26ZNuFWBb9MTsH8fMZpVSdV5t9tTR/vZpPHuplR98HW8nMon1eBzMDaa7rxTRN65/8T3QBS8L8AKlKL5J3LRq5IYb1kpruzXZThe37VG2glajTwwy8YIsVde80OpqDxbH9PeNPaxSQgLOc2SItgAyoHcT2jXr1IgjE7/Kf/UbGiFRhVqH2WnforBDGaFEBkPRh8iXqTa4ucDsVhvMJYIA5Uydpnl8z45SdDL/pjUk5s76Fidwo5cpRZkqXzrzpLyLwhfzaVCufomjCYKxLONgGu3wcRaiOcebXRdKXNqzNVddb1v/FoD0NRxu7NYevtVfeSmn8fCgjKRZs7icnSCGQK0q3hz41z1JzY5VJNuVEIg7J0TIvl7ilUN
- XlNgNCG2
- zYkTaKBTsnTaEkz89EhBqP/xUI22N0ZQDrYKY2ITkcv94d9X9Ne1f9iCm95/G0Cpo8S5CYToR8o6A6NeBRLgbd3jQQyIO0hOPmeVh0j8V+xwmGZ3gBNhdepRUFTCNFFeEOC0bUdoql12TcHmNT/Yr15LaAVMP7sP+T1AbWm8EQX16nVy91vEhgbHrob49ezHzMNvq5n9xXGpsUTTEEgcTUP+BX/8VIwQAt8c7favt8DD78rMRFpggHEpeVJrkj5y8W2mbeFZe6N0BNj+ZpMiKP4KndMDoj6tPUAx4HgteQuN+RfPqazOPW0PVlShEZfkBX82UQDj3iSt0GAUHMgl9LLyRXZbn344SCX/L0y5Tuk8cjPNbC1GdHbi4FOOe2oD9/3vuiGoLvJbjli/OKhZnKFaI+QLZKJR790zWpsk7d05H6H5PztSOoSod+I6M8E2hU+tSTtwh7aQ/BBEWvSEMHzZ5EolSWKWVJKcXfrZcXakpwqT/WGzCBRH6CYuMfMkxAKf3mmjaQeC+k18ckkMox373iyjc01X5L16+
+X-Rspamd-Queue-Id: 7FB13180002
+X-Rspamd-Server: rspam03
+X-Stat-Signature: hmsgnfmmzow88f1td63km8eat3iuqro9
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798683899-538748
+X-HE-Meta: U2FsdGVkX1/OIlsQGVW2YD0y3n0jGo54JK9yjHjZRzdHW//YlExn4C2U4VBJbam1D4+1pkDiv2/y+BrCS5qWHJFG65V10qtOtInwAIB8Ai53X9BcJylCl/cL+OjyZZKsG76gBCRDtqiNE9JTEGHiDIMesUZ/D42rwm7GFJr7Hd3bICNMQeudnY/DBWNrDdFbUBVid+xPX8uVx6KwjO4H4PN6XcAd0ebXjK4vrU3fGsKQJRMC1OCf6Ae7MYSqO2EgYJ4/1cc3n4jHQncol0XFcOxg9KPR4NWb909zPqx7I5EOyOJH8UG6N7yrPmR+0YCitIuauNNlIaMaiva7O3np/HyYywRlghG6l2VYz/41hzzwRNLIlslEwGUCu6r3TNl6m4uKJopzDia9b91XQvSXuksG/TceP1yrhveCBBMpSrCCllSi806p0Vrv2gXkeDjhd8cZk3jVVGXk6GU1m3sgoD5AIVzt106QmpS9pzadNr5+IYeJAJSJd3vIZnpip8ba+G9n387EHZNBeBFgi2jV+fU0ym+Tp8CYIdx+9buhB2P+BkgZkGMb8jvJ66e+gwVmNY5ZbO9F1u0lFlCrjfTpcyKdNHXdDh+FC+ahmYwXDiiBzXIo+YzCJ5ER6Ch0GfW1JRhCy7TPw/wFbJOLjkMAGi5rtUeZ/Zrp8EN9w/r7QCvv3Fl3hOMButpy8R8Eo951oRLpHJAI5+8VnMET2ZhWr3jizq7aae5zdRla0RLtPc8RpxwjBupkSKQOfP9yy0A7E1IwsHj2/mFN8DEWjaKNMq9GUWFT5YBhJGVmGpLIfNBCg2JEJZvnIKRzJlz8qfDgmSLZI6rP9QuTeZ/t6ScqYHgYHTxdQkdCE37OrHkOo53a6lsaBjuM5WWIfaaBj17pwNqk9SKCzXmSH+U/H0KsqECgPglMgbZ7+A5gfk8gjUdCSWI6M8Kc5ETlV/LZ0tt/NEdqphHTiN5GperWFMx
+ Hz7byiNg
+ /EI1JL/iiPJ4ZbgAIEXFU9KD3bQ0N2fErARuJukdu1GYi6nj/7ZQnBGwbQ7N/PnplZU0ARiP7U5T/ZR8NpBxtSlHQ7UiKr3KqJQU6P0Pw2NLs0auDz4I8BhwG5IYG3EhyI+wCTePxKcnJIPTXsR50Zzl2RZRn9y2Y3gO1mlhloBflOpDS5gM3rA1SBylPrenv/XUKtSDno9vKiz7Y/25rqAjZT132rGFWQk7/kXAeHLZShBhzKQuJr5fCesq0dI6RrPMnWuYNSSJvC4KEN3VckmMAaNaq1r3byDcLrGSQFHIFhNqIqJ5hwyQHM8JhPHAOFQou/scJ3vTjxqjEcNuP58HAsexFEhtn3g3uzBUlEMjvc6eKk1GrefBptQe9uv8a4xTlk16rR1+Bk4BZb5PfThhxSdPfPNOiWp7H2OubS9n8HerCAb9XJevmfFjoNtnpSUpDoXkAi1R8dFY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -134,66 +99,78 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An optimizable section can span more than one PMD even when each of
-its compound pages occupies less than a PMD of vmemmap. Finding an
-existing PMD after installing shared PTEs can clear the section's
-optimization state with read-only mappings still in place. Later
-struct page initialization may then write through those mappings.
+On Thu, 31 Dec 2026 02:06:24 +0000 sashiko-bot@kernel.org wrote:
 
-Reject an existing PMD when the section or compound-page vmemmap
-covers a full PMD. A neighboring section cannot account for that
-mapping.
+> > index d2f747b0c5614..19241dac727c3 100644
+> > --- a/mm/memcontrol.c
+> > +++ b/mm/memcontrol.c
+> 
+> [ ... ]
+> 
+> > @@ -2822,7 +2827,7 @@ static void memcg_enforce_high(struct mem_cgroup *memcg, unsigned int nr_pages,
+> >  static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+> >  			    unsigned int nr_pages)
+> >  {
+> > -	unsigned int batch = max(MEMCG_CHARGE_BATCH, nr_pages);
+> > +	unsigned int batch = max(MEMCG_STOCK_HIGH, nr_pages);
+> >  	int nr_retries = MAX_RECLAIM_RETRIES;
+> >  	struct mem_cgroup *mem_over_limit;
+> >  	struct page_counter *counter;
+> 
+> [Severity: Medium]
+> Can reducing batch here cause moderate memory.high overages on >4 KiB page
+> kernels to skip both reclaim retries and throttling?
+> 
+> try_charge_memcg() passes batch to memcg_enforce_high(), which adds it to
+> current->memcg_nr_pages_over_high.  On return to userspace,
+> __mem_cgroup_handle_over_high() resets that counter to zero and calls
+> calculate_high_delay().
+> 
+> calculate_high_delay() scales penalty_jiffies by nr_pages /
+> MEMCG_CHARGE_BATCH (4 / 64 on 64K-page kernels), and each refill is then
+> checked against the unscaled penalty_jiffies <= HZ / 100 cutoff before the
+> MAX_RECLAIM_RETRIES loop and schedule_timeout_killable().
+> 
+> For single-page faults on 64K-page kernels, charges cannot accumulate
+> across userspace returns, widening the unthrottled, no-retry band from
+> ~1.3-1.8% overage to ~5.2-7.1% (and up to ~10% on 256K-page kernels).
 
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
----
-On s390, the vmemmap for one sparsemem section spans two 1 MiB PMDs
-with 64-byte struct pages. This patch will be needed when s390 gains
-HVO support.
+Yep, this is one of the minor issues which I chose to leave
+unaddressed.
 
- mm/sparse-vmemmap.c | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+Testing on a 64K-page kernel with memory.high=512M found that the first
+throttling sleep occurred at 5.37% above the limit, up from 1.56%. 
+This agrees nicely with Sashiko's calculations.
 
-diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
-index d67272e20b3b..80ce48404287 100644
---- a/mm/sparse-vmemmap.c
-+++ b/mm/sparse-vmemmap.c
-@@ -357,18 +357,25 @@ int __meminit vmemmap_populate_hugepages(unsigned long start, unsigned long end,
- 			unsigned long nr_pages = 1UL << section_compound_order(ms);
- 
- 			/*
--			 * A naturally aligned HVO compound page covering a full
--			 * PMD-sized vmemmap range cannot share that range with
--			 * a neighboring section. An existing PMD mapping is
--			 * therefore unexpected.
-+			 * An optimizable section is populated as a whole
-+			 * section, and an HVO compound page is naturally
-+			 * aligned. If the section's vmemmap or the compound
-+			 * page's vmemmap spans one or more complete PMD
-+			 * entries, those PMD entries cannot be shared with a
-+			 * neighboring section, so an existing PMD mapping is
-+			 * unexpected.
- 			 */
--			if (WARN_ON_ONCE(nr_pages >= PMD_SIZE / sizeof(struct page)))
-+			if (WARN_ON_ONCE(section_vmemmap_optimizable(ms) &&
-+					 max(nr_pages, PAGES_PER_SECTION) >=
-+					 PMD_SIZE / sizeof(struct page)))
- 				return -EOPNOTSUPP;
- 
- 			/*
--			 * A PMD mapping from a neighboring section may also cover
--			 * this section. Reuse its ordinary vmemmap backing and
--			 * disable HVO.
-+			 * Otherwise, the section is not optimizable or a PMD
-+			 * can span multiple sections, so an existing PMD
-+			 * mapping may be ordinary vmemmap backing from an
-+			 * earlier population or a neighboring section. Reuse
-+			 * it.
- 			 */
- 			section_set_compound_order(ms, 0);
- 			continue;
+Patch 4 addresses the excessive throttling at large overages but leaves
+this issue unresolved.
 
-base-commit: 1d13ac1521613f14596217d28de93389b3cd2924
--- 
-2.54.0
+> [Severity: Medium]
+> Does calling memcg_enforce_high() with the smaller batch amplify
+> memory.high reclaim work on >4 KiB page kernels?
+> 
+> On 64K-page kernels, try_charge_memcg() now calls memcg_enforce_high()
+> every 4 pages instead of 64, but try_to_free_mem_cgroup_pages() clamps
+> nr_to_reclaim to SWAP_CLUSTER_MAX (32 pages, 2 MiB) and
+> do_try_to_free_pages() loops until that floor is met.
+> 
+> Under sustained allocation above memory.high, faulting 64 pages can enter
+> direct reclaim up to 16 times instead of once, amplifying the reclaim
+> target up to 8x (32 MiB instead of 4 MiB on 64K-page kernels, and 16x on
+> 256K-page kernels) and multiplying LRU scans and PSI memstalls.
+> 
+> When memcg_enforce_high() takes the use_high_work path (such as softirq
+> socket charges), it also queues high_work 16x more frequently while
+> high_work_func() still reclaims a full MEMCG_CHARGE_BATCH (64 pages).
 
+Damn, missed that.  I'd overlooked the SWAP_CLUSTER_MAX minimum reclaim
+target.
+
+Successful reclaim can bring usage below memory.high, suppressing
+subsequent reclaim attempts, so an eightfold increase in aggregate
+reclaim targets needn't translate into an eightfold increase in actual
+reclaim.  Also, multiple schedule_work() calls can coalesce.
+
+I think this is minor but there's potential for additional reclaim
+overhead here.  Let me do some more testing.
 
