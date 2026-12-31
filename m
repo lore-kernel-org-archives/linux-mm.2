@@ -1,93 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F92D606A685
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 09:01:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBE43606A683
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 10:00:09 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHUeq0zh
 Received: by kanga.kvack.org (Postfix)
-	id 90B5F6B05B0; Thu, 31 Dec 2026 04:01:34 -0500 (EST)
+	id B174C6B05B0; Thu, 31 Dec 2026 05:00:08 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 8BB6D6B05B2; Thu, 31 Dec 2026 04:01:34 -0500 (EST)
+	id AEEB76B05B1; Thu, 31 Dec 2026 05:00:08 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 7D2A96B05B8; Thu, 31 Dec 2026 04:01:34 -0500 (EST)
+	id A03E96B05B2; Thu, 31 Dec 2026 05:00:08 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 5B4596B05B0
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 04:01:34 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 162CC120D23
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 09:01:33 +0000 (UTC)
-X-FDA: 85603684866.09.FEA7C85
-Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
-	by imf20.hostedemail.com (Postfix) with ESMTP id 67B8C1C0004
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 09:01:31 +0000 (UTC)
-Authentication-Results: imf20.hostedemail.com;
-	dkim=none;
-	spf=pass (imf20.hostedemail.com: domain of 36hk2awkbAFcHNO9zAA3GzEE72.5DD5A3JH3G1DCI3CI.1DB@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 74.125.231.75 as permitted sender) smtp.mailfrom=36hk2awkbAFcHNO9zAA3GzEE72.5DD5A3JH3G1DCI3CI.1DB@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none)
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 31C236B05B0
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 05:00:08 -0500 (EST)
+Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 24487160C13
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:00:07 +0000 (UTC)
+X-FDA: 85603832454.18.E57B6FC
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 33C6740013
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:00:05 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nHUeq0zh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798707691;
-	b=tYODo2ooNV183M3NawsONqZE59DcHfTJo/7PhJXMmpVbz8+rAC1xgxBY5kMXH+yfj+KlDM
-	dhPpohh+26UrvTihDDq8Dz2pt7DBAMScHolT5wOOicY7Hx7jD2G8xHlEfd5ueqsRzf37f2
-	Nz3lL7rwujxICzcVvhWJfF+Zqtq+y+g=
+	t=1798711205;
+	b=n3wYF/0B4yTqKXeWl/I6qAgwDhi9yCG3WfiYsBW3awHc6x01CfL7f3Rji9J1EkNf8ZRP4I
+	wFH/LcRoh93lmMnKQorRW2c/0pm/PPuWaTfTurefBmiRmhrVUQ1tCCe/crT/a/0XwBidLp
+	TlHAzZQMAOfyFU8a5toTr6pZQ7QDPwE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798707691;
-	h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references; bh=LSQ/pNjqbtGYh1XCV0Ff/K8rLigJQsCQxPJbfRY/DNk=;
-	b=qO6ewoqx83lGLJtztVyL8F4JRi28stSurHFeh4h3DYTW0bsFHrcP63tuEdNrTWbY7Snlh1
-	QGRUeAT1qlcT0tQmsVad0QeN1LYVJWYMUMLKW4TLJm6eoAVCqSrb+8aPQyZOL53eleYhni
-	m4skJdNJJz+7K7q8+ASeoaf3ecibMHo=
+	s=arc-20220608; t=1798711205;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=ckJ2JAynRbZbIWHMN/hIGQZKM7+4Fk0Xlds/I5icR7Q=;
+	b=FhdPWAQ2N+8IRmzvs9Kn+xUYRqZs3Y9hTWXf8Fkt79bCHAjh4G7pWiF5cvOr6XBfnssw8s
+	krojQ5VcDppeePwhgCPvfxJ4VTq93E49pXzHqiQRwnpHIDK4yXJ9+w7vY5fCxUvn26SB0g
+	eLHGWgA3HE99E3ZiJJ3vEKHac+032vU=
 ARC-Authentication-Results: i=1;
-	imf20.hostedemail.com;
-	dkim=none;
-	spf=pass (imf20.hostedemail.com: domain of 36hk2awkbAFcHNO9zAA3GzEE72.5DD5A3JH3G1DCI3CI.1DB@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com designates 74.125.231.75 as permitted sender) smtp.mailfrom=36hk2awkbAFcHNO9zAA3GzEE72.5DD5A3JH3G1DCI3CI.1DB@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	dmarc=fail reason="SPF not aligned (relaxed)" header.from=appspotmail.com (policy=none)
-Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-531a20046f5so344113fac.1
-        for <linux-mm@kvack.org>; Thu, 31 Dec 2026 01:01:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798707690; x=1799312490;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LSQ/pNjqbtGYh1XCV0Ff/K8rLigJQsCQxPJbfRY/DNk=;
-        b=NknUAVgykHbI1/5NLQMQOmoDIiZnlKJv/3E/imFg7PTenlOrtbgc3D5AA+aLulO7Hm
-         Iom75NuVzECIXgcIETSNYbkYXJYiJH7f/8pml3LiodSlK6NoA55S3Fg5AImlj7/EVjSG
-         RMOmg73DwUOPBdvdXQX5g+0K9bAseie4FjWjx7LLru28/9I+/XO381cu1u9dQ207st+N
-         2ep76GnAu14UTdNHOCxtcMZ86IYCCV9goH3SDkmNYwDdncWhQzvhxA8jyr+/oD41zRr4
-         eEpcky6sdbmg3hbhj/f6mULhK3hvNwOxTWPLYBUo5mKz0VxXKQPzlhtrsK7TvMHQGdq8
-         jTog==
-X-Forwarded-Encrypted: i=1; AL+hErG+5gHMW5Uaf4MxS/l6/P/cNDa+HxHsW8pvhBAR5UaGt//++tIvIhPvKZPffHHKv75rU33qM/txMQ==@kvack.org
-X-Gm-Message-State: AB4q+uEA9h6xSHVx+oQe3QGJG4MsBOdIQBQxqH3z2T+wFrLXOO/Vj0JM
-	5d7z8mzU9Fcnkjlc7i7ciEF3xiBF/MawvkNFl7Fht0Q7pB6Ch7xclxl0uhJfDIjfOXM+QHhqQED
-	MmDGtxzKztXmJ3VmnmWoSjQ0Ned0q9x8UWftsv1KYVR8/FX+NXFsprBb90N0=
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nHUeq0zh;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A986C4153F;
+	Thu, 31 Dec 2026 10:00:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365481F000DC;
+	Thu, 31 Dec 2026 10:00:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798711203;
+	bh=ckJ2JAynRbZbIWHMN/hIGQZKM7+4Fk0Xlds/I5icR7Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nHUeq0zhmpOWO/S7QOsKXjvS5e2MOzMU6bMRtMAyQxlBDLoaQ37HbTIDF00cRFk8f
+	 8caSvjAQBBzctBEpAsrSSK38PF27L8I83tafF4Ojc/2NWi8AC8Apq+J9lZn3OVQ1eo
+	 4npRsRDHP3HGC0V6heqEj4TVebAiK/tJoEP2HweyvimBXSrk88D3O+Hv9HN4M/xWrD
+	 6iSTJD/D5wITILLFYlyfhrXKUgyuHEcPOsg+XVQo8+hdvi/zCYXW6zdVfwilB6tjGX
+	 RYh5GQj/FbU3pxPOeAfH+cxsubKOZ3wvHJLpElawnWJerG+2Q1dTsT0NxsDOWBrTEZ
+	 qykK5cIuljg3Q==
+Message-ID: <sashiko-outbox-293833@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michal Hocko" <mhocko@kernel.org>, linux-mm@kvack.org, "Robert
+ Kolchmeyer" <rkolchmeyer@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Roman Gushchin" <guroan@gmail.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>
+Cc: "Muchun Song" <muchun.song@linux.dev>, "Michal Hocko" <mhocko@suse.com>
+In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+ <20261230095927.237372-1-mhocko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:660c:b0:599:db03:f533 with SMTP id
- 5614622812f47-599db03f820mr253591b6e.15.1798707690444; Thu, 31 Dec 2026
- 01:01:30 -0800 (PST)
-Date: Thu, 31 Dec 2026 01:01:30 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b3619ea.2d87765f.1a89df.0022.GAE@google.com>
-Subject: [syzbot] [mm?] KMSAN: uninit-value in sw842_decompress (3)
-From: syzbot <syzbot+c57728cc946747c9f5fd@syzkaller.appspotmail.com>
-To: davem@davemloft.net, haren@us.ibm.com, herbert@gondor.apana.org.au, 
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
-X-Stat-Signature: 73uyoohds5jfqg5e6h7bxw6by8ggz8wy
+Date: Thu, 31 Dec 2026 10:00:02 +0000
+X-Rspamd-Queue-Id: 33C6740013
+X-Stat-Signature: wf4ena4qozj9r7odp17sm36tohhjfh6q
 X-Rspam-User:
-X-Rspamd-Queue-Id: 67B8C1C0004
-X-Rspamd-Server: rspam09
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798707691-533135
-X-HE-Meta: U2FsdGVkX18Qh875YoReBQWCs1aK+lAlWq6IbZvM4hNqIoIcBifk6ib1V65r+asSJbyLszz+8dB8L482nPxiWnUIpXewggnb6GHdIWMNR1MNhJMiB+ukmpyOgT72XBSDgppnCw8r4hcfhk+CrF+SKccJ+wHLBhXsQL+7RiLQUpE6WhOcNECe1U8VRXMD+kKtSoNHQaKld5ZJaql6Qx0XqbAXWIqGzhqgwp6X5UL9nqUf6VyGoWQl9mI/42pPCnPK+wmU+lMUvIHrGx8EVF/tW4CrfuzQ942eTCud+bVnp3F48SacODa/TXh/D9GKHBhlp+3bcpB0iZJawkFv314Bxr/fld3j6uQS1AtaiQIYwOmZU1sBzp7bqbv6KZfoyDrzj2z8ctuzm3kKSEI1ckgiInMFrHtlsLimn7S2uW7hcGjzpzfl5f59zHyEzzsVlRcKgxtjvtPmKOaWU6UXMAwNayCdE6f8NDOYZAbleVdupnNc7pJIeEKO0yOjH9PirylN53QJzQP+QPku6otrLcKlKECG/uHLKj8eCOBLzVYEjcmcRB+BzmkygmCZeruNmxciktjGEWdpxRbA5kVXjzDHzmvO5hNOr/CEC+H3Jvwk6lxxwX0EvZ6uudRmXrEwdeMxLxEqD2sWhDo3qJ28r9Z0YBbhvC+iA83oA/HRsaQeiNrmnxb6ITDA8FQJZ+Tn7UGenLrUDRn++WBOv9jRidSgD3VQ1ULzJeu138/rh9s9cMqZvXrI4QejIBjRIdsmADYG6kYS0ag/iGMfrB7GozluPdNALE6r+dDIkkyqiwNTwLfSxDe3vbYV/j8GdF2ClGuGqJi3AiwO+ckgwTtR6KJRsURdPmutDRpH7FKtyYl86z0Y3puA0NAs7iV6pi2r4cfFBLhAGlNGum3cI0Fmxxi0pACNhWSfVoYeyMB+cFVjnJ1a5Nu6hO4YTzVZLdeK33g/sLYRrXr3R/M7p16N5WZ
- IZ7pZzrx
- bYpfGj9RKE2JOtkFwKxFX8NYy4IarFW8LasxRDMy+2nmCoIFZScmixhlhtx/seCafCs9b0uM2AqstwKA4ZBiwoz2d5QV92K0GKSFGDHdWQe6rsPGudTZ64siw2rQl1VQz3XVpPzYgVHJbhXjAolenTJE+BSYVHJp8Pc3P+2jP07KFhKWbUok7pACHVxgZxXRdb35qyTJPSnVbvjfSTLHWkUmugs8hMOf+LEoGYUxge6lOyZYoeYt+SV7hLEK+V9fAjmXzjWryIM5+ika+/mWCJUUGfhIZlFfs2iP/6BeVT517O2faBkm54llYT9e+yPVix9FO2KGlg1xj7SvjHGyT6IV+QXBc3YQAlLx1TaggEwZ8xcdaQ/YBnKKV35yGEiQBkFVZ8SQXn15zUAPu7fiEmlJh/9pn5fqhEQ9gF2XEJRmTxb4GSbmu1clYVxf4hrp3bCjq1III1EpY7X6brfc4YH1gtuDQP6UKZH4TqhFEL6Mnv5JBvX0s1ObpmY2Rf+Zut7yNcgniQfPQrIM7EYY/74erj0pK5NCHjlgHthI6tC9SHIqd2RwLSqaNPjIuuAyjTk9/1hcVSUoBE81AIIic1hfe15jFxjBl+cVmzhXclC1+JOhK+BYw1G4et79PoUWiryvuhAo5wBm9FYDZ7JfYyhYWVlLeh9MH/gt4ocd8gEHeh009Wa3MHpNTuxkBvVH+h40hgYScvzMkAnrJcR8kHgbV2aq4h2ZN5uFh9UyEv4dbxb4SYcS420A/ym/g9rgw/bSTprjFGiVrRy367PcQRHl2lWg3johYGxO1Qfrdb79HwTWeTPSKJpSt/SQMiWxlgVMl+gbT7dxYpJSb6aDLludQFXUAdf4QzvmTbHm7d5jCRGlkhOkpzyF6mDy9HPTJmpMdPDQ/RnfYzo0yaDlyha4g7pG01VHsI7DG/uFp0/5SpLGYujgG1kEPOVGNFP1WxFhzOI2aQyfJOkjHYvplcAs6KH0u
- 2n5hqnN8
- y1Wd4/8en8U5W+WWHhd7W7BdFOY7YOxeRSMFBWhGX65zhPdqUrnFtRlOpF/7zu004la11cScdCDIEEclSnSnNbSXCwoNSXzw7X42FH8nvA9/nFcMtx8nA1s3qh/riGvz6kWm8013QVpkrzeaxAp9jheAtAyro3kPiLw+4VKYBA92TDs/cuWL6JhGpsMi+CPraL7iHka+ekozlOPNmd5/a6gvLm6Fzg2x8Ji22obhGg6Dtep38k6YigZgoFM0nA4DEfHuqvm/je/OeW0PT4/xzCnbKtmr6Jg/3GzI8kvzcyKoMgTblqSZ+VpuDE3Y1mf6A0O+lrVsxB6DPHmMvGgIwnl2eg9bvimv0i3r/crTp798ZUVKRUh7Lh57SVSR/YwJ4t9I7ZCtrP6/h6rGt7f5N3RbqZ4nMnjls7zTIyrAUr/mwpUJpwfsE50TQQdlDn1aD7iYjRRRT0guC0w2Z2NDRBXjmVOe+M0kuBalmrr9zMh3VdyrWbex44InAyuVjuBcQMyH15YUDftu69tyyO4n048GP/HMFyU8JLHJRnarq6s4PL0RtgYTy+HLm6Uka23yX4gZgbf/MaAugyTzPdUb+pNYAoXxqFfAYc7AwsXZ6IXG8gX/TDuu9rSciyyjgGv2hTyGnukL2zVQT7+fl4Xa2Q==
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798711205-195947
+X-HE-Meta: U2FsdGVkX1+rFZ+gCilPUwVY8VuD0IpN0ToMF0dLWhBycov7xVi3LRa4iotqJdq+4UpvaF4T0yhasEw7Um9iSITHlTN7ypOtahKHsJXsex971IynRnZavuwzVBFrCDuJetsZ7lHsttTaNlzZNQUBRhzVjQnsx9+qHxQbtq+qLKtRWnMPGYYPglnUDE75WoNSTbEurEKPanjSDM08Iq45oRxRPrAFk5qEocGVwt3Wyi9ayTpiaZmMR7OVJnGgoDp6GAoOXk2S+5pfPMrODLk2oTFmdRm7BEQN5ASqqLHEtZAYa/YeCwUlndTT9OACViT6Tyxb/vBHG/TOR41N5dH4wA678dx/xA932lOwxIM4ZHCh7STa9Ck4VJws7q6N1dqIqgBXZWpxU3sg37YD73c1WTb9ei3ob1m3oiububgWaoVGIjSVAyy+weSt43IrpkgXOqht/PsLzinCRxAa5xeZ/0h8Sqrircw+wQtiS5plSgKQ61LF/4RgdofWc28jsL0FblOdNexFefyXKTdK5ruQ+KzTzkqETTAFNmq2zRIsEe4Q91maG8GrZ+vkAfXt7mFiBjLk3brNWI9Snyq1Jpzm2xgOg9UeQM+yHW08Qlp0og1NrkLHphWg4TMER3/AQ7Xf/M/chTVZQNSf7tzsMeOa5xcweuIxjd6BCq6KdHcce1LhPZasuT5yuEN+1ap0v4crlyrX21MBlLWBQllWhEc3SHHCAqsKtJejXgWnDM0mFElvdw4aQ9wA/h/qLDj6R5nfSMRSyfibL6ljwoUxP4fvTJKstWF5LyvikLZgPI1wk7qeFnGageP6LfOnWGrgdYlzRGiebfMbB8iFzrDht0aZ5OxMBoqfzHK1wiIcIF4EtCJNayriMnib24/q77b60qjJ/FEUH2cNhQAYmlbWOhrABHSTy4GSX29SUmT39+9ZcccCTnMIkLWA9MOxArjKpU8hRIP/jKFaa96QY9ft+av
+ BExX1DUL
+ h5jr4nv14V935jQ6t8Zy205wMSilegq3pHhx5vYAHFrchDvZ6iASq7DLwLyP4y7aHQfVtK+93OLtT8CwLbiYXVnMYeRufyvBCwrm1Qwr6phrDZ5KZ71MEW/zkovycVreuGoTGumhwmYZ2asPBDwMXCbx8BNRc1zH3KSI8hO43AtCSZLMJ7JdS9RapzLaJKIPcSmsYP7jqj3N6nafA9pwr0gMMLLH2ZopRuyV+EVxHSp+oPzyiCR8tdlczcSjJilO+AwjV7CcJieJ3dDIlnOSqGV8ZDLfAKeVEgUIjZpp8an7NR3JdFgYM8IX6hcqhIt0XHFkLmRO7A++XWUluw/P4+PH0zK4Ag89vcqRtJ08Tj4b2AIKAYVMslC52v+02PE2EIsFXHhyZ9ShEyUOMwzh+RSF/645S8tU9Kc1RAN4xPU0tEcCQ/JeQfG9CkQty2dn4UQBg5m29QBXjM34uQJQu3DLDzFXyj0cjNi9SHqcJK6rmiFLdlnblsJa65Myxh9IW773Ph2/o+eGWDY1DiOpPkV0saYhLNWrw7VDQy3thW01dzd9fXIdElRvCNnJVM0tea3prlPF/aHJAbR1z0K8XzmSnm7TTVS1mWoyuD+jHXXAT3zsMu8OxSZ/2aLX4Ewzz7W+pM8j9Q7pk4Y3Q+Q8lPq8F/9+9yBRoGKFsS1gwXyrb5LczwEZUyEkRhALc+P76F0hZwur5r7hc6Vak5jj80G+NY7excgtGEV0d0WSr2Fx/iNdx3nBKFjOf/3ViTzkv5vMeanl6ky/3/cykaPtqTWRlW3WfD1lE4e83t7M9DHcGLoLh932K8rjOSkmXIycABQBh0xLFkGieZlXOPy7Ibk4ARATp5T3ssve0pClHPirIz1GEjhbOCcgVTVz14Nzxws+HzvmOQmiU4Xs=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,140 +98,126 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] mm: memcg: refill_stock() pins dead memcg CSS ref on 256KB
+  page kernels
+- [Medium] mm: memcg: smaller MEMCG_CHARGE_BATCH regresses charge
+  atomics and stock
+- [Medium] mm: memcg: shrinking MEMCG_CHARGE_BATCH amplifies rstat
+  atomics and flushes
+- [Low] mm: memcg: bare Cc: stable tag lacks email address in commit
+  message
+- [Low] selftests/cgroup: MEMCG_CHARGE_BATCH mirror out of sync with
+  kernel
+--
 
-syzbot found the following issue on:
+commit 5026534778544d14f04efdcd48044117be79ed57
+Author: Michal Hocko <mhocko@suse.com>
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=140f51ff980000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
-dashboard link: https://syzkaller.appspot.com/bug?extid=c57728cc946747c9f5fd
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> memcg: make MEMCG_CHARGE_BATCH page size aware
+>
+> Robert has noticed that their arm64 systems with many cpus cache
+> excessively and this is especially noticeable with smaller memcgs. This
+> causes a bigger discrepancies between memory.current and memory.stat as
+> well as cause early OOMs.
+>
+> There is no specific reason to cache 64 pages. This turned out to work
+> quite well on typical 4kB page size systems. With 64kB pages this is 4MB
+> which is a lot even for systems with moderate number of CPUs.
+>
+> Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
+> current 256kB size so there is no difference on 4kB page size systems.
+> Long term we likely want to make this more dynamic.
+>
+> Cc: stable
+> Suggested-by: Robert Kolchmeyer <rkolchmeyer@google.com>
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
 
-Unfortunately, I don't have any reproducer for this issue yet.
+[Severity: Low]
+The "Cc: stable" trailer is missing an email address, which
+scripts/checkpatch.pl rejects and automated stable pickup can miss.
+Should this be "Cc: stable@vger.kernel.org"?
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/dc93d7dc8743/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/e63cc7dc2670/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/28639e7c025c/bzImage-a79543c1.xz
+> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> index 886ca2fe62106..a2703af7b71e8 100644
+> --- a/include/linux/memcontrol.h
+> +++ b/include/linux/memcontrol.h
+> @@ -360,7 +360,7 @@ struct mem_cgroup {
+>   * TODO: maybe necessary to use big numbers in big irons or dynamic base=
+d of the
+>   * workload.
+>   */
+> -#define MEMCG_CHARGE_BATCH 64U
+> +#define MEMCG_CHARGE_BATCH (SZ_256K >> PAGE_SHIFT)
+> =20
+>  extern struct mem_cgroup *root_mem_cgroup;
 
-AI-generated root cause summary:
-KMSAN reports an uninitialized-value read in `sw842_decompress()`
-(`lib/842/842_decompress.c:306`) on the 5-bit opcode `op` loaded by
-`next_bits(&p, &op, OP_BITS)` at line 300, whose origin points directly to
-`alloc_zpdesc()` (`mm/zsmalloc.c:299`) inside `zs_store() -> alloc_zspage()`
-with no intermediate `__msan_memcpy` origin chain. Static audit ruled out the
-obvious hypotheses: `mm/zsmalloc.c` is KMSAN-instrumented (not excluded in
-`mm/Makefile`), `obj_write()` and `zs_obj_read_sg_begin()` use matching offset
-and `ZsHugePage()` calculations, `zs_store()` holds `zspage_read_lock()` across
-`obj_write()` on reused zspages (and new zspages are not yet published or
-movable), `__zs_compact()` and `zs_page_migrate()` hold
-`zspage_write_trylock()`, `zswap_store_page()` handle/xarray lifecycle is
-consistent, and `lib/842/842_decompress.c` bit-reader helpers properly bound
-reads against `p->ilen`. Because the verified code paths appear sound, the exact
-trigger that left the byte read by `next_bits()` with the original untouched
-`alloc_zpdesc()` KMSAN poison/origin remains inconclusive (potentially an
-elusive race, state corruption, or KMSAN metadata-propagation edge case not
-captured in the report).
+[Severity: Medium]
+Can this leak offlined memcgs on CONFIG_PAGE_SIZE_256KB kernels?
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c57728cc946747c9f5fd
+With PAGE_SHIFT =3D=3D 18, MEMCG_CHARGE_BATCH becomes 1 and MEMCG_STOCK_LOW
+(MEMCG_CHARGE_BATCH / 2) truncates to 0.  On a second 1-page uncharge for
+the same non-root memcg on the same CPU, refill_stock() sees
+stock_pages > MEMCG_STOCK_HIGH and writes 0 to stock->nr_pages[i].
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+c57728cc946747c9f5fd@syzkaller.appspotmail.com
+It then uncharges the pages without clearing stock->cached[i] or calling
+css_put(&memcg->css).  When that memcg is offlined,
+mem_cgroup_css_offline() -> drain_all_stock() checks
+is_memcg_drain_needed(), which skips slots with stock->nr_pages[i] =3D=3D 0.
 
-=====================================================
-BUG: KMSAN: uninit-value in sw842_decompress+0x78f/0x1860 lib/842/842_decompress.c:306
- sw842_decompress+0x78f/0x1860 lib/842/842_decompress.c:306
- crypto842_sdecompress+0x46/0x60 crypto/842.c:53
- scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
- scomp_acomp_decompress+0x30/0x40 crypto/scompress.c:286
- crypto_acomp_decompress+0x598/0xe10 crypto/acompress.c:297
- __zswap_decompress+0x388/0x910 mm/zswap.c:996
- zswap_decompress+0x336/0x470 mm/zswap.c:1034
- zswap_load+0x1b3/0x6c0 mm/zswap.c:1771
- swap_read_folio+0x9d5/0x13d0 mm/page_io.c:513
- swapin_sync+0x1b1/0x210 mm/swap_state.c:768
- do_swap_page+0x13e7/0x8a70 mm/memory.c:5118
- handle_pte_fault mm/memory.c:6775 [inline]
- __handle_mm_fault mm/memory.c:6924 [inline]
- handle_mm_fault+0x3256/0x7760 mm/memory.c:7091
- do_user_addr_fault+0x181f/0x2610 arch/x86/mm/fault.c:1343
- handle_page_fault arch/x86/mm/fault.c:1483 [inline]
- exc_page_fault+0x70/0xb0 arch/x86/mm/fault.c:1536
- asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:595
+The dead memcg CSS reference then stays pinned indefinitely until other
+memcgs evict the slot or the CPU goes offline.
 
-Uninit was stored to memory at:
- next_bits+0xabe/0xd90 lib/842/842_decompress.c:118
- sw842_decompress+0x1bc/0x1860 lib/842/842_decompress.c:300
- crypto842_sdecompress+0x46/0x60 crypto/842.c:53
- scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
- scomp_acomp_decompress+0x30/0x40 crypto/scompress.c:286
- crypto_acomp_decompress+0x598/0xe10 crypto/acompress.c:297
- __zswap_decompress+0x388/0x910 mm/zswap.c:996
- zswap_decompress+0x336/0x470 mm/zswap.c:1034
- zswap_load+0x1b3/0x6c0 mm/zswap.c:1771
- swap_read_folio+0x9d5/0x13d0 mm/page_io.c:513
- swapin_sync+0x1b1/0x210 mm/swap_state.c:768
- do_swap_page+0x13e7/0x8a70 mm/memory.c:5118
- handle_pte_fault mm/memory.c:6775 [inline]
- __handle_mm_fault mm/memory.c:6924 [inline]
- handle_mm_fault+0x3256/0x7760 mm/memory.c:7091
- do_user_addr_fault+0x181f/0x2610 arch/x86/mm/fault.c:1343
- handle_page_fault arch/x86/mm/fault.c:1483 [inline]
- exc_page_fault+0x70/0xb0 arch/x86/mm/fault.c:1536
- asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:595
+[Severity: Medium]
+Will reducing MEMCG_CHARGE_BATCH to 4 pages on 64KB kernels cause an
+atomic contention regression on many-CPU systems?
 
-Uninit was created at:
- __alloc_frozen_pages_noprof+0x801/0x1160 mm/page_alloc.c:5606
- __alloc_pages_noprof mm/page_alloc.c:5617 [inline]
- alloc_pages_node_noprof+0x96/0x190 mm/page_alloc.c:5631
- alloc_zpdesc mm/zsmalloc.c:299 [inline]
- alloc_zspage+0x28e/0x1820 mm/zsmalloc.c:1048
- zs_store+0x8ba/0x1fc0 mm/zsmalloc.c:1341
- zswap_compress mm/zswap.c:950 [inline]
- zswap_store_page mm/zswap.c:1550 [inline]
- zswap_store+0x2888/0x4340 mm/zswap.c:1663
- swap_writeout+0x720/0x1230 mm/page_io.c:249
- pageout mm/vmscan.c:619 [inline]
- shrink_folio_list+0x7264/0x9bd0 mm/vmscan.c:1857
- evict_folios mm/vmscan.c:5451 [inline]
- evict_folio_lists+0x47d4/0x6ef0 mm/vmscan.c:5630
- try_to_shrink_lruvec+0x14b6/0x4000 mm/vmscan.c:5685
- shrink_one+0x545/0xc40 mm/vmscan.c:5750
- shrink_many mm/vmscan.c:5816 [inline]
- lru_gen_shrink_node mm/vmscan.c:5903 [inline]
- shrink_node+0xa246/0xb2e0 mm/vmscan.c:6928
- kswapd_shrink_node mm/vmscan.c:7720 [inline]
- balance_pgdat mm/vmscan.c:7891 [inline]
- kswapd+0x4f2b/0x7800 mm/vmscan.c:8166
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+On 64KB kernels, per-page workloads such as socket accounting
+(mem_cgroup_sk_charge() via sk_mem_pages(), which rounds small buffers to
+1 page) hit hierarchical page_counter_try_charge() atomics up to 16x more
+often and trim refill_stock() down to 2 every 3 uncharges.
 
-CPU: 0 UID: 0 PID: 5240 Comm: dhcpcd Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
+Commit 1813e51eece0 ("memcg: increase MEMCG_CHARGE_BATCH to 64") already
+measured a 38.5% netperf throughput drop on 72 CPUs just going from 64 to
+32.
 
+Folios larger than 256KB on 64KB pages also bypass consume_stock() and
+refill_stock() unconditionally, and on 256KB kernels (batch of 1)
+try_charge_memcg() never prefetches stock at all.
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+[Severity: Medium]
+Should the rstat update-count thresholds in memcg_rstat_updated() and
+memcg_vmstats_needs_flush() be decoupled from MEMCG_CHARGE_BATCH?
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+Those paths also count non-page-size-scaled events from
+count_memcg_events() (like PGFAULT) and sub-page stat updates rounded up
+to 1 by memcg_state_val_in_pages().
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Shrinking MEMCG_CHARGE_BATCH to 4 on 64KB pages lowers the synchronous
+css_rstat_flush() threshold by 16x, amplifying ss_rstat_lock contention
+and cross-CPU atomic_long_add() traffic on vmstats->stats_updates.
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+On 256KB kernels, MEMCG_CHARGE_BATCH =3D=3D 1 disables per-CPU rstat batchi=
+ng
+in memcg_rstat_updated() completely.
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+[Severity: Low]
+Should the userspace MEMCG_CHARGE_BATCH mirror in
+tools/testing/selftests/cgroup/lib/include/cgroup_util.h be updated to
+match?
 
-If you want to undo deduplication, reply with:
-#syz undup
+Leaving it hardcoded to 64 keeps MAX_VMSTAT_ERROR in test_kmem.c 16x
+looser than the new 256KB bound on 64KB kernels, so
+test_kmem_dead_cgroups() and test_percpu_basic() will not catch
+regressions against the tightened limit.
+
+It also leaves MEMCG_FLUSH_BYTES in test_memcontrol.c 16x larger than
+needed for test_memcg_sock(), and leaves stale 64-page / 4 MiB comments
+in test_kmem.c and
+tools/testing/selftests/bpf/prog_tests/memcg_proactive_reclaim.c.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230095927.2373=
+72-1-mhocko@kernel.org?part=3D1
 
