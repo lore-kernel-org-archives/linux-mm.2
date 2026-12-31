@@ -1,81 +1,89 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CB7A606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 10:40:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80433606A688
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 10:51:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wKO5AIzo
 Received: by kanga.kvack.org (Postfix)
-	id 9C81A6B05B0; Thu, 31 Dec 2026 05:40:47 -0500 (EST)
+	id 7BDE56B05B0; Thu, 31 Dec 2026 05:51:06 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 978C06B05B1; Thu, 31 Dec 2026 05:40:47 -0500 (EST)
+	id 76DF96B05B1; Thu, 31 Dec 2026 05:51:06 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 88E106B05B2; Thu, 31 Dec 2026 05:40:47 -0500 (EST)
+	id 65D346B05B2; Thu, 31 Dec 2026 05:51:06 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 5181D6B05B0
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 05:40:47 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 82A7EA025F
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:40:46 +0000 (UTC)
-X-FDA: 85603934892.11.366996F
-Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [207.226.244.123])
-	by imf02.hostedemail.com (Postfix) with ESMTP id B54DA8000B
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:40:43 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=none;
-	dmarc=pass (policy=quarantine) header.from=xiaomi.com;
-	spf=pass (imf02.hostedemail.com: domain of zhaochunyang1@xiaomi.com designates 207.226.244.123 as permitted sender) smtp.mailfrom=zhaochunyang1@xiaomi.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id D91B16B05B0
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 05:51:05 -0500 (EST)
+Received: from smtpin24.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 4A0D1160270
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:51:05 +0000 (UTC)
+X-FDA: 85603960890.24.6A6DDE5
+Received: from out-214.mta1.migadu.com (out-214.mta1.migadu.com [95.215.58.214])
+	by imf01.hostedemail.com (Postfix) with ESMTP id 1FE0F40009
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:51:02 +0000 (UTC)
+Authentication-Results: imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=wKO5AIzo;
+	spf=pass (imf01.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.214 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798713645;
-	b=P1/9wNZ+yvLhixWDnFVmH9UqCNhJe4ozbxJ9RFn2D1CxtsCuRWutusJ0JpAEOJVd2KkvZV
-	ldRAk2ffnnbgEbm1T9YHECCPhK6XMJ1QhCtsubjElkxdkN2eNI8Hkw7seRGWJV/uE9RWiB
-	m5ySN+VqijQbs0l7uJCVFYaUzIIUKAA=
+	t=1798714263;
+	b=01mQZ84zGA2fKpSF/Hfh+IEOFbfdLmpz98cJgQ+ssy7xQYaG5dV2HZmU82O3qdTtbSE3Bi
+	0VCj2AIdxmLnzJ9rryok148PvpLoPnBHzECrtEBXNIODeruB1pNT8S4ZezHN3yLaowrz85
+	QRGeFK/EOMioVInpne3d1lW9pH2DSGg=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798713645;
+	s=arc-20220608; t=1798714263;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references; bh=pUhWShF9jIihmjgYeTmLjmUfKVBRhvGi4eHHiGFOBbw=;
-	b=Ac8/FR9Yf1gMFau+b8VJaLOZ4JIRKQ/I2/d3VXhjrZjsNuWO2VhrD9D383lXYDAMenTKlv
-	BSbN7CqBs+Yb2/W32s1Spg6BIhhy+4o3ELOzEFB/Nq923NqSBJ31ynesJghtTaYClhNrtG
-	uTRlgc4PkQHk07wFmIC+N7nw+usqdpU=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=+Ys2eugHg42R36v62PnUpvG2VxzSKsbkhPENkVfioaI=;
+	b=PX3/YR8pMjOVYca122ZUXeLDgLoe9CWBYsAZcolt4XdWCxRZKwqdw9YUs+8ecBF+6ZirJt
+	TsuDcqI/QD8DckiMYR2wKS1lLTeeVT9tu021SzV4U7TJlroQFtNGuqQl0DVPwyvL41DK4B
+	/9Vy05POqQkMbyYec3MOFSfpC0QUQXA=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=none;
-	dmarc=pass (policy=quarantine) header.from=xiaomi.com;
-	spf=pass (imf02.hostedemail.com: domain of zhaochunyang1@xiaomi.com designates 207.226.244.123 as permitted sender) smtp.mailfrom=zhaochunyang1@xiaomi.com
-X-CSE-ConnectionGUID: DdknvnFATRqH1S97KVgpjg==
-X-CSE-MsgGUID: sgzkanLJQkeWm++7OxX75w==
-X-IronPort-AV: E=Sophos;i="6.29,138,1794844800"; 
-   d="scan'208";a="201096034"
-From: zhaochunyang <zhaochunyang1@xiaomi.com>
-To: <baohua@kernel.org>, <stable@vger.kernel.org>
-CC: <akpm@linux-foundation.org>, <david@kernel.org>,
-	<lorenzo.stoakes@oracle.com>, <Liam.Howlett@oracle.com>, <vbabka@suse.cz>,
-	<rppt@kernel.org>, <surenb@google.com>, <mhocko@suse.com>,
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, zhaochunyang
-	<zhaochunyang1@xiaomi.com>
-Subject: [PATCH 6.18.y] mm: recheck swap zeromap after swapcache claim
-Date: Thu, 31 Dec 2026 18:40:22 +0800
-Message-ID: <20261231104022.165067-1-zhaochunyang1@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
+	imf01.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=wKO5AIzo;
+	spf=pass (imf01.hostedemail.com: domain of xu.xin@linux.dev designates 95.215.58.214 as permitted sender) smtp.mailfrom=xu.xin@linux.dev;
+	dmarc=pass (policy=none) header.from=linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=iMYN8x9rJUtnEjqJbm3t/336EAW9VkV0H/VEJ5l5KdM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798714261; v=1; x=1799319061;
+ b=wKO5AIzoJ/7evu21Hrf6V5egdTkgpHOsadttGOtIJMScAUqzpdMhxgo03QuLUfwKKmb+ip8u
+ SFzoGcnymJvbyLqcejL1GLPKKKtlqknpfw3bLJDir/voupmIP3XDkRMNzcAYektaVbDOqxicoLV
+ qZrl6p+HLjktnRksARPOs6Ws=
+X-Envelope-To: linux-mm@kvack.org
+Received: by mta11.migadu.com with ESMTPS id 6c576c79e602586c;
+	Thu, 31 Dec 2026 10:51:01 +0000
+X-Mizu-Trace-ID: 6c576c79e602586c
+X-Migadu-Flow: FLOW_OUT
+From: xu.xin@linux.dev
+To: Andrew Morton <akpm@linux-foundation.org>,
+	yang.yang29@zte.com.cn,
+	bsingharora@gmail.com
+Cc: linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	"Xu Xin (vivo)" <xu.xin@linux.dev>
+Subject: [PATCH] delayacct: support per-type delay accounting via bitmap sysctl
+Date: Thu, 31 Dec 2026 18:50:45 +0800
+Message-Id: <20261231105045.6232-1-xu.xin@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: BJ-MBX15.mioffice.cn (10.237.8.135) To YZ-MBX06.mioffice.cn
- (10.237.88.126)
-X-Stat-Signature: qrhzayjeqk8btmdsf6mow6z1dj3j7qzg
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Stat-Signature: 3frc1e8ojaz75rwres9mt1bmrgzyw99f
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: B54DA8000B
-X-HE-Tag: 1798713643-843820
-X-HE-Meta: U2FsdGVkX1/OseXUm10nJQzVLrWGZgbUFmXMazHx6/emHb3QtbYyK0Q8V2G/7787aQFPIw9I0vCTYjPdyl7Q4gzSzzPdceYE4QHHuoQgK6EfbuSbT0goLGOG+KhtVgUBHuTNFaEwwPc3XrvxUjXLCVBHNc4HKp62fOgIQHCCrUqc0fhUpcvTFlv2cd6Exqqy04jgHF+yXxYiU/V96DBUWIbYrZ2zHDXg/cNp7fHxD7DDNqhye6AdHf5QKpReGF8HDGWkiU5GYTA2wYra2tyFTFbPCpoZFainGNJAVhOFajJsQPgnmqApV7ZbTj8R2hzEbMc2+70jJkVcGXwayoeCNb5bB3V2Xe+O+lrP/YSPLgGbPOi/+WdLlyA+isulNk0rJ5rTQnpIkbiFdyBDGzXedisV8ypeYNCAyfxKoalxlCv/Ewrt3x913GJ+UfkgHC2jsIyoUxwxoOPVLT2toFrlL4mzqzX7eMQQtk+9i+xHpvkg2jDXxsKIV4g9K9jFQQlVUjh4uI1TUfyIXAwEPswWx94AYt6lMkHBPRJ/MfWwrpTn6PjXxtrYjcsvKI4SP1mmUctR2sNhgP3q3Hlyc5nz7DElLzKu0lmPFdYxkNk/gRAc16lLFQz8IIySG6qkB7scTNFnZNzEC0+IpSdNpS6aEeO+f4dWSQRu4ciXKWL7o3sfHVBsNHBd5ZX78Ci8DkkR1yFuO6OaZg+RfKZLHh3agevkN4k1395/Bf+fPoosU9TqMnXYtrK9BRfdlGuzzI5psPnwTvon9MMRi7FbRlmzA9g4xF9l0R4svrPawQECjf4/4Nd/PNxL4xafLssJdQM6zZ6I71lZ7Wx0GEgiTpVLRpS9JHdS1BHg5FDJJby/+pogFQ7GPokz3KcLG4yFYqlVnwd3M0gBzic5dCvviP6LlPcntOvNXc6DgaUjMoBbHl3hPU0mMVve2Av1KwwF789w78i/mSyxxq5TqjvD/+r
- GOdcRS8J
- zzPy0ei0BjmozJMHObzpeaV4dT0n8168QLsqikluif+MAlkriKbK0GazYh1mte/DER3rEj+NUztWfn0QS3oa0auu5qAS5/23ZvDTWJ4rt1rgckbZXLBr/QjBHNTX+BYvkn5pJXF7oHGjmh61lCqn0p193ydqYq3Uatqz+g+ngAF7qw2QZFT4haJOguHQyIwK1i7A9Yj7QumZhiXc=
+X-Rspamd-Queue-Id: 1FE0F40009
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798714262-442942
+X-HE-Meta: U2FsdGVkX1+v3aVuchBEPC8D5XebXIDg/H5aQkv06eL8+HHkIU0GTp0W7TbVABelrYti2TBoF+EsIAlnYfu6FmXGYZ01PN8JWMrumGERQ0Weqmf2qKpeImSBIBCa6V3CgUGgBZyreZlG4TTm/T1oH6QLuWaHD8BJOwECBOriz5RWYgFYf6kDJTsS+C1TBhsny1Oz1pEy7JAdyTZ9Vl+55S9LlKTyRhTr161aM/ORGQ9A6c/se12/lXJTlOciUJjwp1hcfNT5KFoQHRfvOqZ4wlkkCgMRBss924sdp5u2cM13O1PEOCni2vQIuNcpaAt7U2sHLVW3EJoIsO26XJqilsN0djn4zD432fUZusTE0zrnI7tcSHZ28DhjvsyzVws29WfXd3F9Bm6MrQzlpaLIl436nnEIVXwZQAWjVDrFeEpWQUf2i9GL8KgMl1EuiG4SK4clm0nZNXtoWUGbQfRV8BjacIWCgEadEPzJwzt1NH+QZCEO00gL8lN0mnU0PoqQEJ0k7jY0yg0FtzCWYL7wTxcZR1L+QPmVLdMLN7mGmHfiKiPupjG0UNeai7BWYmnLAVNJ7awaH6LPYOoA7FXXTIhrThaNojCwVeXMZ3HZlx/zfyMyKeEaMDQhCOmpkc+Et5jSAYB3qnqqmiXk3D72kU5xHKw8USHn2ILHVv0WvRPA/jfXsznrAFV7ec07lUoqW1JHpW83x/WQXcikp4lT/XCPLCWI+ts3RYwHjkY6AhtuUL2Gqlf3F1DEB9hL8kZJ/vVSZTpZLpeBGEU+Z2rzVR0y1374ta/tO2YmzNYf6RaXoKUMG9egTayQOnaaYPa+W0gilgsiw8iA3TcXPWaFq/TRwrINh+iQs7OR32DgbFsV+iHVbdew+JuCH291ILGoa5XGHlvdMHcqzQBOX0+ge4kZifMLAT1AFMjbbXrdRZfYX3q9Z7DrsLpYHnCF4R0XmL6bfrvCQx83M2gunF1
+ mZ3qpMeK
+ 7FGNwcWByKo4SMnCp0SuaC9QBKP+fVMPwHruudcIszKfPtCVwqkmIHairuYOGzF713UBF42wP4/skXzFbluSFVfJRKWRTN5sCrYfxoMmBIRzRxA1pWR9mFfwtkaYz68qxc0y9n6fV73eDSm8bb1xxIQPRqq2V2tKc00zNeBBKRMyg+VwCjUbwTtJveo2oHn1OLQyCRtrPMIhcSHP8LqWmj/QCLXQyBKlDuNIiN/a81uRrKY6AKjYDLyo5gG+FqPpcs9JWHvMUmG3fzxQxN4NyYwZ7eEfXzr1YuHTBqHLX8g6KtugTjjwIZyghUQHVaJKFyX0Cnf403MfWCrI2Wtn5VBYx5JuG/e+B5Z2+pFsmLmACANuKYYagsNu74w==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -84,89 +92,384 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During swap in, one folio can cover several swap slots, but the read
-path cannot mix zeromap and non-zeromap slots:
-swap_read_folio_zeromap() evaluates the whole folio at once, so when
-the slots disagree swap_zeromap_batch() trips WARN_ON_ONCE() and the
-swap-in fails with an I/O error.
+From: "Xu Xin (vivo)" <xu.xin@linux.dev>
 
-do_swap_page() validates the slots only once, in alloc_swap_folio()
-under the PTE lock.  vma_alloc_folio() may then sleep after the lock
-is dropped, and a concurrent swap-in can drive the original slots to
-refcount 0, free them and let another process reuse them, flipping
-their zeromap state before swap_read_folio() runs.
+Currently /proc/sys/kernel/task_delayacct is a boolean switch: once
+enabled, all delay types (blkio, swapin, freepages, thrashing, compact,
+wpcopy and irq) are accounted unconditionally.  This all-or-nothing
+behavior is unfriendly to latency-sensitive or performance-critical
+systems: users who only care about one or a few delay types still pay
+the accounting overhead of every type, while disabling it completely
+loses the visibility they need.
 
-Fix this by rechecking swap_zeromap_batch() after swapcache_prepare()
-succeeds and before swap_read_folio().  Once the entries are claimed
-they cannot be freed or reused, so the zeromap state is stable until
-the folio is read.  On a mismatch, goto out_page: the folio is
-dropped, the swapcache claim is released, waiters on swapcache_wq are
-woken, and the fault retries with a smaller order or the regular
-swap cache path.
+Extend /proc/sys/kernel/task_delayacct from a boolean switch to an
+8-bit bitmap so latency-sensitive systems can account only the delay
+types they care about. Bit 0 (value 1) keeps the legacy semantics and
+enables all delay types (bits 1-7, 0xfe); combining bit 0 with other
+bits is rejected with -EINVAL. Bits 1-7 select blkio, swapin,
+freepages, thrashing, compact, wpcopy and irq individually (valid
+combinations 0..254).
 
-The issue manifests as:
+Backward compatibility is preserved: the existing 0/1 semantics are
+unchanged.
 
-  WARNING: CPU: 2 PID: 13449 at mm/page_io.c:535 swap_read_folio+0x814/0xc8=
-4
-  Call trace:
-   swap_read_folio+0x814/0xc84 (P)
-   do_swap_page+0xec8/0x1a08
-   handle_mm_fault+0x4a4/0x784
-   do_page_fault+0x2e4/0x6a4
-   do_translation_fault+0x40/0x114
-   do_mem_abort+0x54/0xa8
-   el0_da+0x4c/0xa4
-   el0t_64_sync_handler+0x90/0x12c
-   el0t_64_sync+0x1c4/0x1c8
-
-Note that mainline does not have this issue: Kairui's swap table
-refactoring merged zeromap into the swap table, so zeromap state is
-managed atomically with the swap entry[1].
-
-[1] https://lore.kernel.org/all/20260517-swap-table-p4-v5-0-88ae43e064c7@te=
-ncent.com/
-
-Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices"=
-)
-Cc: <stable@vger.kernel.org> # 6.12.x
-Suggested-by: Barry Song <baohua@kernel.org>
-Signed-off-by: zhaochunyang <zhaochunyang1@xiaomi.com>
+Signed-off-by: Xu Xin (vivo) <xu.xin@linux.dev>
 ---
- mm/memory.c | 3 +++
- 1 file changed, 3 insertions(+)
+ Documentation/admin-guide/sysctl/kernel.rst |  25 ++++-
+ include/linux/delayacct.h                   |  38 ++++---
+ kernel/delayacct.c                          | 111 +++++++++++++++++---
+ 3 files changed, 141 insertions(+), 33 deletions(-)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index a1c9fbbc1..5b0aabc57 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4772,6 +4772,9 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
-                                }
-                                need_clear_cache =3D true;
-
-+                               if (unlikely(swap_zeromap_batch(entry, nr_p=
-ages, NULL) !=3D nr_pages))
-+                                       goto out_page;
+diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/admin-guide/sysctl/kernel.rst
+index 608055d7ccc4..cae158c5f0aa 100644
+--- a/Documentation/admin-guide/sysctl/kernel.rst
++++ b/Documentation/admin-guide/sysctl/kernel.rst
+@@ -1263,9 +1263,28 @@ task_delayacct
+ ===============
+ 
+ Enables/disables task delay accounting (see
+-Documentation/accounting/delay-accounting.rst. Enabling this feature incurs
+-a small amount of overhead in the scheduler but is useful for debugging
+-and performance tuning. It is required by some tools such as iotop.
++Documentation/accounting/delay-accounting.rst). The value is a bitmap
++selecting which delay types are accounted:
 +
-                                memcg1_swapin(entry, nr_pages);
++======  ================  ==========================================
++Bit     Value             Delay type
++======  ================  ==========================================
++0       0x01              Legacy ``all``: expands to bits 1-7 (0xfe)
++1       0x02              wait for synchronous block I/O completion
++2       0x04              swapping in pages
++3       0x08              memory reclaim
++4       0x10              thrashing
++5       0x20              direct compact
++6       0x40              write-protect copy
++7       0x80              IRQ/SOFTIRQ
++======  ================  ==========================================
++
++Valid values are 0 to 255 (0xff). Writing 1 retains the original behavior
++of enabling all delay types; reading back returns the expanded mask (0xfe).
++Bit 0 cannot be combined with other bits, so values such as 3 or 255 are
++rejected with ``-EINVAL``. Enabling this feature incurs a small amount
++of overhead in the scheduler but is useful for debugging and performance
++tuning. It is required by some tools such as iotop.
+ 
+ sched_schedstats
+ ================
+diff --git a/include/linux/delayacct.h b/include/linux/delayacct.h
+index ecb06f16d22c..b864dce1987a 100644
+--- a/include/linux/delayacct.h
++++ b/include/linux/delayacct.h
+@@ -85,8 +85,14 @@ struct task_delay_info {
+ #include <linux/jump_label.h>
+ 
+ #ifdef CONFIG_TASK_DELAY_ACCT
+-DECLARE_STATIC_KEY_FALSE(delayacct_key);
+-extern int delayacct_on;	/* Delay accounting turned on/off */
++DECLARE_STATIC_KEY_FALSE(delayacct_blkio_key);
++DECLARE_STATIC_KEY_FALSE(delayacct_swapin_key);
++DECLARE_STATIC_KEY_FALSE(delayacct_freepages_key);
++DECLARE_STATIC_KEY_FALSE(delayacct_thrashing_key);
++DECLARE_STATIC_KEY_FALSE(delayacct_compact_key);
++DECLARE_STATIC_KEY_FALSE(delayacct_wpcopy_key);
++DECLARE_STATIC_KEY_FALSE(delayacct_irq_key);
++extern unsigned int delayacct_enabled_mask;	/* Enabled delay accounting types */
+ extern struct kmem_cache *delayacct_cache;
+ extern void delayacct_init(void);
+ 
+@@ -112,7 +118,7 @@ static inline void delayacct_tsk_init(struct task_struct *tsk)
+ {
+ 	/* reinitialize in case parent's non-null pointer was dup'ed*/
+ 	tsk->delays = NULL;
+-	if (delayacct_on)
++	if (delayacct_enabled_mask)
+ 		__delayacct_tsk_init(tsk);
+ }
+ 
+@@ -128,7 +134,7 @@ static inline void delayacct_tsk_free(struct task_struct *tsk)
+ 
+ static inline void delayacct_blkio_start(void)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_blkio_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -137,7 +143,7 @@ static inline void delayacct_blkio_start(void)
+ 
+ static inline void delayacct_blkio_end(struct task_struct *p)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_blkio_key))
+ 		return;
+ 
+ 	if (p->delays)
+@@ -153,7 +159,7 @@ static inline __u64 delayacct_blkio_ticks(struct task_struct *tsk)
+ 
+ static inline void delayacct_freepages_start(void)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_freepages_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -162,7 +168,7 @@ static inline void delayacct_freepages_start(void)
+ 
+ static inline void delayacct_freepages_end(void)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_freepages_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -171,7 +177,7 @@ static inline void delayacct_freepages_end(void)
+ 
+ static inline void delayacct_thrashing_start(bool *in_thrashing)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_thrashing_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -180,7 +186,7 @@ static inline void delayacct_thrashing_start(bool *in_thrashing)
+ 
+ static inline void delayacct_thrashing_end(bool *in_thrashing)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_thrashing_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -189,7 +195,7 @@ static inline void delayacct_thrashing_end(bool *in_thrashing)
+ 
+ static inline void delayacct_swapin_start(void)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_swapin_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -198,7 +204,7 @@ static inline void delayacct_swapin_start(void)
+ 
+ static inline void delayacct_swapin_end(void)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_swapin_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -207,7 +213,7 @@ static inline void delayacct_swapin_end(void)
+ 
+ static inline void delayacct_compact_start(void)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_compact_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -216,7 +222,7 @@ static inline void delayacct_compact_start(void)
+ 
+ static inline void delayacct_compact_end(void)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_compact_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -225,7 +231,7 @@ static inline void delayacct_compact_end(void)
+ 
+ static inline void delayacct_wpcopy_start(void)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_wpcopy_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -234,7 +240,7 @@ static inline void delayacct_wpcopy_start(void)
+ 
+ static inline void delayacct_wpcopy_end(void)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_wpcopy_key))
+ 		return;
+ 
+ 	if (current->delays)
+@@ -243,7 +249,7 @@ static inline void delayacct_wpcopy_end(void)
+ 
+ static inline void delayacct_irq(struct task_struct *task, u32 delta)
+ {
+-	if (!static_branch_unlikely(&delayacct_key))
++	if (!static_branch_unlikely(&delayacct_irq_key))
+ 		return;
+ 
+ 	if (task->delays)
+diff --git a/kernel/delayacct.c b/kernel/delayacct.c
+index ea1424524654..90b61ac74ab6 100644
+--- a/kernel/delayacct.c
++++ b/kernel/delayacct.c
+@@ -14,6 +14,26 @@
+ #include <linux/delayacct.h>
+ #include <linux/minmax.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
++
++/*
++ * Bitmap of delay accounting types, used by /proc/sys/kernel/task_delayacct.
++ *
++ * Bit 0 (DELAYACCT_ALL) is the legacy "enable everything" bit. Writing 1 is
++ * equivalent to enabling all delay types (DELAYACCT_MASK_ALL), preserving
++ * the original 0/1 sysctl semantics.
++ */
++#define DELAYACCT_ALL		BIT(0)	/* legacy: enable all delay types */
++#define DELAYACCT_BLKIO		BIT(1)
++#define DELAYACCT_SWAPIN	BIT(2)
++#define DELAYACCT_FREEPAGES	BIT(3)
++#define DELAYACCT_THRASHING	BIT(4)
++#define DELAYACCT_COMPACT	BIT(5)
++#define DELAYACCT_WPCOPY	BIT(6)
++#define DELAYACCT_IRQ		BIT(7)
++
++#define DELAYACCT_MASK_ALL	GENMASK(7, 1)
++#define DELAYACCT_MAX		(DELAYACCT_MASK_ALL | DELAYACCT_ALL)
+ 
+ #define UPDATE_DELAY(type) \
+ do { \
+@@ -29,24 +49,80 @@ do { \
+ 	d->type##_count += tsk->delays->type##_count; \
+ } while (0)
+ 
+-DEFINE_STATIC_KEY_FALSE(delayacct_key);
+-int delayacct_on __read_mostly;	/* Delay accounting turned on/off */
++static DEFINE_MUTEX(delayacct_sysctl_mutex);
++
++DEFINE_STATIC_KEY_FALSE(delayacct_blkio_key);
++DEFINE_STATIC_KEY_FALSE(delayacct_swapin_key);
++DEFINE_STATIC_KEY_FALSE(delayacct_freepages_key);
++DEFINE_STATIC_KEY_FALSE(delayacct_thrashing_key);
++DEFINE_STATIC_KEY_FALSE(delayacct_compact_key);
++DEFINE_STATIC_KEY_FALSE(delayacct_wpcopy_key);
++DEFINE_STATIC_KEY_FALSE(delayacct_irq_key);
++unsigned int delayacct_enabled_mask __read_mostly;	/* Enabled delay types */
+ struct kmem_cache *delayacct_cache;
+ 
+-static void set_delayacct(bool enabled)
++struct delayacct_key_map {
++	unsigned int bit;
++	struct static_key_false *key;
++};
++
++static const struct delayacct_key_map delayacct_keys[] = {
++	{ DELAYACCT_BLKIO,     &delayacct_blkio_key },
++	{ DELAYACCT_SWAPIN,    &delayacct_swapin_key },
++	{ DELAYACCT_FREEPAGES, &delayacct_freepages_key },
++	{ DELAYACCT_THRASHING, &delayacct_thrashing_key },
++	{ DELAYACCT_COMPACT,   &delayacct_compact_key },
++	{ DELAYACCT_WPCOPY,    &delayacct_wpcopy_key },
++	{ DELAYACCT_IRQ,       &delayacct_irq_key },
++};
++
++static void set_delayacct(unsigned int state)
+ {
+-	if (enabled) {
+-		static_branch_enable(&delayacct_key);
+-		delayacct_on = 1;
+-	} else {
+-		delayacct_on = 0;
+-		static_branch_disable(&delayacct_key);
++	unsigned int new_mask, diff;
++	int i;
++
++	if (state & DELAYACCT_ALL)
++		new_mask = DELAYACCT_MASK_ALL;
++	else
++		new_mask = state & DELAYACCT_MASK_ALL;
++
++	mutex_lock(&delayacct_sysctl_mutex);
++	if (new_mask == delayacct_enabled_mask)
++		goto unlock;
++
++	/*
++	 * Publish the new mask before enabling keys so that tasks forked from
++	 * now on get a task_delay_info to account into.  When disabling, clear
++	 * it only after the keys are off.
++	 */
++	diff = new_mask ^ delayacct_enabled_mask;
++	if (new_mask)
++		delayacct_enabled_mask = new_mask;
++
++	/* Only flip the static keys whose bit actually changed. */
++	for (i = 0; i < ARRAY_SIZE(delayacct_keys); i++) {
++		unsigned int bit = delayacct_keys[i].bit;
++
++		if (!(diff & bit))
++			continue;
++
++		if (new_mask & bit)
++			static_branch_enable(delayacct_keys[i].key);
++		else
++			static_branch_disable(delayacct_keys[i].key);
+ 	}
++
++	if (!new_mask)
++		delayacct_enabled_mask = 0;
++unlock:
++	mutex_unlock(&delayacct_sysctl_mutex);
+ }
+ 
++static bool delayacct_boot_enable;
++
+ static int __init delayacct_setup_enable(char *str)
+ {
+-	delayacct_on = 1;
++	delayacct_boot_enable = true;
+ 	return 1;
+ }
+ __setup("delayacct", delayacct_setup_enable);
+@@ -54,15 +130,18 @@ __setup("delayacct", delayacct_setup_enable);
+ void delayacct_init(void)
+ {
+ 	delayacct_cache = KMEM_CACHE(task_delay_info, SLAB_PANIC|SLAB_ACCOUNT);
++	if (delayacct_boot_enable)
++		set_delayacct(DELAYACCT_ALL);
+ 	delayacct_tsk_init(&init_task);
+-	set_delayacct(delayacct_on);
+ }
+ 
+ #ifdef CONFIG_SYSCTL
++static const int delayacct_max = DELAYACCT_MAX;
++
+ static int sysctl_delayacct(const struct ctl_table *table, int write, void *buffer,
+ 		     size_t *lenp, loff_t *ppos)
+ {
+-	int state = delayacct_on;
++	int state = delayacct_enabled_mask;
+ 	struct ctl_table t;
+ 	int err;
+ 
+@@ -74,8 +153,12 @@ static int sysctl_delayacct(const struct ctl_table *table, int write, void *buff
+ 	err = proc_dointvec_minmax(&t, write, buffer, lenp, ppos);
+ 	if (err < 0)
+ 		return err;
+-	if (write)
++	if (write) {
++		/* BIT(0) is the legacy "all" value and cannot be combined. */
++		if ((state & DELAYACCT_ALL) && state != DELAYACCT_ALL)
++			return -EINVAL;
+ 		set_delayacct(state);
++	}
+ 	return err;
+ }
+ 
+@@ -87,7 +170,7 @@ static const struct ctl_table kern_delayacct_table[] = {
+ 		.mode           = 0644,
+ 		.proc_handler   = sysctl_delayacct,
+ 		.extra1         = SYSCTL_ZERO,
+-		.extra2         = SYSCTL_ONE,
++		.extra2         = (void *)&delayacct_max,
+ 	},
+ };
+ 
+-- 
+2.34.1
 
-                                shadow =3D swap_cache_get_shadow(entry);
---
-2.43.0
-
-#/******=B1=BE=D3=CA=BC=FE=BC=B0=C6=E4=B8=BD=BC=FE=BA=AC=D3=D0=D0=A1=C3=D7=
-=B9=AB=CB=BE=B5=C4=B1=A3=C3=DC=D0=C5=CF=A2=A3=AC=BD=F6=CF=DE=D3=DA=B7=A2=CB=
-=CD=B8=F8=C9=CF=C3=E6=B5=D8=D6=B7=D6=D0=C1=D0=B3=F6=B5=C4=B8=F6=C8=CB=BB=F2=
-=C8=BA=D7=E9=A1=A3=BD=FB=D6=B9=C8=CE=BA=CE=C6=E4=CB=FB=C8=CB=D2=D4=C8=CE=BA=
-=CE=D0=CE=CA=BD=CA=B9=D3=C3=A3=A8=B0=FC=C0=A8=B5=AB=B2=BB=CF=DE=D3=DA=C8=AB=
-=B2=BF=BB=F2=B2=BF=B7=D6=B5=D8=D0=B9=C2=B6=A1=A2=B8=B4=D6=C6=A1=A2=BB=F2=C9=
-=A2=B7=A2=A3=A9=B1=BE=D3=CA=BC=FE=D6=D0=B5=C4=D0=C5=CF=A2=A1=A3=C8=E7=B9=FB=
-=C4=FA=B4=ED=CA=D5=C1=CB=B1=BE=D3=CA=BC=FE=A3=AC=C7=EB=C4=FA=C1=A2=BC=B4=B5=
-=E7=BB=B0=BB=F2=D3=CA=BC=FE=CD=A8=D6=AA=B7=A2=BC=FE=C8=CB=B2=A2=C9=BE=B3=FD=
-=B1=BE=D3=CA=BC=FE=A3=A1 This e-mail and its attachments contain confidenti=
-al information from XIAOMI, which is intended only for the person or entity=
- whose address is listed above. Any use of the information contained herein=
- in any way (including, but not limited to, total or partial disclosure, re=
-production, or dissemination) by persons other than the intended recipient(=
-s) is prohibited. If you receive this e-mail in error, please notify the se=
-nder by phone or email immediately and delete it!******/#
 
