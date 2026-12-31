@@ -1,97 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FCEF606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 19:17:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0B5D606A683
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 19:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZCEIvrP
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EDxWJ/Av
 Received: by kanga.kvack.org (Postfix)
-	id D8C1B6B05B3; Thu, 31 Dec 2026 14:17:08 -0500 (EST)
+	id E7B106B05B1; Thu, 31 Dec 2026 14:19:30 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CEFD96B05B4; Thu, 31 Dec 2026 14:17:08 -0500 (EST)
+	id E2C4A6B05B5; Thu, 31 Dec 2026 14:19:30 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BDC8E6B05B5; Thu, 31 Dec 2026 14:17:08 -0500 (EST)
+	id D44266B05B6; Thu, 31 Dec 2026 14:19:30 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
-	by kanga.kvack.org (Postfix) with ESMTP id 49FD96B05B3
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:17:08 -0500 (EST)
-Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id 35C91C0366
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 19:17:06 +0000 (UTC)
-X-FDA: 85605236052.02.0AEAD7F
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf02.hostedemail.com (Postfix) with ESMTP id 80FAB80006
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 19:17:04 +0000 (UTC)
-Authentication-Results: imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MZCEIvrP;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 6CA1B6B05B1
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:19:30 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id DE4D44035D
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 19:19:27 +0000 (UTC)
+X-FDA: 85605241974.09.DDD8FC1
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 2D79D180014
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 19:19:24 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b="EDxWJ/Av";
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf24.hostedemail.com: domain of lkp@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=lkp@intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798744624;
-	b=ULjd3qV4FhujXNFFQkE6HovBtchGL+cqFcjtMEhMi3pSLuhDCRn3FUMeaKm7p+JBoB5Gik
-	UAaOdyGvabTSh9Pnnb9cXELtoAoin8RWXzmaxjhgZdm+uwxTzlUnMQX0cVZ+9GLzBHXlhL
-	Rcq8J003+a7hoXmiaBOPl81qDyEiqlA=
+	t=1798744766;
+	b=iF+ADSsgqfGXO/RHO1zaMLSQmeSpx15QnsRrxnBSZ1LeZf+Y+ww80sdzVqnK2fb+Lt+wPi
+	BKqaC/StW/xIR8QzsurDvXvhROtiUar8MzGBRzMgnVu/qf1KRG43h4zqtu1SCgJxSVxa8f
+	VO45SyrY2Rdjxx+Ds+42oFX0oDXNzuU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798744624;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798744766;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=rYQghVGeeooUBc+CJJmHXxRKxrawFgBNMF7IkvUSWHU=;
-	b=cnGe29nlbgon6G13jBxYGu8ZdqD04K1grGvfvn8sUjtORFWySYgHJ3UySmUpufmnXeGjwN
-	3ZghFwo769zz+bvcgL776E5l+i33XAlcg6FqedWBpkgTvULmw8v3N9CfOzWy5jLoP7FP6W
-	3aE0Kke/83TdmakvYPX0Fbsefx4G+KU=
+	bh=ed+57N6L3XntjkGN+a7pGANSIHAch+anD5rSCBgWJPk=;
+	b=BQRKBlJyumI7x7OIy3TL+1FpqgHinj6IvBJxXe21lLTrxpX36wZE5ehPJUzEB9uEca7X6Q
+	LpFijXX0sFm3UlaW3WYNalgZkS69LlVR/+Zmc6IhPaIiiVFiKfQ94dH/88z/V0gFj6ZfFj
+	HYQetdxEUdff/jF5vVVDtlBaCjnYt3w=
 ARC-Authentication-Results: i=1;
-	imf02.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MZCEIvrP;
-	spf=pass (imf02.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F06A860627;
-	Thu, 31 Dec 2026 19:17:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11FF31F000C4;
-	Thu, 31 Dec 2026 19:17:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798744623;
-	bh=rYQghVGeeooUBc+CJJmHXxRKxrawFgBNMF7IkvUSWHU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MZCEIvrP2hJoofHJmfWNnenZ+zcQcRXKSOtRlSXoxCB5k7zTP95Wi8AymFMj6Yz6i
-	 zHU1FUARABZ+zxI8iBrI7eDx0VezjAYjeeMJVrhX0drdUm/wSj0foRarLxNwX1gZKE
-	 NuAoTsU8OGLErOIRBC2nWDIr9cqhQmr3L7PmmL1QJ9W8FNLUM+IswJH6MAj28ZBzyh
-	 GUGBQtux0GM1dI32L1H30paP95iqb8cPsj8SojugrhKM4RlYpV8txu0z4D+gQOt2bI
-	 3z4BYZTTWkdBIpORzWajCx5dkLV0VqNCXNaLk6q3IHyCd7RKWDssIzj26evbo1YsuX
-	 HSEByEeZ+rtug==
-Message-ID: <sashiko-outbox-294176@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [patch v6 1/2] mm: page_alloc_bench: add synthetic benchmark
- for the page allocator
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Rientjes" <rientjes@google.com>, "Andrew Morton" <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, "Vlastimil Babka" <vbabka@kernel.org>
-Cc: "Christoph Lameter" <christoph.lameter@sifive.com>, "Sarthak Sharma" <sarthak.sharma@arm.com>, "Johannes
- Weiner" <hannes@cmpxchg.org>, "Suren Baghdasaryan" <surenb@google.com>, "Brendan
- Jackman" <brendan.jackman@linux.dev>, "Zi Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Hao
- Li" <hao.li@linux.dev>, "Roman Gushchin" <roman.gushchin@linux.dev>, linux-mm@kvack.org
-In-Reply-To: <20261230191633.796421-2-rientjes@google.com>
-References: <20261230191633.796421-1-rientjes@google.com>
- <20261230191633.796421-2-rientjes@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf24.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b="EDxWJ/Av";
+	dmarc=pass (policy=none) header.from=intel.com;
+	spf=pass (imf24.hostedemail.com: domain of lkp@intel.com designates 198.175.65.18 as permitted sender) smtp.mailfrom=lkp@intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798744766; x=1830280766;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ed+57N6L3XntjkGN+a7pGANSIHAch+anD5rSCBgWJPk=;
+  b=EDxWJ/Av/qHsfPI7l2Lff9hfw5xg0SpkQItBpmq0rzQmnhUn6OH5UQ3H
+   AoI8ng7GOL7IYgUw1mMYbsFeWhTYPVFIiX9PpLHOwIyLVegIXLxnBdHaQ
+   ecGLnHqiS/CBELnEK+7fA8JGcqwPgSEKhElWO5wm43jzG9gaDAiUxwhbi
+   ul1yp1YIKaziZvkFF5EIPtQ0hwYAVpdBtRjeP+vpyQQhnM0PE3sUnEyAV
+   Ey+x+vFfYIOEvwfHSAWTlkSFuojrGVRNz2sieitooSB81pz1P3nNpf8G4
+   c3aE8Vbsc+7jk7T4g7WohmqL1Pr6r381itGSlNmk5dVVgNkAU1Hu5rHh7
+   Q==;
+X-CSE-ConnectionGUID: y0Si/pazRRWCfA2MbGdSwg==
+X-CSE-MsgGUID: vRbwJzYLT4+UP5FvfomAOg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7671397"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="7671397"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 11:19:24 -0800
+X-CSE-ConnectionGUID: a3bqaYowT/C8AC8aPw4G+w==
+X-CSE-MsgGUID: +gbbyrTrRSC3zdM+mrpdVQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="21644191"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 31 Dec 2026 11:19:19 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjLgC-000000000ZT-20II;
+	Thu, 31 Dec 2026 19:19:16 +0000
+Date: Thu, 31 Dec 2026 20:18:37 +0100
+From: kernel test robot <lkp@intel.com>
+To: David Laight <david.laight.linux@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Chuck Lever <chuck.lever@oracle.com>,
+	Daniel Thompson <danielt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jason Wessel <jason.wessel@windriver.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	linux-kernel@vger.kernel.org, Mark Rutland <mark.rutland@arm.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Yury Norov <ynorov@nvidia.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	David Laight <david.laight.linux@gmail.com>
+Subject: Re: [PATCH next 01/11] tracing: Fix nested includes in trace_printk.h
+Message-ID: <20261231201156.9rR01cTl-lkp@intel.com>
+References: <20261231105725.293069-2-david.laight.linux@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 19:17:02 +0000
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 80FAB80006
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231105725.293069-2-david.laight.linux@gmail.com>
+X-Rspamd-Server: rspam04
 X-Rspam-User:
-X-Stat-Signature: 3zejwumbgk5hqx43wq7je1nsgpugc76e
+X-Rspamd-Queue-Id: 2D79D180014
+X-Stat-Signature: npz3r7nebhae3ckzypgxknsq5kdrhdqe
 X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798744624-928276
-X-HE-Meta: U2FsdGVkX184aWXAt/LEg729kaIT/ITGmXemC8jOG2rDjL75HsZ71I2zNcrZUsfy+U9Bx3irWX8NrfgM7q11yv/Ubj5EZ3nPaPMuQQhCxcJUlsQPaQicNdNfyqCgZNIXqynWmefWRBuHzaOAHYNGurv9h/kjVnXnO1eJZRzD7jApRQDWtbBubCuqkdLZZWJlaMxtA3ErJLObsxVD9nHo3ORVwN88HjdVDISVoqEUESxhaW48qiwjdEt52QL4uUtvUMzAPPAmTs+QJQVXzS39Lqqa3oMZHvv+rEOX3eSvCN3EPNtZiF2AfjrGC31oCK7FHlgXPTOdrzffrur/TnTZoqESDpDFJhS3QHWM1vQDTfy448BaT7+mnZmtrvV96tFee86e7Qx3mcgXOi1XG2yueUcs3AeCL0ICwQKI6HKtKm5McE/+/9gknBuTJXO4tnEb0YQ5xTwIalqcCrFqs72UAWO5HsD88kYO6IKxY6eOwBkNb/IwUSza0pPozQesNLXy6Kd+11/D3AQ+Ys8vLmuVpM8eLhh6AQWhJy5UuiRl7SXTdotv1G4gWuDJoyD+X8Ur8Njj012cfGKMc2ZwekTEmW8phM9pIELqxZw9E/rICqpubyxIUz5xLLxIUKn7YwLfBFXRz9NeRZU3wDjhyYjLhemxxuyocWMgmHe8L6ECJVrGfls1v8sTwcbhvlFAiHgyuGcxnJ1dA+oKMPmW3NDAW28K1t4FXXNgUkXfeDvTyqUpk2NTM/akDC2KQZriEOdY9ChiSZx+2uF4Oj48Ol4qRefyXCr5k47F9S/8Bcs76LZR8oqN6KnpKtNWVCEtULEm7ZS5cckWAx98KfZJCEjQtbRi6FtaRyR+sSvvLFE1FsKhWlS3yqnbNnzBbqtHM4YPZavRoUwNwapWAhbpUOyt2zhuFDORuX5SjpfPGezvybV6qyKTAXYfFkJofmy3NLKyanqxwVCLMrPnHwRq+ml
- VrE3qwml
- uSDqRexnEtdj0Zh5OBLKE1CiYXHlqY0G8K2kSOLYtnop4b7RtfT9+hmzglgb04Y/ZmpFaRbo+8iXoLBs+PEueeXq+5bus5jWDXvfr9Wl3BwWBn/zaliwp908VmRpzUBjPp2TEB9+rvJg/r6VqNPH30kykviZmKdd4SKqtuCRXaZ1ti+1QRUPLNO2xQK0+SvZVreBfkZ6AR6qzJdluLvU2+FoN9a97adQK8jc5qZpawQcMGbxmo95rzGuBoRGu9V2EfSkm6TjEnL43/DWdAOmUOgJYcJ8vcwcYnP7572bFf6HWPDFLmez2L8NnzMpJOC5Og/F6qua3De2QvXrB9xV1KTArzC+RY92R2L6WItAQzSnF7nv70IfTl/+da+x01fWYJ41eyRFRUWEzX7onry0OFZJd9V1NcNbz14MII1Lp4cb4WXn2B2vqn8u11VW7eXaiIaFMGLTADfugA6dILvD1Sa77SSU8l1sFchPHSElyCWADrVnOIStGN6iq8jn1siA/+WQ7KSoj2tSEghfaLGUVkY4E/u/XcLaeuvp+m4ydiMWNKTh9I5LStNll8CSLk0I/osX3aXMSWdJlht+ChJH+QXyeETSyX/jpf7g/sfdcpsk7wDAR25h9B4c8c4e3xFV11RtM7S7xwaKTWkxDsWGaj8Rk1DjpSb7d6FL2OCJ23IPeihT7xbnyyegZOS9FIfwSjSlE1jgvgYxOQP/IOG8QvyOwPuPf8v8WmTqiPIiW3saeQ1s/Z3j9N+GeY8A2/ZqC5fs3ddq9edhdjvLJh+/m4dq4Gxn9Hor83+N3LMmK4+yKVw3btUZ5ApL3bZ/MdwK82xbVgo/zBoc2sbMRb37ynPgtEJzr6gSSyEdAqVWoIMeI7UNdMgLO//N85Q==
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798744764-485257
+X-HE-Meta: U2FsdGVkX19M1z0tz48zdU9cdZv9vWM4xCSo0m49fKlYNWQXp5vCYDDDboojjOqC3WNCZmH0nGOSvgIhGan4LMnjqW5+xj9LaeQ8lNiVkF5ANqQ8kpUMAaax6mSPSKLTFQpU4hRP3lRXiOo4t2N1WbQvVFTq7VKJhXromox4dEa/zzEL67ENUMCIcp/sxaWZW7ym5WRw6uizYdRzeF9N0/e/s30bRJeJI7xq2nob+q2Z3EtiRQ9fxNjZ+yspivPIMtxN8J9J0sVM4SEqDhujZV9WqPv70Ha5On3hLYcqZ+OeYXBoHHBR70yI/H7ypkCxBuN5xpu4wY/lCRK3tlbuSFTAZ7aklYkHAZJGIU1VMfYt5rpfrhEO0++hjOoE3yFexC0t54haEkGPovymlvRbDnpo58eIWIQaSq1KBxv0JIOlElystxN1FKJIbuZp7G+6pD8yauuBX5mHO5SWF8fSu8D+a1V+soT/x8IkBSntNdyVmHbfIzePjUiX7IJOqDVd9A1+y/EzOJtVmaRtsX3J66qQFOFTSvt1dDhlD9Eb7+X2ykSjMdTlrP4DXn9X/MzJweFHi1hVlGr4VBJ3PZUpkdt/azHl580Fq3gPEgw76Jxx/LzKKsC+iQUckjNyW8k6X+Tnt6yLaayfCpNtMpxNpPclaXfQk61mLTDX37POzwj207FDExaGnF6zGSDzwzElKJcJERXTx/WuST9mSgqhKEtxptHLWSGf7Md3ESNI4l46fYzLBJXgniTAQH78WqT/usqV0666C3+A/zg+dvsuaYr2qwHw8RPlUxoQGUmEZzzD2ruKhgXXlQ8QXgwzfQ+/KVxLqc962IBMyqG6ILt3AQtJWl58HfDQgwkoCqcYxz+z3f8QUanDG56tKBI6eaROWcUfPiprbcnzr3gCBngah/dRhtzCFeZMBeNCmV3EGkMOjGHyy1EVLWoSoqs44ERb4NtLwOgVJWk6tdHRnqP
+ 7OJ6AGgd
+ WGKXx1t3fyQ7+7KDLfbEwIVPm8q/FZn5sT3coY13FXMWmtNpZzOIBPlkxmGrGXKQlY69+Owj4Zi3MyJseZITxFKh1mR9m2CAPFBX0OWL6+n1iF0VycVB1itZFIlP74RmWxZAYuUWPF7qZ6vkdLw316bruSPYAo13DZNshlrikizgG5fVrnMffqXUqgR/3VVpfOZnPZVcbC13fikmcL/LUeU4fNHybQo+MpOT2wAO8ajbBHCP65GCeD5sLNLFV+jOoUNuPWEsj/h/WDDB/u/dyjZvJ7sletgeAL68I2ud5AyJkGGEBT95TAoW4dDCPYg0hj6U0VlkBm34i0hNQ84aWXqbscB++x2LvBFlBtevuqIw0mvoVUDuZhZ1CloNQhgTbNuzJK33QQ8aLph2baBLTWtUERGn0zPW0IUNMcetJopsDbHL1bV5eFHCHg7YxPCyMNi2qksreUKNn520cvTCpy3/+oBjXBUiDXM5X348FLMFvKcpguFVTM23ajTwMT7YPY/nFr4BRacVbDBfzm5Bio1UlIn3d0ftuNDYrlpfxjscDbVnps+HG7CP6QJs4pzamfdu05tKQ1/BvoGM4nFbzw7caDeQBhaszAUAAzJouuL2TY8pTUK1nhxiq+i0SzCrAP4rgqwm9uJ8b1GiX/rb3Q8Qe0+zCMlMNGA2lDuvwg9ARrGAXYOb7vfLENzl84osnGC1Znveb1cgS9u1XoTey2VfW0g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,130 +125,84 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: remote_free_phase2() frees O(nr_cpus) pages without
-  cond_resched()
-- [Low] mm: bench_run_concurrent() wakeup serialization skews concurrent
-  phase timing
---
+Hi David,
 
-commit 40b01ba4480fb4c67dc9c7c110789ac6a91d1bc2
-Author: Christoph Lameter <christoph.lameter@sifive.com>
+kernel test robot noticed the following build errors:
 
-mm: page_alloc_bench: add synthetic benchmark for the page allocator
+[auto build test ERROR on cel/nfsd-next]
+[also build test ERROR on cel/nfsd-testing trondmy-nfs/linux-next rcu/rcu/dev v7.4]
+[cannot apply to next-20261229 trace/for-next akpm-mm/mm-everything tty/tty-testing tty/tty-next tty/tty-linus akpm-mm/mm-nonmm-unstable linus/master next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-This commit adds a KUnit synthetic performance benchmark for the page
-allocator covering single-threaded, concurrent all-CPU, and remote-free
-allocation and freeing across page orders, along with shared timing and
-multi-CPU harness helpers in mm/tests/bench.h.
+url:    https://github.com/intel-lab-lkp/linux/commits/David-Laight/tracing-Fix-nested-includes-in-trace_printk-h/20261231-105715
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/cel/linux nfsd-next
+patch link:    https://lore.kernel.org/r/20261231105725.293069-2-david.laight.linux%40gmail.com
+patch subject: [PATCH next 01/11] tracing: Fix nested includes in trace_printk.h
+config: i386-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231201156.9rR01cTl-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231201156.9rR01cTl-lkp@intel.com/reproduce)
 
-> diff --git a/mm/tests/bench.h b/mm/tests/bench.h
-> new file mode 100644
-> index 0000000000000..b74f969fb97dc
-> --- /dev/null
-> +++ b/mm/tests/bench.h
-> @@ -0,0 +1,239 @@
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231201156.9rR01cTl-lkp@intel.com/
 
-[ ... ]
+All errors (new ones prefixed by >>):
 
-> +struct bench_ctx {
-> +	struct bench_thread *threads;	/* indexed by CPU */
-> +	void (*phase1)(struct bench_thread *t);
-> +	void (*phase2)(struct bench_thread *t);
-> +	unsigned long arg;		/* benchmark parameter, e.g. the size */
-> +	unsigned int nr_objs;
-> +	unsigned int single_cpu;	/* CPU with a special role, if any */
-> +	struct completion ready;
-> +	struct completion start1;
-> +	struct completion done1;
-> +	struct completion start2;
-> +	struct completion done2;
-> +};
+   In file included from lib/test_context-analysis.c:9:
+   In file included from include/linux/local_lock.h:5:
+>> include/linux/local_lock_internal.h:46:2: error: use of undeclared identifier '_THIS_IP_'
+      46 |         lock_map_acquire(&l->dep_map);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/lockdep.h:544:69: note: expanded from macro 'lock_map_acquire'
+     544 | #define lock_map_acquire(l)                     lock_acquire_exclusive(l, 0, 0, NULL, _THIS_IP_)
+         |                                                                                       ^~~~~~~~~
+   In file included from lib/test_context-analysis.c:9:
+   In file included from include/linux/local_lock.h:5:
+>> include/linux/local_lock_internal.h:53:2: error: use of undeclared identifier '_THIS_IP_'
+      53 |         lock_map_acquire_try(&l->dep_map);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/lockdep.h:545:73: note: expanded from macro 'lock_map_acquire_try'
+     545 | #define lock_map_acquire_try(l)                 lock_acquire_exclusive(l, 0, 1, NULL, _THIS_IP_)
+         |                                                                                       ^~~~~~~~~
+   In file included from lib/test_context-analysis.c:9:
+   In file included from include/linux/local_lock.h:5:
+>> include/linux/local_lock_internal.h:62:2: error: use of undeclared identifier '_THIS_IP_'
+      62 |         lock_map_release(&l->dep_map);
+         |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/lockdep.h:548:47: note: expanded from macro 'lock_map_release'
+     548 | #define lock_map_release(l)                     lock_release(l, _THIS_IP_)
+         |                                                                 ^~~~~~~~~
+   3 errors generated.
 
-[ ... ]
 
-> +	/* Wait until all threads are running */
-> +	for (i =3D 0; i < nr_threads; i++)
-> +		wait_for_completion(&ctx.ready);
-> +	complete_all(&ctx.start1);
-> +
-> +	/* Wait until all threads have completed phase 1 */
-> +	for (i =3D 0; i < nr_threads; i++)
-> +		wait_for_completion(&ctx.done1);
-> +	complete_all(&ctx.start2);
+vim +/_THIS_IP_ +46 include/linux/local_lock_internal.h
 
-[Severity: Low]
-Can using complete_all() alone as the phase start barrier skew concurrent
-phase timing on large SMP systems?
+0aaddfb06882504 Sebastian Andrzej Siewior 2025-02-21  31  
+91710728d1725de Thomas Gleixner           2020-05-27  32  #ifdef CONFIG_DEBUG_LOCK_ALLOC
+d8bbd97ad0b99a9 Thomas Gleixner           2021-08-15  33  # define LOCAL_LOCK_DEBUG_INIT(lockname)		\
+91710728d1725de Thomas Gleixner           2020-05-27  34  	.dep_map = {					\
+91710728d1725de Thomas Gleixner           2020-05-27  35  		.name = #lockname,			\
+91710728d1725de Thomas Gleixner           2020-05-27  36  		.wait_type_inner = LD_WAIT_CONFIG,	\
+dfd5e3f5fe27bda Peter Zijlstra            2020-12-09  37  		.lock_type = LD_LOCK_PERCPU,		\
+d8bbd97ad0b99a9 Thomas Gleixner           2021-08-15  38  	},						\
+d8bbd97ad0b99a9 Thomas Gleixner           2021-08-15  39  	.owner = NULL,
+91710728d1725de Thomas Gleixner           2020-05-27  40  
+51339d99c0131bc Alexei Starovoitov        2025-04-02  41  # define LOCAL_TRYLOCK_DEBUG_INIT(lockname)		\
+212b0f07cf02157 Alexei Starovoitov        2025-09-03  42  	LOCAL_LOCK_DEBUG_INIT(lockname)
+51339d99c0131bc Alexei Starovoitov        2025-04-02  43  
+91710728d1725de Thomas Gleixner           2020-05-27  44  static inline void local_lock_acquire(local_lock_t *l)
+91710728d1725de Thomas Gleixner           2020-05-27  45  {
+91710728d1725de Thomas Gleixner           2020-05-27 @46  	lock_map_acquire(&l->dep_map);
+91710728d1725de Thomas Gleixner           2020-05-27  47  	DEBUG_LOCKS_WARN_ON(l->owner);
+91710728d1725de Thomas Gleixner           2020-05-27  48  	l->owner = current;
+91710728d1725de Thomas Gleixner           2020-05-27  49  }
+91710728d1725de Thomas Gleixner           2020-05-27  50  
 
-complete_all() holds x->wait.lock with IRQs disabled while waking every
-online CPU sequentially, and each woken thread re-acquires x->wait.lock
-serially in do_wait_for_common() before running ctx->phase1(t).
-
-On a 128-to-512-CPU machine, this creates an IRQ-off latency spike and
-hundreds of microseconds to over a millisecond of start-time skew.  Early
-CPUs can finish a short phase like order-0 allocation before late CPUs
-start, under-measuring all-CPU contention.
-
-struct bench_ctx also packs its completion fields consecutively without
-cacheline padding, so start1/done1 and start2/done2 share cachelines and
-bounce while early finishers call complete(&ctx->done1) against late waiters
-on ctx.start1.wait.lock.
-
-Adding a post-wakeup atomic rendezvous barrier and padding the completions
-to separate cachelines would avoid the skew.
-
-> diff --git a/mm/tests/page_alloc_bench.c b/mm/tests/page_alloc_bench.c
-> new file mode 100644
-> index 0000000000000..d184eb59dc675
-> --- /dev/null
-> +++ b/mm/tests/page_alloc_bench.c
-> @@ -0,0 +1,310 @@
-
-[ ... ]
-
-> +static void remote_free_phase2(struct bench_thread *t)
-> +{
-> +	struct bench_ctx *ctx =3D t->ctx;
-> +	struct bench_thread *threads =3D ctx->threads;
-> +	unsigned int order =3D ctx->arg;
-> +	unsigned int nr =3D 0;
-> +	unsigned int cpu, i;
-> +
-> +	/* All frees are completed on a single CPU */
-> +	if (t->cpu !=3D ctx->single_cpu)
-> +		return;
-> +
-> +	bench_start(&t->free);
-> +	for_each_online_cpu(cpu) {
-> +		void **pages =3D threads[cpu].objs;
-> +		unsigned int ops =3D threads[cpu].alloc.ops;
-> +
-> +		for (i =3D 0; i < ops; i++)
-> +			__free_pages(pages[i], order);
-> +		nr +=3D ops;
-> +	}
-> +	bench_stop(&t->free, nr);
-> +}
-
-[Severity: Medium]
-Can this loop trigger soft lockup or RCU CPU stall warnings on large SMP
-systems?
-
-In remote_free_phase2(), a single bound CPU frees up to
-(num_online_cpus() - 1) * TEST_COUNT compound pages without yielding.
-__free_pages() never calls cond_resched(), and at order 5 it bypasses PCP,
-takes zone->lock, and prepares all 32 subpages.
-
-On a non-preemptible kernel (CONFIG_PREEMPT_NONE or CONFIG_PREEMPT_VOLUNTAR=
-Y)
-with 256 online CPUs and init_on_free=3D1, freeing ~31 GiB of order-5 pages=
- on
-one CPU while bench_run_concurrent() holds cpus_read_lock() can trip the
-soft lockup watchdog or RCU stall detector.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230191633.7964=
-21-1-rientjes@google.com?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
