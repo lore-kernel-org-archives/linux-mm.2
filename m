@@ -1,96 +1,147 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BCFE1606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 12:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B657E606A684
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 12:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzPJdjHU
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=W1cEYNwa;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OxAW+SKq
 Received: by kanga.kvack.org (Postfix)
-	id E10216B05B4; Thu, 31 Dec 2026 07:42:17 -0500 (EST)
+	id AA5786B05B0; Thu, 31 Dec 2026 07:53:11 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DE81F6B05B5; Thu, 31 Dec 2026 07:42:17 -0500 (EST)
+	id A55BB6B05B1; Thu, 31 Dec 2026 07:53:11 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CFE9E6B05B6; Thu, 31 Dec 2026 07:42:17 -0500 (EST)
+	id 944F86B05B2; Thu, 31 Dec 2026 07:53:11 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B3C9A6B05B4
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 07:42:17 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 45B43140CBE
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 12:42:17 +0000 (UTC)
-X-FDA: 85604241114.07.57A6AC9
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf08.hostedemail.com (Postfix) with ESMTP id 9976916000F
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 12:42:15 +0000 (UTC)
-Authentication-Results: imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RzPJdjHU;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 692A76B05B0
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 07:53:11 -0500 (EST)
+Received: from smtpin06.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id DE4CC1C45D1
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 12:53:10 +0000 (UTC)
+X-FDA: 85604268540.06.1571DBC
+Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
+	by imf27.hostedemail.com (Postfix) with ESMTP id BCB0140007
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 12:53:08 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kroah.com header.s=fm1 header.b=W1cEYNwa;
+	dkim=pass header.d=messagingengine.com header.s=fm1 header.b=OxAW+SKq;
+	spf=pass (imf27.hostedemail.com: domain of greg@kroah.com designates 103.168.172.140 as permitted sender) smtp.mailfrom=greg@kroah.com;
+	dmarc=pass (policy=none) header.from=kroah.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798720935;
-	b=NYPrGieXmTjooK76Z6TCtizuWj/qBnJZF+qJE8STx5H8hZqbKTv/rFYVtbgbOq8ZQKt8+I
-	3IJCzsO43hgG82jR06dQoAaxBKF9HeVIxwQw1M9dmTvfgFyBr8rRGocjySzlHCPv8gXdL5
-	K1D5R/7bVPZXkleymb4jDDbWrtRrKFQ=
+	t=1798721588;
+	b=Qi1nHFOl1i/8W3x2+nj1Yg2udhn5DJOnR9q/Ho71rF9ymH05ViTBLP9qfWbAelr0zfOqI3
+	oKUeeAirLXXfqHSdU/7tkFUmr9CMMRq8dfBJXXEfGx/Ex89PvyPOZixtFYVHoszL8lbd8O
+	4S591FfV65/V6irGYSzlKT6kMdGZbG0=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798720935;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798721588;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=UvRA5c6tjcDAxZal+nJUluchABTMbcI+O/I+cxrT7kU=;
-	b=dg7q+3BWgAasa3i1OQQtmL9Jjx4f45OTJEacbp8ZO9QgZuxtcEh2IaCxi5l081IgNNtR/+
-	hrxbCoKdAR4gF9Jm4BTfb0CNafgxXcoz4CRc39s50VZ6QIiqiwH8p89+Wr/W/P+f77ihmY
-	kqnV7xQ4ef4gNe3E5ZCMoLYwnE6geSs=
+	bh=XBbsOn9RwehK5KtdEx8vJuZwt8DQw/gozDTApNkggO0=;
+	b=2NXePeYo8YooK1vat4fsve89bH1+Upgxat7hONhckQxx3fsejU3Dr+/bXjE8taSXteRo3J
+	lUowxfh+jqFI2Uqnazznff4uxHdVXnJLsqE4TNRJhccGaJhTm/bRRY15/ayxRQH+j0TtsT
+	9doQYtq9haG0KkblceqIvt8QQCSEXFk=
 ARC-Authentication-Results: i=1;
-	imf08.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=RzPJdjHU;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf08.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C446C43EEC;
-	Thu, 31 Dec 2026 12:42:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35BAC1F000DB;
-	Thu, 31 Dec 2026 12:42:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798720934;
-	bh=UvRA5c6tjcDAxZal+nJUluchABTMbcI+O/I+cxrT7kU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RzPJdjHU3nE6ZFdMnk52RDzu6lv7Yo32krBFmLZChMzLz5+xMycHhMOTx7TYNT+rX
-	 pw6WurzGGbQtYhxmordrqopKbUCcNXZ0C4rq/r3QW2lC1YTl2iF5E2TEdoCTxgkrHK
-	 TrfYYD116ySkwYMdZK1qp7DQqJUg4DAIhczspneROBGZPBQ90r0DwjxurqHhMUVe+Z
-	 EM7AV3DKmZ7NemXBJabr1eKQ7UB5Cx53TDJzUPwk9Y8Fvthxa8476yWOSlkfLNANr9
-	 2JCmji21XFM+aPCVI9XS895ssUy2Ov1iHqIEinK3imQJ2N5oVQfYMbGAdqYdyTu8/h
-	 ODXQXFtSwRGuQ==
-Message-ID: <sashiko-outbox-293930@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/page_alloc: make decay_pcp_high() always make
- progress
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xavier Xia" <xavier.qyxia@gmail.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>
-Cc: linux-mm@kvack.org, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Ying
- Huang" <huang.ying.caritas@gmail.com>, "Dev Jain" <dev.jain@arm.com>
-In-Reply-To: <20261230123845.2439799-1-xavier.qyxia@gmail.com>
-References: <20261230123845.2439799-1-xavier.qyxia@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf27.hostedemail.com;
+	dkim=pass header.d=kroah.com header.s=fm1 header.b=W1cEYNwa;
+	dkim=pass header.d=messagingengine.com header.s=fm1 header.b=OxAW+SKq;
+	spf=pass (imf27.hostedemail.com: domain of greg@kroah.com designates 103.168.172.140 as permitted sender) smtp.mailfrom=greg@kroah.com;
+	dmarc=pass (policy=none) header.from=kroah.com
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailflow.phl.internal (Postfix) with ESMTP id 9B4531380374
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 07:53:07 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Thu, 31 Dec 2026 07:53:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1798721587; x=1798728787; bh=XBbsOn9Rwe
+	hK5KtdEx8vJuZwt8DQw/gozDTApNkggO0=; b=W1cEYNwaQp6OqP9dpaYPpmpfGO
+	ZIQ3bsnJ7BUmfCvihDkbRE5UUvI5Kp9Ogsunzgm/hAmPaJxNZVEN9qaHEhWWT6Hl
+	8TsqzIi0Pu9Di/7Vq34BZkpWRHR99V9ZYGiKUcdqTK9o26QY627Pt+koOL6UEhVE
+	NdXzygshLte+DgdodhUGo4cDbAb1KNTvLengs6oD7KKhiivfcWSm26/qOzYaaesi
+	sR4eqLOG9UnGr1Pi/cREWI2q1ngGZWk14ZQ/jRmBfpC8hUS8opx4rLZEckkkA/SB
+	+SIBNf/owdSJfPiyyVOyLJ1KZYzNwDMgNrRK59ugXW52usHSCjicMS/qQdiQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798721587; x=1798728787; bh=XBbsOn9RwehK5KtdEx8vJuZwt8DQw/gozDT
+	ApNkggO0=; b=OxAW+SKq+x1/k4nvajkUufus2sI7BoeCGgZ6TSI99/kksUld+g9
+	q4Xsc6ip5XbUhxqyKY9foFhQ/P/00rpBPWZ011orb6cHHCH/rCILNR6NkOtj7bGC
+	SoOUNf6x3hKOn39cBG88q1257A9Iqu6HU+aQNlW2/EME8o9Zq0LAcJwLf1H+mL6G
+	w4XbkPBAgrOObd/Dj0BuXpjfAJiuvOyM+AKy1oj1S0DZLD4kmMKlhuFo3ox3wY4O
+	Nn7bfmj4tV8BMZYFIEUtD2n3iBnjlZbQfgJGAOnEsyVbBeS8fX1MfEK1yVv37IUX
+	k1VB6S4fgJ9HFIqvOtWP/zUX9eOlgfcnLFg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798721587; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==; rt=PGxpbnV4LW1tQGt2YWNrLm9yZz4=;
+	s=fm1:rsa-sha256:iARuoVazEdKE0oejSotF7THSE4iivMn5jiw8UM26fFb5w0c
+	Nx8JemB6nWUnN8vz7xKxq7tzVIsCCFgYZJy1tLXzf4sdfEI8ItDh0rU49LoCZRqL
+	prf/owP4jcbZrTGgDzydRrW6D0IPdHEFB7g5/re8LKT1rRY8KpJd5gEwumtXUj66
+	Grb9J3qBxk1HdizyfNbgEUSpgPE350cMvFJ1zsfcqkGialgT+jJZ3ipBU0hMr1fN
+	YJnSc/n/63LFOsdqpCS1ZOydO6D6EZFEzQHaQgrzVM1rpp+shYcc4gJAPTzqTW5W
+	uewXBtwKeNEky7j39x3VkzsSsCqdBvfOKJFQb8Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:aYutsHBfhIzmRovmc8DtPfmASsfptAd1pzgkwApDiZQ=:7F08INQmGJmZA1TlO0gjk9Tcb6Y+VzNjIVdU01Kfpx0=;
+X-ME-Sender: <xms:MlA2a4WKjuTV-M1pek2fdpIsXC5-_LWlVr5s2aKqCTkjh8OmmjC-5w>
+    <xme:MlA2a8f3ooqRcA7t3aOdw5hIiakj8CK9jhZAYASmryokR8GNbwTLfpwPR2lXqS4EA
+    eDXBBVgzOkLqPVm3Wi9ekr26uvnvxPEOTZx_jpiGK0y8cksCkyg>
+X-ME-Received: <xmr:MlA2a5tQTMZFCu-pdHbDkeoTFvagSUHZqmrzfOrneTpPVlZGMDtAmbOzt6giDQGQeQr3POMoyEuo5Hqy9hMTckFceGcujW4>
+X-ME-Proxy-Cause: dmFkZTGYvtq0FhCotvUxWdz9/YxK0Xk7F3U4TwLiX6qcFlihYvLU5s8kIDoEkDys9JVX12
+    z+Gk8EfS8OpuQHM61GMYDucrhfAuef3zOFM8wSDJA3Fm5qrrgF4N77dNsnkrixJ+4Qjixb
+    d6NMRvNBjk9xvjefn96Ll0Zhgw5r0DP2NC5rlkkdtIid0vl+9ZK5UEaBE8j8hPXtJs+uXR
+    f9gUqy5Icn1XPEy0hPdis8EHBMnxU57Wb1xtx69cegZNqqS86oaX8gnEcdAVo27YHz5LGQ
+    a6H/vN36bm3ufNHQPZNPgSZwAr4VRlvpzHJaTwuepsuWWdONaVLRQi4YlxHwSNGnBrg9rP
+    2ipXWsDxAuSPWuIOHVUFnnJNW/r09i/2c0eFPJ6khP0JQgmhgFYjLs32sVe1SrMgsiRMYT
+    nSBWKyeXXWBThXeMNn80q8Pmb2/jxbMq7XgE5qGtJIEDWevUppARufi62jiZvmocf4PWrb
+    vNv3udA8ro9LfvpipLkzYFhw2sfkkSyqHGKp2pmZqpBI1eDYPtYCrGFSXpQshLIuGx1t30
+    ZgaJX9jBv/pnA95orvQLeIvakWHxgDJAZzLWhM4NTs9ygLodx/HIsCeamitWn2JWVc/FK9
+    5hagq+3jdvrBRCzZzCwqKQL2KXHACKu3E/KRJDT6rqaNymuCYHy/fJ+UsFAw
+X-ME-Proxy: <xmx:MlA2azhLfp9FkFyk4sqqaWqsRNP5vgUuaRJ0GSwkx7bda6sUnLHmxw>
+    <xmx:MlA2a_srgn4AIdosR_NU5UViGJ_DzMLcr9-NOitcB-qVpCcZud1zuw>
+    <xmx:MlA2a96BLll5p9GFis2IdaKotQivvAOAOEi6___3sCtd3odBgS0lOA>
+    <xmx:MlA2ayt7cxzfmw8f_yb7WSfkdBLrMxvaabV4r26OjY8RQWu9nQVD9A>
+    <xmx:M1A2a6pjcauhJhB1v50yyVjU3WwIAchrDK3laTCostmxELEWqa0uemTR>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 31 Dec 2026 07:53:05 -0500 (EST)
+Date: Thu, 31 Dec 2026 13:52:53 +0100
+From: Greg KH <greg@kroah.com>
+To: zhaochunyang <zhaochunyang1@xiaomi.com>
+Cc: baohua@kernel.org, stable@vger.kernel.org, akpm@linux-foundation.org,
+	david@kernel.org, lorenzo.stoakes@oracle.com,
+	Liam.Howlett@oracle.com, vbabka@suse.cz, rppt@kernel.org,
+	surenb@google.com, mhocko@suse.com, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.18.y] mm: recheck swap zeromap after swapcache claim
+Message-ID: <2026123140-sheep-armed-cbee@gregkh>
+References: <20261231104022.165067-1-zhaochunyang1@xiaomi.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 12:42:13 +0000
-X-Stat-Signature: fqxa6ukaxs37n46rok3a4gmecowz9dm7
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231104022.165067-1-zhaochunyang1@xiaomi.com>
 X-Rspam-User:
-X-Rspamd-Queue-Id: 9976916000F
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798720935-700281
-X-HE-Meta: U2FsdGVkX1+V0dApV89f45U6NYRm0zUmZV1XNINPOT8v5cXyRO712o4PpHcOA6r55TgeSS39HVp7uI5uiMAohtC3weTaoTXJ3UmRpXdf+Vj9qHRkJVGbq0sa0YLusUKGv0Wh4goVpiqQ7aEMEtL7yWIvp04qUjcy7f/7oF6lVui/U1kgUJ60FakRCv0g9XCCx3UeWGeRGE/cxflNHF7kL22i6kWjPLcUl6Jeu0ocy2q0uZS8+ei8bsFjcLHzNdb20ZRuljbQ9rIh4GMtj5Zv1j5PNrAoQNExsKJlfodyARl7yYLcuFktXqcYvwTHX9t8D+Ii7f+CZmH6SHQtkbgLW5anFiSHIpdITATkGrBMA0/ylO6iVr2sDYf5y8FZWISpolUagTV8T0daDNDUQbrpePCdzXyMqjLJ7llFL0nUGsSOfaeQFqpyP30NXpC/6YgjUTFvu2CzbrywJsqzZcQFEfh5dda6vW20TyzWz+GmFU/Am3f5qKg9tNoHV4lNlTV1tYqT3hvjJoVbI+7hFdHE1wi9mFeKOW01TlEnyyLx6PzzcybALQ9DJcoO2SzKLljmkv5E6KnMfpyhPFXxSqWCKqjmk7UxGsm8TDDsMfNwNuZAQeYSgR0d9SCMdfM47wnrm7CcEUKEbXmXeQ235RquTMzDnjSwkS8UULQFypn1VMqRYeQ8hu1Xxx3z1rCphHKBUDPF+Rg+tCtSM/eG8lswqgWIf3EvI7/blY2sIwrx7nelknyAL4j4fzGzR8jOyVSddHD8jO/HZNUlmyBqRaHeYhO21QamY8fAjVI2Hek8jnh35op3+a3hI1bmfsn9wVWBxvGHl1dfMkq1OzD7s/L3GKbq/CJWH5TOfdGx+ABRlL5CQ6qhVVRVYW5ahusuO4UzsUw3UwLQiRCQTbMJAak6ISV5AopET40vWPVyfLTPj4qkUeOvIiiQfQBtyXnjFXLWwE/XkPrbeBYcJC87ji0
- V6lD1VUw
- uIOxTmhAL9ylvO0VWWNpHrdMMvnVzYwB0+aMPvERsWqB86d8yy7nfkiG9wSvFCIdsMLihi/zxWj3is3eOB0isTBqJiqqdndhAqo7C6HOHAeXdW7XjA1lTflzkYDt+EZTA8acNl+LGVCZM5bF4IPAKXVw0nAQ0J6KYcEy6iPPk220bIkImUpWS28ofDAuJbWIR3dT0PAAnx/CZGkGSS6qhhRUvXk99spt4OA7YtF4Aspewn47DvPlukKqWywcOm43ZfcDcMjx0vNcwEOLHdrFQCtXBIzA2+DwZGac7O3eHRucOD8ZnU3dGY6VFNweJgvmPHfGagkJ55Fj5PlPsRvGApjGwhJ6negEvlQX1A3dg7VIymfV0r0xSZB5vgtL5lRHQyLDox8rcs1n1TNY3roY4amxBxtlncOlGWmJNtMrHr6YMXXC7J8QiPgE/vhi1u7316n/ofWGA6STMg8qU95+cnPpeG00RWQqxT9v4aoPqZWcY/LddPEUFnaldsKca0JksGaZN+8N95reVszuF/voTeV6dNUn5btzIA0zGcRcPxAMWMt+PtUPkmIIU/9g8PkPj11idA0FV4tClTdXW6lio47Ld55XEqkSy+aAimHD/zV7P4Pnks9FdIOc9mc5l1YAvPKQ3XulO9knFc0S5cXexyJPzzTg5rW9zpzCr/p+dNOMEKpes/jlBlv3Re55oM7K3qacY1W9fkZ5Bm2eWpqtsKoXKIFCeM9iRBcZep1maLNoiC4c41ytpJbFute7AnKjU66IQ1Y/9pDSWJ9pRRwItISSGN6uoyykJ3ppwYo4TiALCk6/Fw2Uk/xaqOPg+qxNvKKr8tXsV9esWE7VUiuXlJKHUy+W/r42nSGivldtrQccmgT3NaDm/6pmY84C42Ij36m44sPduaJUTY7Y=
+X-Rspamd-Queue-Id: BCB0140007
+X-Rspamd-Server: rspam03
+X-Stat-Signature: d1di4ary87qkwo4hn6p58rjz1oat3r9c
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798721588-355605
+X-HE-Meta: U2FsdGVkX18E75QjaaPhMQw6eMrxgFWSw9kqoe51+QNg5xRJYgV0CXP7hUZRXofeyTS2HysWbxSBdqZoXudZzUoX3Cujc9cVsnn0envmZNVnmh1BqtnSZC4TKlSDVHnGKOEtV+Qh/s0AZKgHNX8wPzwlIwXsZKadw4rUo+4bo5/mKq/0tHADsOlMTS5qd4bLk4o0QmEVxQ8A6MCZXjJrgijF4yxpsJZ4jP9aBX0b/dy67GpLClKTO+WMa5NWInA3YFrX/uge2q5HDF+g84EPX/EzTmNMlI0uuzF9UGkHhbzR8fWpIc5nEBwNC5D0iXKAkmsHtOSlk4An0HylpNOX623ucoEagicDTmIMUAbWfgE1TxwvxIMjgHM3T0HhAfxf8FQmEZP9VRN0skw6DfGEBzDZaCtQpmqcAa2ypwpl4lZyXoZgg7j8lApwm7QUf6VVpgxoV22z+GJXNmTG1w2b7eIGXgbPFImnvDTVUmBpknQfFRBT8vXrLr3qYCIWsX+qJ6zy36VBGyHFO5LzUVBGERT8aDPJ+wRrghZse7e+NNhMiCYF49EmHysluUiLxN8GeqcRxjXkhb11ZkeqP4+IDq/2HOzo8agWHri9fKs5qTrzRPU1unlpIyD/ByOp+MJf+rdTpifrzmRH/gVxtvteGSadNLFAOUDN/Z5zAh4wHPBDZgLY10ycO31LOjgvl+RMrILhsAFuXuNIbRO2lOUMXA2B/U0VF7hQRUReJjdYI449E6vbBGH7z8VUbFgkhcVZTm6qg4fZDucKxMNiBYZ209VFWwaYmwzvkz+tnHYxN4u7+gcMJjKjGRhMOJ0nmtHCD71g1GHg7znoLV0vathXZB19AL84JOo8RKAz563NvubHcNregpE8pDaZa83b3Toiq/PwK1BYjcIJrSnzCjfDBpooYoGodx/1S+UMA1SbQDiY5cAWPuaF11x1URmBk5uQtGMNe4lcSJcc/obW+dQ
+ SlNZF7Wt
+ jLkd6QJ2p+BblIe7kcFkGQ8yTCljQGzql1Djpe8diRapHz4qus5ovlJKsPN36eGZ5fq2JoY8F6GRmuih0Q3j5gbLaTiVjogB6IFHacb8qidS90d5uaLM21X2YMWkJ+eP0B8TYsnNjoBzERaIPjj8Pbe0YUUznbNuyRlFyrAdEUc1bivrrdNumeq1/8PBSa34SzthhhvNwB/VzDFsm0Umnu7cmRunZrK7yBbXKaC+GORnm85BYkNy1olQi1U5sLKYlcf5yCDsxEEIWerGiBtVtpPqFuVwPQRADjiQRI/IU78o7ywVUvmOWVPGNpBpHAXeOwAKC55b9kNnraMnwiRvA6Pu8qT7AlNzMx4dJYeDJGCfzLltRw1mNfN3NQo/L8ogtfQW2896stEdF5VJo6VhXCuR829QkSE2YcjTK41QO4uDhzAFW5xUS9iLFoSglw6RFgq179zu0u0EKEDHBAuV6rEo4DQEhPvAhiKg44XfQkB+mAVoc6FLdefNcH7EHyPe1WOFQlnkLF4zbOm46GTIjHMLWml9Rp902fTvfd5cbm2Ja9+cELJMagYPBb3lSGJGU5WPJ
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -99,70 +150,9 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: capping decay_pcp_high() decrement at max_drain causes
-  O(N) linear decay
---
+On Thu, Dec 31, 2026 at 06:40:22PM +0800, zhaochunyang wrote:
+> #/******?????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????? This e-mail and its attachments contain confidential information from XIAOMI, which is intended only for the person or entity whose address is listed above. Any use of the information contained herein in any way (including, but not limited to, total or partial disclosure, reproduction, or dissemination) by persons other than the intended recipient(s) is prohibited. If you receive this e-mail in error, please notify the sender by phone or email immediately and delete it!******/#
+> 
 
-commit 3492bbdc547b8be8ab8120e1c9cd84c6221f9272
-Author: Xavier Xia <xavier.qyxia@gmail.com>
-
-mm/page_alloc: make decay_pcp_high() always make progress
-
-This commit clamps the per-call pcp->high decrement in decay_pcp_high() to
-[1, max_drain] and caps to_drain at max_drain separately, so pcp->high
-always decreases towards high_min and never increases when pcp->count
-exceeds pcp->high.
-
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index eb64be8f8848e..e985011e136c4 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -2604,24 +2604,26 @@ static int rmqueue_bulk(struct zone *zone, unsign=
-ed int order,
->   */
->  bool decay_pcp_high(struct zone *zone, struct per_cpu_pages *pcp)
->  {
-> -	int high_min, to_drain, to_drain_batched, batch;
-> +	int high_min, to_drain, to_drain_batched, batch, max_drain;
->  	bool todo =3D false;
-> =20
->  	high_min =3D READ_ONCE(pcp->high_min);
->  	batch =3D READ_ONCE(pcp->batch);
-> +	max_drain =3D batch << CONFIG_PCP_BATCH_SCALE_MAX;
->  	/*
->  	 * Decrease pcp->high periodically to try to free possible
->  	 * idle PCP pages.  And, avoid to free too many pages to
->  	 * control latency.  This caps pcp->high decrement too.
->  	 */
->  	if (pcp->high > high_min) {
-> -		pcp->high =3D max3(pcp->count - (batch << CONFIG_PCP_BATCH_SCALE_MAX),
-> -				 pcp->high - (pcp->high >> 3), high_min);
-> +		int decay =3D clamp(pcp->high >> 3, 1, max_drain);
-> +
-> +		pcp->high =3D max(pcp->high - decay, high_min);
-
-[Severity: Medium]
-Does capping decay at max_drain unconditionally turn pcp->high decay from
-exponential to linear when pcp->count is low or zero?
-
-Allocation bursts in nr_pcp_alloc() can raise pcp->high to high_max while
-leaving pcp->count near zero.  Because zone_highsize() scales high_max
-with RAM per CPU while zone_batchsize() caps batch at 63 on 4 KiB pages
-(3 on 64 KiB pages), linear decay takes much longer to reach high_min.
-
-With 16 GiB RAM per CPU and the default 1s stat interval, vmstat_work
-keeps waking an idle CPU for 4.5 minutes instead of 46 seconds on 4 KiB
-pages at CONFIG_PCP_BATCH_SCALE_MAX=3D5, and over 2 hours at scale 0 (3
-hours on 64 KiB pages), while also leaving pcp->high elevated.
-
-Bounding the max_drain limit by pcp->count, such as max3(min(pcp->count -
-max_drain, pcp->high - 1), pcp->high - max(pcp->high >> 3, 1), high_min),
-would preserve exponential decay on low-count lists while still making
-progress and never raising pcp->high.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230123845.2439=
-799-1-xavier.qyxia@gmail.com?part=3D1
+Now deleted.
 
