@@ -1,95 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BBE43606A683
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 10:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1910606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 10:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHUeq0zh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKd1uKkb
 Received: by kanga.kvack.org (Postfix)
-	id B174C6B05B0; Thu, 31 Dec 2026 05:00:08 -0500 (EST)
+	id 133E96B05B1; Thu, 31 Dec 2026 05:00:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id AEEB76B05B1; Thu, 31 Dec 2026 05:00:08 -0500 (EST)
+	id 103F46B05B2; Thu, 31 Dec 2026 05:00:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id A03E96B05B2; Thu, 31 Dec 2026 05:00:08 -0500 (EST)
+	id 019C66B05B3; Thu, 31 Dec 2026 05:00:17 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id 31C236B05B0
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 05:00:08 -0500 (EST)
-Received: from smtpin18.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 24487160C13
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:00:07 +0000 (UTC)
-X-FDA: 85603832454.18.E57B6FC
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf27.hostedemail.com (Postfix) with ESMTP id 33C6740013
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:00:05 +0000 (UTC)
-Authentication-Results: imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nHUeq0zh;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id C0F716B05B1
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 05:00:17 -0500 (EST)
+Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id B7E81120D2A
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:00:11 +0000 (UTC)
+X-FDA: 85603832622.30.86A9505
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf31.hostedemail.com (Postfix) with ESMTP id 0586220006
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:00:09 +0000 (UTC)
+Authentication-Results: imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QKd1uKkb;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798711205;
-	b=n3wYF/0B4yTqKXeWl/I6qAgwDhi9yCG3WfiYsBW3awHc6x01CfL7f3Rji9J1EkNf8ZRP4I
-	wFH/LcRoh93lmMnKQorRW2c/0pm/PPuWaTfTurefBmiRmhrVUQ1tCCe/crT/a/0XwBidLp
-	TlHAzZQMAOfyFU8a5toTr6pZQ7QDPwE=
+	t=1798711210;
+	b=51Imxsmg7R1ADfPaL4yTSN1salS2MbIwQJIS2w5sY9be8PiPSUWo9Zfzbd+iPZWmElYDty
+	eQzNNbFfxh9+XKJnw0cWqIEVjaaMQCtgTPKlIjaAV4Ikf8oNqb+NS0fRxwq2pUpWkbXQNQ
+	UUs02x0AXggyZYRGkxC7gerJQhGUjUw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798711205;
+	s=arc-20220608; t=1798711210;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ckJ2JAynRbZbIWHMN/hIGQZKM7+4Fk0Xlds/I5icR7Q=;
-	b=FhdPWAQ2N+8IRmzvs9Kn+xUYRqZs3Y9hTWXf8Fkt79bCHAjh4G7pWiF5cvOr6XBfnssw8s
-	krojQ5VcDppeePwhgCPvfxJ4VTq93E49pXzHqiQRwnpHIDK4yXJ9+w7vY5fCxUvn26SB0g
-	eLHGWgA3HE99E3ZiJJ3vEKHac+032vU=
+	bh=lDYqezmwu7Mbz4lVCgEQeUvH+xiJXC6kO6eWht8uwPI=;
+	b=T83oMw6wPZ/KlALKuZZSRbuWegS0QmMPMCOedCRjzFAGZtLKRV6BYIzZvEKjH3m0R1//Pz
+	Wxq/f5lsSLTUsU5OxYj3t0l/5z1/UxiXQPokerwn10iwVKgh02sv9nWy2soDAzairiNsCN
+	4fklGlLUKqpW9pSjOosEElkHLYYxFMY=
 ARC-Authentication-Results: i=1;
-	imf27.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=nHUeq0zh;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf27.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	imf31.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=QKd1uKkb;
+	spf=pass (imf31.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A986C4153F;
-	Thu, 31 Dec 2026 10:00:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365481F000DC;
-	Thu, 31 Dec 2026 10:00:03 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 549F6601B7;
+	Thu, 31 Dec 2026 10:00:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3A1F1F000DA;
+	Thu, 31 Dec 2026 10:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711203;
-	bh=ckJ2JAynRbZbIWHMN/hIGQZKM7+4Fk0Xlds/I5icR7Q=;
+	s=k20260515; t=1798711206;
+	bh=lDYqezmwu7Mbz4lVCgEQeUvH+xiJXC6kO6eWht8uwPI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nHUeq0zhmpOWO/S7QOsKXjvS5e2MOzMU6bMRtMAyQxlBDLoaQ37HbTIDF00cRFk8f
-	 8caSvjAQBBzctBEpAsrSSK38PF27L8I83tafF4Ojc/2NWi8AC8Apq+J9lZn3OVQ1eo
-	 4npRsRDHP3HGC0V6heqEj4TVebAiK/tJoEP2HweyvimBXSrk88D3O+Hv9HN4M/xWrD
-	 6iSTJD/D5wITILLFYlyfhrXKUgyuHEcPOsg+XVQo8+hdvi/zCYXW6zdVfwilB6tjGX
-	 RYh5GQj/FbU3pxPOeAfH+cxsubKOZ3wvHJLpElawnWJerG+2Q1dTsT0NxsDOWBrTEZ
-	 qykK5cIuljg3Q==
-Message-ID: <sashiko-outbox-293833@kernel.org>
+	b=QKd1uKkbiFex8kAJD3ncPgMaWpf7pK0pp2RbjwhdWOqyowJW639KC7EH3XGamdtJK
+	 hz0YKhZikvBaWoJRVoAbJtkkG8vN6pvO2XYdtYCKLRXVkLNUcWcqDgnBv8SELPypwB
+	 N+mycgNBdyQB4RGsJFJ3S7Ewg2Iy4AhVLrvsac1RIS50HfFo6FpyrhvWWCvj1HYSg3
+	 iGpoh6M5agzrcY0CzhHL1kQ2qOFo29Xx3vYLM0cEMIItNy1T1o9WLxisWruYNvTPmG
+	 M7fFT2vE1xfRi/V1dw5oUN+J8CdnqTjsCqtJYvtfaJb7lZFqu6A2Xo0F52eeqlFVgO
+	 J8ehdwjgSyK2Q==
+Message-ID: <sashiko-outbox-293835@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
+Subject: Re: [PATCH 3/3] memcg: do not skip draining completely on
+ contention
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michal Hocko" <mhocko@kernel.org>, linux-mm@kvack.org, "Robert
  Kolchmeyer" <rkolchmeyer@google.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "Shakeel
  Butt" <shakeel.butt@linux.dev>, "Roman Gushchin" <guroan@gmail.com>, "Andrew
  Morton" <akpm@linux-foundation.org>
 Cc: "Muchun Song" <muchun.song@linux.dev>, "Michal Hocko" <mhocko@suse.com>
-In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
+In-Reply-To: <20261230095927.237372-3-mhocko@kernel.org>
 References: <20261228175443.1531068-1-rkolchmeyer@google.com>
  <20261230095927.237372-1-mhocko@kernel.org>
+ <20261230095927.237372-3-mhocko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 10:00:02 +0000
-X-Rspamd-Queue-Id: 33C6740013
-X-Stat-Signature: wf4ena4qozj9r7odp17sm36tohhjfh6q
+Date: Thu, 31 Dec 2026 10:00:05 +0000
+X-Rspamd-Server: rspam12
+X-Rspamd-Queue-Id: 0586220006
 X-Rspam-User:
+X-Stat-Signature: n8faaqxwfxxccpz1nxwe5ofxue6fz4j3
 X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798711205-195947
-X-HE-Meta: U2FsdGVkX1+rFZ+gCilPUwVY8VuD0IpN0ToMF0dLWhBycov7xVi3LRa4iotqJdq+4UpvaF4T0yhasEw7Um9iSITHlTN7ypOtahKHsJXsex971IynRnZavuwzVBFrCDuJetsZ7lHsttTaNlzZNQUBRhzVjQnsx9+qHxQbtq+qLKtRWnMPGYYPglnUDE75WoNSTbEurEKPanjSDM08Iq45oRxRPrAFk5qEocGVwt3Wyi9ayTpiaZmMR7OVJnGgoDp6GAoOXk2S+5pfPMrODLk2oTFmdRm7BEQN5ASqqLHEtZAYa/YeCwUlndTT9OACViT6Tyxb/vBHG/TOR41N5dH4wA678dx/xA932lOwxIM4ZHCh7STa9Ck4VJws7q6N1dqIqgBXZWpxU3sg37YD73c1WTb9ei3ob1m3oiububgWaoVGIjSVAyy+weSt43IrpkgXOqht/PsLzinCRxAa5xeZ/0h8Sqrircw+wQtiS5plSgKQ61LF/4RgdofWc28jsL0FblOdNexFefyXKTdK5ruQ+KzTzkqETTAFNmq2zRIsEe4Q91maG8GrZ+vkAfXt7mFiBjLk3brNWI9Snyq1Jpzm2xgOg9UeQM+yHW08Qlp0og1NrkLHphWg4TMER3/AQ7Xf/M/chTVZQNSf7tzsMeOa5xcweuIxjd6BCq6KdHcce1LhPZasuT5yuEN+1ap0v4crlyrX21MBlLWBQllWhEc3SHHCAqsKtJejXgWnDM0mFElvdw4aQ9wA/h/qLDj6R5nfSMRSyfibL6ljwoUxP4fvTJKstWF5LyvikLZgPI1wk7qeFnGageP6LfOnWGrgdYlzRGiebfMbB8iFzrDht0aZ5OxMBoqfzHK1wiIcIF4EtCJNayriMnib24/q77b60qjJ/FEUH2cNhQAYmlbWOhrABHSTy4GSX29SUmT39+9ZcccCTnMIkLWA9MOxArjKpU8hRIP/jKFaa96QY9ft+av
- BExX1DUL
- h5jr4nv14V935jQ6t8Zy205wMSilegq3pHhx5vYAHFrchDvZ6iASq7DLwLyP4y7aHQfVtK+93OLtT8CwLbiYXVnMYeRufyvBCwrm1Qwr6phrDZ5KZ71MEW/zkovycVreuGoTGumhwmYZ2asPBDwMXCbx8BNRc1zH3KSI8hO43AtCSZLMJ7JdS9RapzLaJKIPcSmsYP7jqj3N6nafA9pwr0gMMLLH2ZopRuyV+EVxHSp+oPzyiCR8tdlczcSjJilO+AwjV7CcJieJ3dDIlnOSqGV8ZDLfAKeVEgUIjZpp8an7NR3JdFgYM8IX6hcqhIt0XHFkLmRO7A++XWUluw/P4+PH0zK4Ag89vcqRtJ08Tj4b2AIKAYVMslC52v+02PE2EIsFXHhyZ9ShEyUOMwzh+RSF/645S8tU9Kc1RAN4xPU0tEcCQ/JeQfG9CkQty2dn4UQBg5m29QBXjM34uQJQu3DLDzFXyj0cjNi9SHqcJK6rmiFLdlnblsJa65Myxh9IW773Ph2/o+eGWDY1DiOpPkV0saYhLNWrw7VDQy3thW01dzd9fXIdElRvCNnJVM0tea3prlPF/aHJAbR1z0K8XzmSnm7TTVS1mWoyuD+jHXXAT3zsMu8OxSZ/2aLX4Ewzz7W+pM8j9Q7pk4Y3Q+Q8lPq8F/9+9yBRoGKFsS1gwXyrb5LczwEZUyEkRhALc+P76F0hZwur5r7hc6Vak5jj80G+NY7excgtGEV0d0WSr2Fx/iNdx3nBKFjOf/3ViTzkv5vMeanl6ky/3/cykaPtqTWRlW3WfD1lE4e83t7M9DHcGLoLh932K8rjOSkmXIycABQBh0xLFkGieZlXOPy7Ibk4ARATp5T3ssve0pClHPirIz1GEjhbOCcgVTVz14Nzxws+HzvmOQmiU4Xs=
+X-HE-Tag: 1798711209-336216
+X-HE-Meta: U2FsdGVkX185eonvS/XHAo8/8Ymz5aM315REZnNbWQrXgUV61+XBIXdM6cXxDjf4az//1/JGdk+vW8LJzxNkHDWsCFEDsfekePGeF6mQo5vl3tGiP46Kz8fVf/yV9mJofYQaJbT6kX8Nz8QJ/lRaKOYZnZ93VPNuQBCD6pyWLd2F2Y9V4Har2EyymLbY97zc3vsI1sJHCYhImWy/8UIh8AzhA4i+kJ3lGv/ax/AlGrRI961OJLlX1Kru0U+epWTD/4JJOtMgqeadWje07+vVUUzF3lOqJRgljRCjB8wmo9shHL50oTz3IJ8jnQ3f0JmJDCu3p5LheRlrotFr7zGaCADRt+GjyDCnkOdZbFcxneM5Pk54l6jgXcne+1gbf26xdhNLuA2g5EtSAi2z0XZyrKQWN2avRql8nqoB4uP8bus30xjyTA4+WEPkNwouLpTsr38149Cs9ln72pmRL7IfNne1txrRcRzD7F+J4o02hKRekKVTDyrjKmQk3p8/GbhurTiUmWDnSlZLJVhQC6V6Uf+Ns25AwnaVF2CIG2u0znq7K59b5ahSoMtiCGrF5xFGPKDIWyjQFJm1v0n62U+1PENqZSt3eWC2wrv2DFXUZD000S7e/rABSzf9JKkt+F9b1o4vaRHpvJRycnWesCCpo14U1QYqXvnOFfC+x8LtzJkYUfTVrhcRUBoLpg1S3WhWLciBcDH4qSmVjNmRdlFroKS+eNvb7QzImS4oEBskCN0pDYruiuG6gppoxZNhgznXL7ghlFwTmoUxsU0Q9EmELyxYHEcs8NXq8rRSs27/Q+fIbmaVlmZ57lGyQuVZxf0Xx5kuvVVAGdVgy+B+9jzV5aWIlIfu4LxrTM771zcYcHiHPUQThYYCqSMfdaKjYFBTIHnRgJUx5dDgHkDnjNxaiEp5kECWX/p1ZjXCNLS5NGcJTxbboEi1mndu5Na3+2VUO2+r0jACyORGYzGY3I3
+ wS518zXi
+ 2ab4Pj3f1tiE67SRarI0d9jpTqj7WzRSNNyto2o/O0RdxksyllJSRLRXH0le2n6ogDkp7gDDbFqpLoYLulD973WeqLzbVAk/PH/SBX2obqlygsbXd0xr1HTcHkXqC5dYsZpSjc2xTi4RlzBwK0WQHwXCkOq6sKIfkzyap5VDDbQvaPPNZehwaXhWyjnxeZ4G7+sHbvMigii/qjChpHSKDBVQVSULZ5oXM3SQtu31BBcWljNK3XNs6KEy7x+AbGKVHd6IjGzKUIUcAr7OYfUSZKIhfA/jZM2tCB2J6UqLZaC+7p86HpE8iwtCzZL+ZXr7HddxBrJ9FKDjQXZ3HUTdJZ7zMrMQWVqXwjlIf3WqQTPl+x7yw0zact/lDsa7z2V84FhnO7iL2XJ5KVFVZezLHGFYGM91nstLfJlbuGh6udjGYDJPyUY3ditO2rdqcz9jBpgidWUH8/DAU+hHz39Lur35TdvZrQm1Ku9ofEXS+z8IMT+5zj5lfF55V+3mY3KfpLYJjVS4K4hGXqo3Nzcd2MnO3xA9vcdRr4vqAIdsB8H5ji9Ad4kheF+bcUNQPNbOf+nwDkw2IudrhYXX02t4ApbkvDQKBNdWYb5kgcSgUKF8j5YVaJgU7Axzwl+kSgpkSA79x64XeZkKZbEhaH5OUXkozl3XY/Ig2C9Di0Ct+BTxqOKeQDv6rZ5zAXEkbBKnU44b0GhUzx5U/O/5mX8cQJLGAbqeWTRq2t86KVQ+LWAlLOtvJBgfLxGuc7sUoAtlCgaDXKP/ha6t1VyKZLtK748Wf6VsyDVAlVaxcPvWmd8asSa6RcyYa3++yPCyRBOXHatKm50IpKLtu5gbgo3qSPXSrZnqzgJRMwVu9Swx8UuNxwKOMnPCxNGH4RhF6PyXlBVvj
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,124 +102,190 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] mm: memcg: refill_stock() pins dead memcg CSS ref on 256KB
-  page kernels
-- [Medium] mm: memcg: smaller MEMCG_CHARGE_BATCH regresses charge
-  atomics and stock
-- [Medium] mm: memcg: shrinking MEMCG_CHARGE_BATCH amplifies rstat
-  atomics and flushes
-- [Low] mm: memcg: bare Cc: stable tag lacks email address in commit
-  message
-- [Low] selftests/cgroup: MEMCG_CHARGE_BATCH mirror out of sync with
-  kernel
+- [Medium] mm: mem_cgroup_resize_max() fails immediately with -EBUSY on
+  drain contention
+- [Medium] mm: drain_all_stock() contention still triggers premature
+  reclaim and OOM
+- [Medium] mm: try_charge_memcg() skips retry for __GFP_NORETRY on drain
+  contention
+- [Medium] mm: drain_all_stock() retry defeats same-hierarchy drain
+  coalescing
+- [Low] mm: Fixes trailer misattributes bug to 6d3d6aa22af3 instead of
+  b70a2a21dc9d
 --
 
-commit 5026534778544d14f04efdcd48044117be79ed57
+commit c3d00e8784e38ec4fae0ba63cd97b5d63c6fefa9
 Author: Michal Hocko <mhocko@suse.com>
 
-> memcg: make MEMCG_CHARGE_BATCH page size aware
+> memcg: do not skip draining completely on contention
 >
-> Robert has noticed that their arm64 systems with many cpus cache
-> excessively and this is especially noticeable with smaller memcgs. This
-> causes a bigger discrepancies between memory.current and memory.stat as
-> well as cause early OOMs.
+> since 6d3d6aa22af3 ("mm: memcontrol: remove synchronous stock draining
+> code") drain_all_stock bails out if there is other caller trying to do
+> the same. try_charge_memcg and other callers will not try to drain more
+> than once. If the initial run bailed early while contending caller
+> ran under an unrelated hierarchy we end up reclaiming or even OOMing
+> while there are pcp cached charges still lingering.
 >
-> There is no specific reason to cache 64 pages. This turned out to work
-> quite well on typical 4kB page size systems. With 64kB pages this is 4MB
-> which is a lot even for systems with moderate number of CPUs.
+> Fix this by returing early returin from drain_all_stock so that callers
+> can decide to retry later on.
 >
-> Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
-> current 256kB size so there is no difference on 4kB page size systems.
-> Long term we likely want to make this more dynamic.
->
-> Cc: stable
-> Suggested-by: Robert Kolchmeyer <rkolchmeyer@google.com>
+> Reported-by: Andrew Morton <akpm@linux-foundation.org>
+> Fixes: 6d3d6aa22af3 ("mm: memcontrol: remove synchronous stock draining c=
+ode")
 > Signed-off-by: Michal Hocko <mhocko@suse.com>
 
 [Severity: Low]
-The "Cc: stable" trailer is missing an email address, which
-scripts/checkpatch.pl rejects and automated stable pickup can miss.
-Should this be "Cc: stable@vger.kernel.org"?
+Is 6d3d6aa22af3 ("mm: memcontrol: remove synchronous stock draining code")
+the commit that introduced this bug?
 
-> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-> index 886ca2fe62106..a2703af7b71e8 100644
-> --- a/include/linux/memcontrol.h
-> +++ b/include/linux/memcontrol.h
-> @@ -360,7 +360,7 @@ struct mem_cgroup {
->   * TODO: maybe necessary to use big numbers in big irons or dynamic base=
-d of the
->   * workload.
->   */
-> -#define MEMCG_CHARGE_BATCH 64U
-> +#define MEMCG_CHARGE_BATCH (SZ_256K >> PAGE_SHIFT)
+That commit only folded the existing drain_all_stock_async() into
+drain_all_stock().  The mutex_trylock(&percpu_charge_mutex) bailout came
+from 26fe61684449 ("memcg: fix percpu cached charge draining frequency"),
+and the one-shot drained guard in try_charge() was introduced by
+b70a2a21dc9d ("mm: memcontrol: fix transparent huge page allocations under
+pressure").
+
+Should the opening sentence and Fixes tag point to:
+
+  Fixes: b70a2a21dc9d ("mm: memcontrol: fix transparent huge page allocatio=
+ns under pressure")
+
+> diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
+> index b7f2868885071..332b3ea6c99f3 100644
+> --- a/mm/memcontrol-v1.c
+> +++ b/mm/memcontrol-v1.c
+> @@ -1457,8 +1457,7 @@ static int mem_cgroup_resize_max(struct mem_cgroup =
+*memcg,
+>  		if (memcg_is_dying(memcg))
+>  			break;
 > =20
->  extern struct mem_cgroup *root_mem_cgroup;
+> -		if (!drained) {
+> -			drain_all_stock(memcg);
+> +		if (!drained && drain_all_stock(memcg)) {
+>  			drained =3D true;
+>  			continue;
+>  		}
 
 [Severity: Medium]
-Can this leak offlined memcgs on CONFIG_PAGE_SIZE_256KB kernels?
+Can mem_cgroup_resize_max() fail immediately with -EBUSY when
+drain_all_stock() contends on percpu_charge_mutex?
 
-With PAGE_SHIFT =3D=3D 18, MEMCG_CHARGE_BATCH becomes 1 and MEMCG_STOCK_LOW
-(MEMCG_CHARGE_BATCH / 2) truncates to 0.  On a second 1-page uncharge for
-the same non-root memcg on the same CPU, refill_stock() sees
-stock_pages > MEMCG_STOCK_HIGH and writes 0 to stock->nr_pages[i].
+Unlike the v2 callers, mem_cgroup_resize_max() has no retry counter:
+skipping continue falls straight into try_to_free_mem_cgroup_pages(), which
+returns -EBUSY immediately if it reclaims 0 pages.  When the excess usage
+is held only in per-CPU stocks with no reclaimable LRU pages, the shrink
+fails on the first iteration without ever retrying drain_all_stock().
 
-It then uncharges the pages without clearing stock->cached[i] or calling
-css_put(&memcg->css).  When that memcg is offlined,
-mem_cgroup_css_offline() -> drain_all_stock() checks
-is_memcg_drain_needed(), which skips slots with stock->nr_pages[i] =3D=3D 0.
+Even when reclaimable pages exist or the contending drainer already covers
+this hierarchy, skipping continue regresses by entering reclaim before
+re-checking page_counter_set_max().
 
-The dead memcg CSS reference then stays pinned indefinitely until other
-memcgs evict the slot or the CPU goes offline.
+[ ... ]
+
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index eab8c54604d1a..cbcaaf543e0af 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -2408,14 +2408,15 @@ static bool schedule_drain_work(int cpu, struct w=
+ork_struct *work)
+>  /*
+>   * Drains all per-CPU charge caches for given root_memcg resp. subtree
+>   * of the hierarchy under it.
+> + * Returns false if bailed out due to contention.
+>   */
+> -void drain_all_stock(struct mem_cgroup *root_memcg)
+> +bool drain_all_stock(struct mem_cgroup *root_memcg)
+>  {
+>  	int cpu, curcpu;
+> =20
+>  	/* If someone's already draining, avoid adding running more workers. */
+>  	if (!mutex_trylock(&percpu_charge_mutex))
+> -		return;
+> +		return false;
 
 [Severity: Medium]
-Will reducing MEMCG_CHARGE_BATCH to 4 pages on 64KB kernels cause an
-atomic contention regression on many-CPU systems?
+Does returning false unconditionally on percpu_charge_mutex contention
+defeat same-hierarchy drain coalescing?
 
-On 64KB kernels, per-page workloads such as socket accounting
-(mem_cgroup_sk_charge() via sk_mem_pages(), which rounds small buffers to
-1 page) hit hierarchical page_counter_try_charge() atomics up to 16x more
-often and trim refill_stock() down to 2 every 3 uncharges.
+When multiple threads in the same memcg hit memory.max together, threads
+that lose mutex_trylock() keep drained false and re-enter drain_all_stock()
+on the next retry pass.  Instead of coalescing into one sweep, up to N
+threads run serialized for_each_online_cpu() sweeps, bouncing hot
+memcg_stock and obj_stock cachelines and re-queuing remote memcg_wq workers
+that flush all stock slots, including unrelated co-located cgroups.
 
-Commit 1813e51eece0 ("memcg: increase MEMCG_CHARGE_BATCH to 64") already
-measured a 38.5% netperf throughput drop on 72 CPUs just going from 64 to
-32.
+Tracking the active drain target so contention against the same or an
+ancestor memcg does not trigger a retry would preserve coalescing.
 
-Folios larger than 256KB on 64KB pages also bypass consume_stock() and
-refill_stock() unconditionally, and on 256KB kernels (batch of 1)
-try_charge_memcg() never prefetches stock at all.
+[ ... ]
+
+> @@ -2906,8 +2909,7 @@ static int try_charge_memcg(struct mem_cgroup *memc=
+g, gfp_t gfp_mask,
+>  	if (mem_cgroup_margin(mem_over_limit) >=3D nr_pages)
+>  		goto retry;
+> =20
+> -	if (!drained) {
+> -		drain_all_stock(mem_over_limit);
+> +	if (!drained && drain_all_stock(mem_over_limit)) {
+>  		drained =3D true;
+>  		goto retry;
+>  	}
 
 [Severity: Medium]
-Should the rstat update-count thresholds in memcg_rstat_updated() and
-memcg_vmstats_needs_flush() be decoupled from MEMCG_CHARGE_BATCH?
+Can __GFP_NORETRY charges fail prematurely with -ENOMEM when
+drain_all_stock() returns false?
 
-Those paths also count non-page-size-scaled events from
-count_memcg_events() (like PGFAULT) and sub-page stat updates rounded up
-to 1 by memcg_state_val_in_pages().
+Skipping goto retry falls directly into the __GFP_NORETRY check right
+below, exiting to nomem without retrying drain_all_stock() when contention
+comes from an unrelated hierarchy.  When the contending drainer already
+covers the same hierarchy, this also regresses by skipping the retry of
+consume_stock() and page_counter_try_charge().
 
-Shrinking MEMCG_CHARGE_BATCH to 4 on 64KB pages lowers the synchronous
-css_rstat_flush() threshold by 16x, amplifying ss_rstat_lock contention
-and cross-CPU atomic_long_add() traffic on vmstats->stats_updates.
+[ ... ]
 
-On 256KB kernels, MEMCG_CHARGE_BATCH =3D=3D 1 disables per-CPU rstat batchi=
-ng
-in memcg_rstat_updated() completely.
+> @@ -5056,8 +5058,7 @@ static ssize_t memory_high_write(struct kernfs_open=
+_file *of,
+>  		if (memcg_is_dying(memcg))
+>  			break;
+> =20
+> -		if (!drained) {
+> -			drain_all_stock(memcg);
+> +		if (!drained && drain_all_stock(memcg)) {
+>  			drained =3D true;
+>  			continue;
+>  		}
 
-[Severity: Low]
-Should the userspace MEMCG_CHARGE_BATCH mirror in
-tools/testing/selftests/cgroup/lib/include/cgroup_util.h be updated to
-match?
+[ ... ]
 
-Leaving it hardcoded to 64 keeps MAX_VMSTAT_ERROR in test_kmem.c 16x
-looser than the new 256KB bound on 64KB kernels, so
-test_kmem_dead_cgroups() and test_percpu_basic() will not catch
-regressions against the tightened limit.
+> @@ -5114,8 +5115,7 @@ static ssize_t memory_max_write(struct kernfs_open_=
+file *of,
+>  		if (memcg_is_dying(memcg))
+>  			break;
+> =20
+> -		if (!drained) {
+> -			drain_all_stock(memcg);
+> +		if (!drained && drain_all_stock(memcg)) {
+>  			drained =3D true;
+>  			continue;
+>  		}
 
-It also leaves MEMCG_FLUSH_BYTES in test_memcontrol.c 16x larger than
-needed for test_memcg_sock(), and leaves stale 64-page / 4 MiB comments
-in test_kmem.c and
-tools/testing/selftests/bpf/prog_tests/memcg_proactive_reclaim.c.
+[Severity: Medium]
+Do memory_high_write(), memory_max_write(), and try_charge_memcg() still
+trigger premature reclaim or OOM on percpu_charge_mutex contention?
+
+When drain_all_stock() returns false, skipping continue in
+memory_high_write() and memory_max_write() immediately invokes
+try_to_free_mem_cgroup_pages() while per-CPU cached charges remain
+undrained.  If contention persists across nr_reclaims zero-progress
+iterations (or nr_retries in try_charge_memcg()), memory_max_write() and
+try_charge_memcg() still fall through to OOM while drained is false.
+
+Since all of these callers are in sleepable process context and
+FLUSHING_CACHED_CHARGE already prevents duplicate per-CPU work queueing,
+waiting on percpu_charge_mutex (or ensuring a drain completes before OOM)
+would avoid reclaiming or OOMing with undrained stocks.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230095927.2373=
-72-1-mhocko@kernel.org?part=3D1
+72-1-mhocko@kernel.org?part=3D3
 
