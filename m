@@ -1,134 +1,97 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02DD8606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 15:33:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 22854606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 15:47:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yubZIKbQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9nNCCuQ
 Received: by kanga.kvack.org (Postfix)
-	id 020F06B05B1; Thu, 31 Dec 2026 10:33:34 -0500 (EST)
+	id 214056B05B1; Thu, 31 Dec 2026 10:47:34 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F139F6B05B3; Thu, 31 Dec 2026 10:33:33 -0500 (EST)
+	id 1EB4F6B05B3; Thu, 31 Dec 2026 10:47:34 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E01CE6B05B4; Thu, 31 Dec 2026 10:33:33 -0500 (EST)
+	id 1282B6B05B4; Thu, 31 Dec 2026 10:47:34 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id E28DA6B05B1
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:33:31 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 924DB802DE
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 15:33:30 +0000 (UTC)
-X-FDA: 85604672580.04.FAEA734
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	by imf21.hostedemail.com (Postfix) with ESMTP id 783911C001B
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 15:33:28 +0000 (UTC)
-Authentication-Results: imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=yubZIKbQ;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf21.hostedemail.com: domain of z191396327@gmail.com designates 209.85.210.172 as permitted sender) smtp.mailfrom=z191396327@gmail.com
+	by kanga.kvack.org (Postfix) with ESMTP id E28876B05B1
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 10:47:33 -0500 (EST)
+Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 55835802F7
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 15:47:33 +0000 (UTC)
+X-FDA: 85604707986.08.7C403F6
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 9F7D710000A
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 15:47:31 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=e9nNCCuQ;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798731208;
-	b=5QgQlyfD33kb/+TLJXdc5aBIbcgY5lU5RvHfnU/zM1/pSATsoqKj/LxlvWgyJB+MZ3R5c1
-	jJFv9jwpUhiqnBmRwSMow+aiR2DyM5Ag9R5CmnTxfiCugZ68/XYgiBHLBbTlvLNwpF1XJK
-	arQdYmasm28UmRLJmbgybZ9kUN6aOAo=
+	t=1798732051;
+	b=6MsTv3esncyFYTtXrhl7UHit9sgRCRY6f3Fp/hUp4lfOfSiKNXpvuxdZZOvVGslz+YLgv9
+	4FxgnMCQqP7L5MhKyTtVuauujpsLUzuTHDWb91kdMtlz+BrEPR4aJaTRINBvhg2136FiAQ
+	XjiwpgbnEGk7r0PYCOk6fYhL9XR2BEU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798731208;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798732051;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=i6/mMVpV1KgBioUoyc1+npBXyqABEudsEjL2jHjXu/E=;
-	b=1sQEqUyq4Ycurx9QMOkzzSye7/hlILNuHaBEgFDCKhdblHrErgbKQRITwRY06M9G3RztQt
-	G8Y2gIUe0Cg+F5kqdNLhuYgr1IiqF2Mew6zSiIux+gsKwI6eqehqAOoIY+wb/slBzp8p3Y
-	dYTgfNidbOs2t265eAFRGB+9e5jvchE=
+	bh=YUgmD1SXfkbAXF+Ra8VZ5m1KkcVKJPiKLPF0uiwogDc=;
+	b=i2AnZQyXboat+EZjKEiRgw6xJZVjFLtBpfWac9jsxIt6zGPBERTZ4bKpkK/NSz7/K/mj+z
+	h4QSk4ezgNm2iax3quG0TG+LLwhNU/zgggj9ESedz1K9GmpbyFKetKw+kPuqI6Qzl2/1B9
+	EJimn0t3tvU8An7Lbbowa18NnpYzd1g=
 ARC-Authentication-Results: i=1;
-	imf21.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=yubZIKbQ;
-	dmarc=pass (policy=none) header.from=gmail.com;
-	spf=pass (imf21.hostedemail.com: domain of z191396327@gmail.com designates 209.85.210.172 as permitted sender) smtp.mailfrom=z191396327@gmail.com
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so3597231b3a.1
-        for <linux-mm@kvack.org>; Thu, 31 Dec 2026 07:33:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798731207; x=1799336007; darn=kvack.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i6/mMVpV1KgBioUoyc1+npBXyqABEudsEjL2jHjXu/E=;
-        b=yubZIKbQ1gZPWG6olvVjtPEmIp32yaDbDFbmsgVn8N0nMt9cV+PqS068caWUke6jVS
-         oY5rwHMeUmgA7RVab0BWEXFp6Ar3wt9BpuQg2j1fopmKo3z85Mm3RmDH7HyFAX67qRtk
-         XcFTEKSxjAPvSKSDQC5YT9iDV95hIdh2A0t7k4zLsEQ5u3/R1j77Zu3zJFES+psyAQl9
-         HBYXroOeD6iDAXpdj/xRiaZCzIepGBzQaZjWaxcMdlmBmefy+obLpOGo/PbRd6zVTZsy
-         uMmFkWkoqD8LcULDzTa5imMtoNhBBIOKAjZ+674wiuriuv3Oico1rxREQ9DJdPAAhmDL
-         Svkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798731207; x=1799336007;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i6/mMVpV1KgBioUoyc1+npBXyqABEudsEjL2jHjXu/E=;
-        b=OZG+0IWWaPA/qc+7zCSyToF2P7Mq1QkSMKjR5RnhZgkjvGQHtlV2rn9QKIv4WvyPEG
-         IO4E2MQvpsCH7VMiPP24KEJCm/J9+tOMBTujteCa8L1OG5usb+Nj7qpck6LW1bjf1e9I
-         zPGZmw+b1WJKLnrjVKu2JGyiHw7I+qqZPxpZwB/4ijKltMHH1bIDZAupyJ8FnUU5QYWV
-         wDe73D2SGHng0vOE1jXRbH7Fez5d4SwsC8atYS3OLlchAgKno8JZEnUb6xvAr2GtBxsj
-         Ya63xdcBTpskezyKDfE85C4e+pt/9DEkiwxBknfI4WddHZzux4IMRak110c/nrzWV0Fn
-         /o7g==
-X-Forwarded-Encrypted: i=1; AL+hErFAykwRp76gGB/oCXDWEveBbgMdVZ8cE7j4ceOdfaYXvyShiYdTboHowTzKdfLm/qEBdqvTyirEoQ==@kvack.org
-X-Gm-Message-State: AB4q+uHpb2JaZ8mL/PglFU0LU/cmIBsW90cvVGBp34bSHJFJRp8FZzNH
-	JhRjuJJU/iAXQboFAk41Ll6xMZr5/S1UUHI7ZMqaxTJkPYRNdKnBAa2z
-X-Gm-Gg: AZFdTZegH0lchXP0gq3GF1YbU0QDPWjWPr0QPT+stshEY9F3xVdhPsVZt2I5RLzJc5J
-	wEB2UUIqbQlxsT3ST3qjzGpyTnFXA6/mgD+6sA56cBJJtegko2JEJceH6O+xovTrmAqPFqPO6S9
-	tPVylKpbXcrJJ2yCSK6v6PDmjlW9kywsFTzOWJ1q4+6gKJEXTLFR8cEfb2x7xs++/UoBRwXnDUP
-	c+cGCA7MH+sLS1UPJoKanJbDXHe4jF2A5/YqEMsZFCCnq30MUhAgkAoslTQJBlu6lTeBtRcq/zd
-	3RYV6Nyff2dFZ0uh8MmfnBGmL+JO7LRUullrIdtn1ztc0g4ssPJ/EPull4Rk+seUsRoOddD2gAI
-	djM3pINikP2lTr4DnlQmKRqqOn8fCL1SSN0DTbZg60nsow8GAhH7IEv1BDhzoHl+Fuv4pJ1E5g+
-	EENyDMAOyLsuhiIOxMhrlCmfcmKGADKtIbF79XTivOdUCt0+9opHuy3TzfbMMWEAm52Gik6JEa4
-	JQtxCxPaEUMjpdd1/+dzxPPqswtEwOKaKV13XvmRxIE5lekJJfoNHrTXl9rhc6C0e4HXGnllIxh
-	KDLBRfHbzZUMrnkMCOMo5VkwW/fmwqZp3qDigC71xfnv9wKjtr6NdsvoUm7UxjlYKQRw+AC7PDN
-	YXqjvDA==
-X-Received: by 2002:a05:6a00:4219:b0:8df:f722:c19c with SMTP id d2e1a72fcca58-8f274e0dafdmr23670926b3a.57.1798731207234;
-        Thu, 31 Dec 2026 07:33:27 -0800 (PST)
-Received: from oa-zhaochunyang1.mioffice.cn ([43.224.245.237])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm27667366b3a.21.2026.12.31.07.33.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 07:33:26 -0800 (PST)
-From: zhaochunyang <z191396327@gmail.com>
-X-Google-Original-From: zhaochunyang <zhaochunyang1@xiaomi.com>
-To: greg@kroah.com
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Barry Song <baohua@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R . Howlett" <Liam.Howlett@oracle.com>,
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@suse.cz>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	zhaochunyang1@xiaomi.com
-Subject: Re: [PATCH 6.18.y] mm: recheck swap zeromap after swapcache claim
-Date: Thu, 31 Dec 2026 23:33:15 +0800
-Message-ID: <20261231153315.165989-1-zhaochunyang1@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2026123140-sheep-armed-cbee@gregkh>
-References: <2026123140-sheep-armed-cbee@gregkh>
+	imf14.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=e9nNCCuQ;
+	spf=pass (imf14.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C9C6F60DB0;
+	Thu, 31 Dec 2026 15:47:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052781F000CA;
+	Thu, 31 Dec 2026 15:47:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798732050;
+	bh=YUgmD1SXfkbAXF+Ra8VZ5m1KkcVKJPiKLPF0uiwogDc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=e9nNCCuQN0YrnHfgoStmGdi+JjI2zI7J7XNtAlmdvUlkUToE+sbSNh3IoK78rLwd4
+	 ddMFcDvWTjYX4M3+3uSIkLAoxwuYU/3++BKIGbSKTqTnTxSAbSUeJmPKat3SHUF04s
+	 0bc0Dje4sK3qSZgp05sud+4AuxZWFEwtfy/UUzvbb5rOEkFdD9iKIs3JaXgZHC+gpj
+	 fZQkywePfG26VtQRgrYhyTlXvYGffh8RY3jJi8tn51rZbx1B5egVg0iBRbaReLOzhv
+	 2nW2+KcbVAWbYCUiclmL/olN1N91SZ+5U+xjf3wNLkG3OPpRUrhj4pa6vliaNPOR1r
+	 0bMOKTSyrTazQ==
+Message-ID: <sashiko-outbox-294079@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] mm: page_reporting: report pending pages when
+ isolation fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xavier Xia" <xavier.qyxia@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>
+Cc: linux-mm@kvack.org, "Alexander Duyck" <alexander.h.duyck@linux.intel.com>, "Mel
+ Gorman" <mgorman@techsingularity.net>, "Michael S . Tsirkin" <mst@redhat.com>, "David
+ Hildenbrand" <david@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>
+In-Reply-To: <20261230154405.3950339-1-xavier.qyxia@gmail.com>
+References: <20261230154405.3950339-1-xavier.qyxia@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 783911C001B
-X-Stat-Signature: iyomabom1z8a5cith8enjo98ywmmy4g1
+Date: Thu, 31 Dec 2026 15:47:29 +0000
 X-Rspam-User:
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspam08
-X-HE-Tag: 1798731208-730872
-X-HE-Meta: U2FsdGVkX19ccDSFwzFKGUFF8J+bodhtaI+aVwm59CZkhK19On4CmvyIuioXqP6vdseP0rRLCZeyMRtnDXdQC3MmdbX3LoVVibnOX2AEz4YK1NtKOUtWZC4aKxqhB5Art4FOEuCH8O+3bNfN5HTh9Tvcpb6bcmNSu4SjesFD4LusXhf+dNOH/ihnC8hM7pYUmteV8nAKgHVaaofbfXtAriEC6BsQsuAU+woNsW711ClR1hcA0TMG+qGoiWx0jDWiaWl0SKmk80HnknDz+S8cNoR6seJ3WJUbzuMi1Ty44B052WRFqYHplQCRvlb+dw6v8fkxO29QJMwZe25c7aTzBx0OSc2lbzPXu1poY2oWZeusssTRMdvxCwahr0kZX5qjjSuzuA6v1EBHdBBaLyS/YFHiiXWTufhPvscDkeCjknUJdw1WAOjkWhXbXti4Indi7Qtct29wCYSyJEYpXOxdm8Vn7YQZLXmEiwD20C8WDmdNQ/zdOLwSdaL6jg3xLw/hGvjzC6+SQhlMNeiSGoG/O7aa7lxtzXd2d7zJU7oySFWxtwCxQje352wlGmTu0qlkJ3i3fw6jYArUbFfe/T+ZChMPJWq93HAuNT5WhNdX8FWZzWLsAjdP/D9NhyIHDnwGSqZb7OL+Qk8qZzb75NiPhB2aA79G1PICJKNrTARwlSG+OrN1W61Xoz7vQZPpY2DzNbvCNeoN7HPekc0KiKl7NF9KzqrBTKzBYY8+Pu1n+D5KDGcXai7EmN7mXc+MIvBvMWgqB6oDl00W/l9aKlTf4XHot9ZU/LeC1NxKIVqnUtw/f6t4Ujndg09seM2dzCNfpwP+hJ1lqA7G9UnThuoxFe8T8YPjRAWuZveelh4rHHiAJpO2UWo//TBc92ri+QsazhwUTS9UpCe4nWWRZgY+RjpNzv/+NN3JJd8674t1NYRPTACoeuy5LLoO2bZK+NILuPSg508FeMFhOzp3tsb
- Wa/bOTHm
- ivLZ/zOKaaGiy+7rhCAA+TrDgLhGAs7L9j58B8cjEhTQpty3WhsL5NvoMtxvA4A37uDzaU19PAjMdy7KvzCWaR3gDx6yyCGCSxCPtVYiYbqyLZEv79qqunwoFN4Vh4wqJf87b9bQi4tC0OPv/WbNbYW+QqbsXarUhmlkaYPxsThqGWL/aFYNQSWqpvFaIsetbcpqAgNYvwiBGFA/hlzdKs685S1IdXjiC+9ups/n4YIEGoeYp/fN5mgGC1oKdWgB8DFmQEzzzwd4b6QFBqkAGQ94ld6MHkYiuSn/rdbDHW8lMf4Fi7YzNeD4zR2Ya1i2UlUI27+HjVqaJQV867L+/L+byXu3iUGYgzSbRYfsBAmT3lEKf3jvviQttq57facORjwM3vqGxhH1J2w2gERMDoH3jwBD1NbpwptTyaAz4IfceX5Ezy2ETLXf1vfoTTpvcP6YB2spsi4BIPMBOBG9ZFNTn0uVSlCP6vfIMBhRtuhd8jaTUubL7cIIoMlqipZysSVlYix73GXehr2PDNZB7IEnPs99+H125HdOynmHPpFWXMcFs9vgYGLGIwHAGDS7LNc7N+6qnBWdkdbsX0HvbMP5JIvPcukinHhFumyNhIp40FFs=
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 9F7D710000A
+X-Stat-Signature: 639m5ry6hjrrqrp1mqog6niqhbfn9jfp
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-HE-Tag: 1798732051-435879
+X-HE-Meta: U2FsdGVkX1841RbUYLzcIFSrpAxQR+E87xACG0pXgyOem0eBDPFkSdFL4U8xelQ8K1diPzwl5OiRs3lsdO74qwU/la80oPSoKDp/AQPbdX4kmCWfTiYJ1qHa0706+FlsueBKW/0OkeFH37uZ/ZbtKLf8BJbCNpKvt7i0mJ7Qtdn6uswG7xRNGiSSM5PukxDf7NS6AGWPfz5gTzScYxEJKcxYntc6fDJQXE1cI1FfIckJGfQ5lkcNhMbs2XxjrvcMCSLgIFfXghX4EPDtunVvodg4dpaAKdoSiWYmwPtEipAiZF8ZgYjccB9A+DqBbD55AYE/4Xqt8VUr2VlKdjOJLh2B+ejQu6mLcWeXDj5ZR47M7U2ynnBygToROwENxp85S4cMdslzJds1EadetYNQJ+q2Y+7mgvUeQEqJylpNrTr7Krch3eeyrRBgbxNoylC1P7NxzP3JO6J5zH1b9QUfJN8Sm7DAqbCTllJPweBWffU6cll3OyLzsVqdM70FOO73o8B9Zul3IbacbRBAdmOqWB2xWqYtJzFCTJ409bnIaq6muqvCEzRCIB3rM6hMFvwlACFZAjqcqcSeaFmmlkIQZOtpLzRgfUWoxWBrs21UjGXfYtw1bkk5QcGqv3Yo5cx7622luMAyqtYkNTiprZCk4dgWzfqdsRqL3xA4WsFBj0TgLeL+S6NCveNW5ZHobCvXZOvsH1gqgN2eTTIxxCagCBw7JrqIBhpL7u+4G+hOv9SSb/two08ziaFvekl373q85lPlp/jKOqtthzT5RS6JiaiXi4YCnlr/c+IeTvTS956eXcmRn1PZw6f4InjhaPhxe00AXX6M+otzyqIwkCLu8JNEcJuyepBgnnoPSSeBcAI0mnN3LMUle2Gd6GjbO6w3Ww6xHcq/PrvUQVcCM4hk2y3oJgJA11IxmvGouzHtwMN+iAJ9TL8DLDumUQ0ShsyiP6gVd7jeXTWYuCgp66u
+ CKaAFEfZ
+ KbbxeBKEj1VgL3CS6mb1TYhsurrDsU85b9M8oQBikqkREeGlVdIKTfE1AQGhFDjP9lCF0gTCAN5nrz4Am8mSBQ5lk3qbYyyb/TWbaKnboPsQwTzd4rLyPx0ZpejtvGdS8L+d0JaW4heIYywRz0bdN2VjkF29VSoM+NwVRMl8GeKGhUa0fNuuwaDmi6f5BItfrEP+h1nVMmGRK4kT8f5kvJq0UZkdsKhPnDMIYgsTnUr6YI33+1dQ0lq2V0HNExcyic4782h/UVU6PlKvwxTwJBoxU1VjevEOFayXadxkECc3M8RyyfbmCoL0qMOjhFh8Iibuiss9CjhP8Y/SGpEOKQ68z8KTs+zYO3WN4xz2ik4mtsCQ2Dmi3PJefl5YXcCGZlAKhsBA8GpBN4POV8TNKkNepbaOb4z9gW5kn3yfbpd5KrQb4gdLiMrO6it0+Ee91NL13sdAHVl41qFznb7XONGIleJoYE9zgRszhr1XUCg5rhs4HWqvchOYlt3AK2Kx6IaqTvg7jRgskbYeKqE6PZIy1SoYTibh4tt3n1inAPFZSNND+Uh5i+82l13ftKGY369EVMwtrgsReFHBVOUbht4w26xeGQTUGwe00sUl3OMsOl4KARg1xBCd5pO+/AzV4DPfq8r6kET5S+2565xQskN6ljJnKn770nZnWlbGJ2HA0IQGY7Z6pW6nySUdmmXqJdkXAmWnTRdDnv6PnT73jmH6b/p2t0v9YnGRsVSbO0is8GQlZjlDhuzZPj82TO6U8Pmkb2EvgHcWVhahPgXLf5V4VHP+8jrQckeQbbfgz/35/kte/3rkga6FWe1IYElG0veibN1Nn0migIuAVKiyO5nm0Y+IZSWdLLJAtLLRhMoLSD5wRtzSlvqMpFJkWrJjyv0jm0+KsSAvW6yM=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -137,21 +100,67 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Greg,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: page_reporting_cycle() low-wmark break does not stop zone
+  pass
+--
 
->> 
-#/******?????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????? This e-mail and its attachments contain confidential information from XIAOMI, which is intended only for the person or entity whose address is listed above. Any use of the information contained herein in any way (including, but not limited to, total or partial disclosure, reproduction, or dissemination) by persons other than the intended recipient(s) is prohibited. If you receive this e-mail in error, please notify the sender by phone or email immediately and delete it!******/#
->>
+commit fefc962063ca6525a70d7f7a8d5e1dd24b2e748a
+Author: Xavier Xia <xavier.qyxia@gmail.com>
 
-> Now deleted.
+mm: page_reporting: report pending pages when isolation fails
 
-Terribly sorry for the unintended block appended to my patch email. It was
-automatically added because of my SMTP configuration error, and I did not
-intend to include it. Please ignore that entire block — it was an accident
-and is not part of the patch or any intentional statement.
+This commit changes page_reporting_cycle() to report and drain any
+pending pages in the scatterlist when __isolate_free_page() fails, then
+retry the free list unless free memory remains below the low watermark.
 
-I will resend the patch separately.
+> diff --git a/mm/page_reporting.c b/mm/page_reporting.c
+> index de587be178010..a399152e5bc99 100644
+> --- a/mm/page_reporting.c
+> +++ b/mm/page_reporting.c
 
-Thanks
-zhaochunyang
+[ ... ]
+
+> @@ -253,6 +263,15 @@ page_reporting_cycle(struct page_reporting_dev_info =
+*prdev, struct zone *zone,
+>  		/* exit on error */
+>  		if (err)
+>  			break;
+> +
+> +		/*
+> +		 * Stop retrying after a partial batch if free memory is
+> +		 * below the low watermark.
+> +		 */
+> +		if (nents < prdev->capacity &&
+> +		    !zone_watermark_ok(zone, 0, low_wmark_pages(zone), 0,
+> +				       ALLOC_CMA))
+> +			break;
+>  	}
+
+[Severity: Medium]
+Does breaking here stop reporting for the rest of the zone once free
+memory drops below low_wmark_pages(zone)?
+
+page_reporting_cycle() returns 0 with *offset reset to prdev->capacity,
+and page_reporting_process_zone() only exits its order/migratetype loops
+on a non-zero error without re-checking the low watermark.
+
+Because page_reporting_drain() restores NR_FREE_PAGES and
+__isolate_free_page() checks zone->_watermark[WMARK_MIN] + (1UL << order),
+each remaining (order, mt) list can isolate pages in the gap between
+WMARK_MIN and low_wmark_pages(zone) and run another partial report.
+
+Before this change, the un-drained scatterlist kept NR_FREE_PAGES near
+WMARK_MIN so later lists failed immediately and at most one leftover
+report ran.  Under memory pressure, issuing a synchronous partial report
+per remaining list pins free memory near WMARK_MIN and stalls allocators.
+
+Propagating this stop condition to page_reporting_process_zone(), or
+re-checking low_wmark_pages(zone) between cycles, would end the zone
+pass after the first partial batch.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230154405.3950=
+339-1-xavier.qyxia@gmail.com?part=3D1
 
