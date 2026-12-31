@@ -1,95 +1,129 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C221F606A683
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 14:11:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D5865606A31F
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 14:59:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTwF7vN2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZIlNexqT
 Received: by kanga.kvack.org (Postfix)
-	id E279C6B05B1; Thu, 31 Dec 2026 09:11:29 -0500 (EST)
+	id C0F946B05B0; Thu, 31 Dec 2026 09:59:25 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id DC05C6B05B2; Thu, 31 Dec 2026 09:11:29 -0500 (EST)
+	id BBA626B05B1; Thu, 31 Dec 2026 09:59:25 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id CFCDF6B05B3; Thu, 31 Dec 2026 09:11:29 -0500 (EST)
+	id AA93F6B05B2; Thu, 31 Dec 2026 09:59:25 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B7EEE6B05B1
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 09:11:29 -0500 (EST)
-Received: from smtpin08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 31B6B14029C
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:11:28 +0000 (UTC)
-X-FDA: 85604465856.08.D1C0EB3
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf15.hostedemail.com (Postfix) with ESMTP id 97D92A0003
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:11:26 +0000 (UTC)
-Authentication-Results: imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HTwF7vN2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of robh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=robh@kernel.org
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 80FEC6B05B0
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 09:59:25 -0500 (EST)
+Received: from smtpin02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0A4AC1C43BF
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:59:24 +0000 (UTC)
+X-FDA: 85604586648.02.5F32C21
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	by imf13.hostedemail.com (Postfix) with ESMTP id 518BA20006
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 14:59:21 +0000 (UTC)
+Authentication-Results: imf13.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=ZIlNexqT;
+	spf=pass (imf13.hostedemail.com: domain of lkp@intel.com designates 192.198.163.4 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798726286;
-	b=XuQ2dcfnpBA+tu023Rr/synWm0gWCmteSwAiOIREKTDg1KzM6wLloSdZvjSZ+0JdqDWQlN
-	wY+1vwZH7P0VtNnumzx+bTUEGAB8pEnZGeX57h2KMtXEvU0Qd7n/Nr0jXrpwlfv78izci6
-	q0PVAlLGkLPCZP+mWlxFtPy5AhhG9a8=
+	t=1798729162;
+	b=1QtLDdQSrN+YkXZk1rN2s/n8dkm21647lrbkNB0TDepFTuybJ8n0cNjYjc/nBvS5+VNKpR
+	4vg3De/Oh3Qo/TgQrde9/GSTrsgTTZG5NspGjA1YmMrKpCZySqCZeCKJ3CeoIXroEKN7Z/
+	eh7TF2uyZD27+u/B1LcVGclwmiXglGc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798726286;
+	s=arc-20220608; t=1798729162;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=ZdTtHUpN9quyTgVCV/ILQip6yAswnCAn4DKQ1yjnFOY=;
-	b=Wbl/Nbt108B1YOP3pRtEEq/JgFPPH/MQk5A58u3xEMUkoYb+VrB6Y2CGpkShuaxRgrybLF
-	WWc4Cx/CdbfMaL5fvofXVrHvcCFbc9VuuqzN0auMlZXW5JUh/81SY6DaQXryKf/BxDaeRe
-	s6KN9dqRACnBd8TvY2GNJFMQIAM2jyY=
+	bh=w2v0MDgq4No8dsIUZNIepU72K6+KdKZRff9DEFp1lNI=;
+	b=7yxtsrOHD/m6v0ct9hFtxVK2YfOaKTI5JDGd+8ymuf/GQkLfnXILKrtCO1HlzJRVDs3dP9
+	brJPbA0SlvYzmNLpai7vQiy09sAZOLmm6sii5DqfamyAKbZR188BmBgtyojMo5NsldkeDB
+	tbfbc2C20vNO7sJMvJn/twhvkkyPd18=
 ARC-Authentication-Results: i=1;
-	imf15.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HTwF7vN2;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf15.hostedemail.com: domain of robh@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=robh@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4CEC860D5F;
-	Thu, 31 Dec 2026 14:11:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC8E1F000DA;
-	Thu, 31 Dec 2026 14:11:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798726285;
-	bh=ZdTtHUpN9quyTgVCV/ILQip6yAswnCAn4DKQ1yjnFOY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HTwF7vN2WinVZ03z9Wc3ery4QPqwW2GBF3edA1SrDxtWYO/tST1BmjZuyirCd5mHs
-	 79LRg80Zo7JoHVykyCVeUGPl3QboN8eWWHSMfwszb5z8p6dXSrESh1IGU/dopUd7Yx
-	 1qpOusjhlw7Yio3+C04LMde0YMapMX/ArTUEbVY4Y2aEWmBcFCpxxhmXp5bUvm1fCM
-	 QUqZt9qfUtdPBZyz+uZ7B5jVvHVNdHiKA9u5XFIpipeKEspr86OzaA6Wk8KdJd1lci
-	 3zJgtN9zjZ28jVfGCmODWPB8+nixSDPUpK/VY33hFPS1zKH915d+9BQBAQAWENUxuk
-	 P9obHXMPSaO9g==
-Date: Thu, 31 Dec 2026 08:11:19 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: saravanak@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
-	devicetree@vger.kernel.org, linux-mm@kvack.org, pratyush@kernel.org,
-	liveupdate@lists.linux.dev, graf@amazon.com,
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
-	baoquan.he@linux.dev
-Subject: Re: [PATCH v2 3/3] of: kexec: remove stale kho properties even
- without kho support
-Message-ID: <179872627904.370765.14453330656405972955.robh@kernel.org>
-References: <20261230185325.3308678-1-tatashin@kernel.org>
- <20261230185325.3308678-4-tatashin@kernel.org>
+	imf13.hostedemail.com;
+	dkim=pass header.d=intel.com header.s=Intel header.b=ZIlNexqT;
+	spf=pass (imf13.hostedemail.com: domain of lkp@intel.com designates 192.198.163.4 as permitted sender) smtp.mailfrom=lkp@intel.com;
+	dmarc=pass (policy=none) header.from=intel.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798729161; x=1830265161;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bZrFhteVtuEbH5dTzm5JztCbujXvJ7qb/FLEBqsoFiM=;
+  b=ZIlNexqTThcj+tJJhNn18bNz+tQqa8WUNV2tlRlsPGkSUCmoseenEgFV
+   NTjez9gBuR1vrAmtkSZXVFfr0T4RUwgpg0KwfB/X6ViusLQadklu/Su+1
+   NVEAjZ77INBMUP2wvnv9NfdLojJV2RwiIECFhMRoExPhdbN41bb2FmGxb
+   uUjV5dVjQRgywSMMTNKyNCvEFQLXtv4NKEjPdOcjlHwY/GOnFRGbAf0os
+   qYMkUxPwaLhv8C9Xqba4BtELKR4bNpk/YOjRQ3TFtUNGpn7ZJTcp2MEGd
+   gbiWU+KyF1iElahfOo713ix8vdvMn3zytqGGMoG8Uy29bs9HPM4IXyMAJ
+   g==;
+X-CSE-ConnectionGUID: DwHOM2dtSdin+KHGasSx1w==
+X-CSE-MsgGUID: IkmXjviRToSOgv5i9yB+iw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="2382249"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="2382249"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 06:59:20 -0800
+X-CSE-ConnectionGUID: cY4Ri3EjS1WsVeCHe9Y8/A==
+X-CSE-MsgGUID: 1KLe09YfSg6qGtTDn/DYTA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="18732094"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa009.jf.intel.com with ESMTP; 31 Dec 2026 06:59:13 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjHcV-000000000UB-0DIz;
+	Thu, 31 Dec 2026 14:59:11 +0000
+Date: Thu, 31 Dec 2026 15:59:09 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hongyu Xie <xiehongyu1@kylinos.cn>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Tejun Heo <tj@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev
+Subject: Re: [PATCH v5 2/7] arm64: paravirt: implement
+ kvm_check_and_clear_guest_paused() via PV_TIME_ST
+Message-ID: <20261231155006.QnW7BTvK-lkp@intel.com>
+References: <20261231073111.22366-3-xiehongyu1@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230185325.3308678-4-tatashin@kernel.org>
-X-Stat-Signature: s7dsg1fumak5gcg8695z9n1ut8n1qpmr
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+In-Reply-To: <20261231073111.22366-3-xiehongyu1@kylinos.cn>
+X-Stat-Signature: 9prwaws9qaeyricktqmrqq5rdrr7ei16
 X-Rspam-User:
-X-Rspamd-Queue-Id: 97D92A0003
-X-Rspamd-Server: rspam07
-X-HE-Tag: 1798726286-155424
-X-HE-Meta: U2FsdGVkX19si08ACF1YDmlHeJDhxBnLKXX9O81bNa9+/MMeJXLHVtITgaySOzTNM7DmRDI0TwP/hB8tqY7wcKlIwPBR0n0ln6napVCwm0qQgDsAkZBQdjz1+vjiyJO2S8P+I+/AJA731VS1np1ElA4N80UQRxc4yXqmzcO1j5W+lzMWCz1gDRus5oJ7vd7YdJKQCUkqUhOrH+1GaP6sS4iCmXiWouaM/9dkhG2wPiOhUPf7V/BcC2e5W18zSaK9TH4nh9FgfRkOAJUvt3d/X+Wb0JDo6saKMnoWm0GXOddR8pSFgbIAA8pM7pF6v961M8zLFFBtDCQ9om1nb/yRSK5syFZ3R3PXznh/hGWCe4O+qCk2TsMdAHrDVnf2koqbGEf4EWRh1GTcHUruKGRIWXP1MCBbHQntuBA2A+RcxIBkg8RI6sFJcI4GKAAbaEeuhS+ABrD+l01j+9qCPZjY4CvT8mctswF4lQ8Cu9dJPrHE9+hwDzCGzx2QGsjqAn+cXKVJ2IIK6C045nGH5kfCJ+gHTG8ZV/VDKHxz2+huzFw3fyN3a0EyDMhIYFgBYlTG6GfK3T0n+qdf8SxRG5ob63h2NyArDdId7A/0vXLXtDliHcVzLTeNMKsIb9wC+rHL90BQPmp8SHiKDNtGaJy0rHwfqKWbCZO09JdZjnZ9BM+CvAo3K/Q6dDgJx1O+2hrX8XDRnDR/s3qrelYx4rK2eK0E972+lnW9lsGyPmnaApGN8EVd3hbInH9nYffQkPrF4Grjbg4g1G4adHuCD+skPOd3bRppg7yqxuXAvcUlqdV4a8U9+J5OW4dxXhz1LD2Qf4+6Fm2CHB7+3muJE5lS8EZalcdpIJJv4xg3e5qEKfL4obzuG+zCzaC//oedt1P4iaGB0tyE7Bppq5FIWiDSJIGJbSJ2Whg9DgoekO9T8keHZecqpHDe/ldqE/+mCGUhoIIuC0d6c7NQqwuMudu
- mLZCnCy7
- AzJZkbPGua15RfkgwJEfLhZ+CLle5UqfYdxlYfxHp1mIyTNezvIgcFEfi5/A67vgJ0J8vbmqnHrlNKXbJ4Cp733CV+kpS/HgWf6+SJfDurmk+JcadmhbhDaTv2lEarUHJUa2BR7rrKZi+xn1R1qbj6TiX65ExvYKjUaa1emcKFNxoKC8kAn3R2ip8NU1x+EwV/+GU929q4GQWoa3QeeEXQkrR2M7qZQR3kMef/22TzvJgmr+YnyBdAc7K4O9g9qhrt6RfYKQCDUxPRrN0Xma3d5WSZ9dEnx//hkVgLJkheTeoaj1mUl2EndC2ZKKcluw6GCl73v5pGKfuHUEV6jleuBv6Dv4LQwYzookeZfkxNcEZ6CxidMLZHgAfc9N1IHvEipWsRw4ZAaDU0S71BTmhXZTccYRHEfTACuLa1rWHZ4uloFzJUqC3CSlxP3nUoUKYOpqYnSUOxmup2v5nwwulbgpnloEvKS52FnPeuqmv2bx+Psr+8Po0pqlBBOrC3ZlxEuDW6jk3G3xFqHqkeGmyE02sIdrzSymWwnYD
+X-Rspamd-Queue-Id: 518BA20006
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798729161-624450
+X-HE-Meta: U2FsdGVkX18sENmg9/PCcLmmxqMwasfrrBpC2wf0fZuV5/4LORYRB+u6qHvehz0unDIiFsRKwu2CoEOFr7s6tVFJ+QBb0ZL9vUXeotsvOCwierSTE78kkUs2tqcCtRKX2SnzsYCVlopcL2M+VySsSLqB1HsMjtpGHyE8U7S6NwMW0cy8uNurWAEVw0rQYctGorE9yq1Q4V8xu4boXDZEtbiWu8fpJc4QTxEqj1Ru4bkQ5iDT7JXIgotgSopgsb/ZRjvlbKRITwF5aekcAfQS0l9ZJwgzDxARd/1tcWsjeVl6jAOUUhllNSJSyf4+SeeFFdKVZgDIPOjuwb8c5c2HOpNW3sOiSP1RiCTvT7IG2UIVni0D+lYX95FaFiEElGujyCNDI/eE+YMITvrLLT59sX1Y7BK7AHHlEPVeJjMVAyPGSmjtaG4wNCzImMdcya0XotTmR5uP5uXgxYw5x+dQIirZ5QTYn0plIHOuGfV34hyR9bCebG4CHJEEDJBfzX6DN1Iddgc7nkovgK5Y5A8uMavO6SprZLEfEPsR/nFVu0TYj3oQBRuc9bY+eCXyVMOWazCJ3WaeNpQ0VPpXS3zX5Ak5R0uCHogMnjVBv2TqcSmftjio+Mmjwzfg4OE8V0IB4bjfImnBqjvdliGQ/msJpAmWEKCghqzPcpfR4B6Gqmm4YjO6aDTt29sGFB+oQb+zyYQmgkdKj56+6iIVKzY30cWnC8fpClgyAPSdj4QHYHpSMSuZH2QxO6RpZuxfTBA/OmZnKJkNqX9q9EF2uux8WLEeHPfYuj7lUgfc9UEblniERi+U6H1MDI+/IZKDley167es/fTq7GZ6Y/QtRPn3g03MJJYwknkBfw7L8dEvjPc73BQjbXd1UG0yyCMoxbiPYWzFHoQuwy5Vem3uTjgKCMAjYp9hPD4s4S8+KeEiVDZ+1TgXOrwknpPaOY410DNnFy21BqQMIetpJi6Csux
+ 1TJwNAb9
+ VlOFlBHN8eYjhNUT4NJZtO8roMwelflNZrII3lDpkmyyWR4WezNqj9UhtvtU3Uj/XsVZcLM6z2fdqmk2W0bMaFMNfzUaKDguv3PfFpRQyqzrgJS7ZbgXhsKLgBg2gJf/q9/oIXKU5y1IJx8WvfJxt2EUGpmGnwhrFVMeqXoZZFsc4vSTpkDAP9/KIdLZ0SzznTG7yC/jffUIMG10QmynPqNfRrmnajDlB57vRfKfdPY+Ho0fbRmPbK+1KBJdvtGyBaOSOOTzimq6UF4y0xItWbFYvFAnP6e9Y5rNRqNlF0DaEMwVi4phf7mwx050CQpcK+NgIeiZSwS25F4+ZODbxtJSeLuXdIIz+E3KT294SSV9Bhm+4fJIVGnjMENGGeCRZ7Xj1IMV/GcRYoAbp9RCMtFUIDyHQZdycLhAQibwfNqRXQKybrlFczYamIJwjxQ/jYrMZVpUMWuUVCtyul8qSQUDZKs9Bz9J4FbZHDK5pPEQrDVVg1NwuqRQKkARq2E6qe6aEbg928pdZTtEFU5nIZRg5+xqQMVwKjno11Of4I2eP3T7GsKOR9r8HwGkwVuEt4IZI7luALs0MqLzTc2Eq6bYDgw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -98,25 +132,49 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Hongyu,
 
-On Wed, 30 Dec 2026 13:53:25 -0500, Pasha Tatashin wrote:
-> A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
-> properties in /chosen and can reuse the memory they describe. On the
-> next kexec it copies its boot FDT, but the code that removes those
-> properties is compiled out. A third kernel with kho enabled can then
-> try to revive state at addresses that no longer belong to the handover.
-> 
-> Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
-> new properties only when the current kernel supplies a handover.
-> 
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
-> ---
->  drivers/of/kexec.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
+kernel test robot noticed the following build warnings:
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+[auto build test WARNING on ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7]
 
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261231-153105
+base:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+patch link:    https://lore.kernel.org/r/20261231073111.22366-3-xiehongyu1%40kylinos.cn
+patch subject: [PATCH v5 2/7] arm64: paravirt: implement kvm_check_and_clear_guest_paused() via PV_TIME_ST
+config: arm64-defconfig (https://download.01.org/0day-ci/archive/20261231/20261231155006.QnW7BTvK-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231155006.QnW7BTvK-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231155006.QnW7BTvK-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> arch/arm64/kernel/paravirt.c:481:23: warning: 'arm64_pv_steal_check_pause' defined but not used [-Wunused-function]
+     481 | VISIBLE_IF_KUNIT bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
+         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+vim +/arm64_pv_steal_check_pause +481 arch/arm64/kernel/paravirt.c
+
+   480	
+ > 481	VISIBLE_IF_KUNIT bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
+   482							 u64 *last_steal,
+   483							 u64 *last_mono,
+   484							 u64 *accum_ns,
+   485							 bool *inited, u64 thresh_ns)
+   486	{
+   487		return __arm64_pv_steal_eval_pause(now_steal, now_mono, last_steal,
+   488						   last_mono, accum_ns, inited,
+   489						   thresh_ns, NULL);
+   490	}
+   491	EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_check_pause);
+   492	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
