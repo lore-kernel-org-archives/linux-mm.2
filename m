@@ -1,98 +1,95 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 330AE606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 03:14:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4363F606A695
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 03:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qf8tDZP0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BvLI1V/t
 Received: by kanga.kvack.org (Postfix)
-	id 3B9B76B05B0; Wed, 30 Dec 2026 22:14:16 -0500 (EST)
+	id 57B126B05B1; Wed, 30 Dec 2026 22:22:53 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 342F56B05B1; Wed, 30 Dec 2026 22:14:16 -0500 (EST)
+	id 551986B05B2; Wed, 30 Dec 2026 22:22:53 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 20CE66B05B2; Wed, 30 Dec 2026 22:14:16 -0500 (EST)
+	id 48F3F6B05B3; Wed, 30 Dec 2026 22:22:53 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id EA2D26B05B0
-	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 22:14:15 -0500 (EST)
-Received: from smtpin12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 480F01601CE
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:14:15 +0000 (UTC)
-X-FDA: 85602809670.12.81FFB9A
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf30.hostedemail.com (Postfix) with ESMTP id A423980006
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:14:13 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qf8tDZP0;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	by kanga.kvack.org (Postfix) with ESMTP id 2A1F06B05B1
+	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 22:22:53 -0500 (EST)
+Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 919F81603F5
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:22:52 +0000 (UTC)
+X-FDA: 85602831384.07.B3348A2
+Received: from out-106.mta0.migadu.com (out-106.mta0.migadu.com [91.218.175.106])
+	by imf14.hostedemail.com (Postfix) with ESMTP id A91C4100002
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 03:22:49 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="BvLI1V/t";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf14.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.106 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798686853;
-	b=smtgnDGRXTaJZs8/Y8aCdxNNYKIZEFkEo350jgYUufPlE5SQzgOHErQrWlkNW9LYZv8e14
-	631io8g3hJ9nvU9bOUeBF/qqz1c3m7rnGIMqPhlMMjVBJvhuqpaLzLfSRpP3zWDx0aQSpA
-	zdh6l73Vvfdj1hmoylXow9svL5WCk1o=
+	t=1798687370;
+	b=zqFyrm1zzl6bP5m/YYULrz+n1W6vBmI2iVaKOrQfrrMb6JYTZpGiBhpPI0+VDiz+LxLQOr
+	C303OMDVo9KJBwXZitueYGTIvsc5SF7BqoKrTkv9ERIfYZdfcciE0WXBoVTkNW8oDOTsie
+	ggCh6nxlXac2qsRSgQlu+W+yWKyGSQY=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798686853;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798687370;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=CzdyzS3bqthdIATAt9jY+f2McUlTdV3uaVG1K0x9AaY=;
-	b=IT9PSuS9/RXt2pxbC7vKav2g6nJ5r9criFlFN9rYS3CCOsZxvJGruf/W0iEQrCMUQDBG5M
-	P55pH6pzXuQWvyosj1sBKtsODj3DpD56DQhSL9GKdAjbTV2l+k9bR3KLipCCVjMr/JnjlP
-	VVipR/5We+2QhLrd3jtILFafSyCNeWE=
+	bh=AxSi47gVh3Jq8Kie2dLV3tuNzC4EhKA0p5ZJmAxUPOs=;
+	b=GnII6hGf1YY+phxVCgPn+VtucdeCbbnBkUYOdyBpebLgstjJhrN5r6t3tqrzLlqmrJcLwG
+	Z68plGP7ZC43OwbLzUa+N3jHcpSX/zR+43auHfLbT/Pjqj4fWeqhxj/7ao305a43SeSXP8
+	awdxaetoD+Ssb2TKTBl1d+NytuTvvpA=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Qf8tDZP0;
-	spf=pass (imf30.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org;
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C241B4039C;
-	Thu, 31 Dec 2026 03:14:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 151AE1F000DA;
-	Thu, 31 Dec 2026 03:14:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798686852;
-	bh=CzdyzS3bqthdIATAt9jY+f2McUlTdV3uaVG1K0x9AaY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Qf8tDZP01FeS3wgJ1qvZi8GaK4jM3qUT2A/aTVWVNubVnhRwx5yztAt0jBTnRYlJZ
-	 mvfTk7F3HA35e+7GWdzFbYNe891/YWjqYyA66J3tyoOUnziuukpbYXXluQIktd0+Um
-	 JLhzmbum3DmF5GHK6Qzf9QYphXrav/0345pxTb5VNlNVDRISaY58oLYAe4FhSVbzxq
-	 u9D5HHU00MZa3gXWCo3C1iOFA6inAiSto3c/Z+eYT8P/3oTlrahSI2jZ/PRo4056vz
-	 IEYxAU6udZtl4vnFJoMzX07RbCXXJmXhZjDdgrXiG5pwFVEglM51xb4T2dzme/HCXg
-	 h4W/xdmzoH0oQ==
-Message-ID: <sashiko-outbox-293519@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/sparse-vmemmap: reject unexpected PMD mappings for
- HVO sections
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Muchun Song" <songmuchun@bytedance.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: "David Hildenbrand" <david@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Lance
- Yang" <lance.yang@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Vasily
- Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
- Borntraeger" <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Gerald
- Schaefer" <gerald.schaefer@linux.ibm.com>, linux-mm@kvack.org, linux-s390@vger.kernel.org
-In-Reply-To: <20261231022320.2555944-1-songmuchun@bytedance.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <20261231022320.2555944-1-songmuchun@bytedance.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf14.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b="BvLI1V/t";
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf14.hostedemail.com: domain of hao.ge@linux.dev designates 91.218.175.106 as permitted sender) smtp.mailfrom=hao.ge@linux.dev
+X-Envelope-To: linux-mm@kvack.org
+DKIM-Signature: a=rsa-sha256; bh=pfZdIODVbuocDcGAemotrWoIsBHIkBFzHY+t80z6yW8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798687368; v=1; x=1799292168;
+ b=BvLI1V/tO/ej3uJbTaNDaZ5Dolp44mGWp4TQPRT0LDW2doQToGjIHLIgxXWcg7XGzfrh6Yq+
+ CkPxbJd5EO6fENJX9XnhWc/0fe/67rxO0wZuPjTEFkXmQzydyOlHsbgc49LmNAiWUVxn6jimLWs
+ 7Lo+ndMdikpNHRTmwlVcM1zQ=
+X-Envelope-To: linux-mm@kvack.org
+Received: by smtp.migadu.com with ESMTPS id 73b00636f6eec52d;
+	Thu, 31 Dec 2026 03:22:47 +0000
+X-Mizu-Trace-ID: 73b00636f6eec52d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fa3d4a0c-577d-4e91-a664-c1d57dba1ecc@linux.dev>
+Date: Thu, 31 Dec 2026 11:22:35 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 03:14:11 +0000
-X-Stat-Signature: 9ws38fb5xzgsdwmdbjeoagr9pemgarcb
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/cma: use debugfs_create_u32() for order_per_bit
+To: Xiong Weimin <xiongweimin@kylinos.cn>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
+ linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>
+References: <20261231023059.1446106-1-xiongweimin@kylinos.cn>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <20261231023059.1446106-1-xiongweimin@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: A423980006
-X-Rspamd-Server: rspam01
-X-HE-Tag: 1798686853-610365
-X-HE-Meta: U2FsdGVkX1+j/uPfNHyqKf5y18KxtHcrmKPpzfJiHJYsZzBNnxVZ1/aGvGlkJv6FYdDxeZh4+UhBk7xRtiM4Zz2zpdq1SHq3dTKCZtCmIC527PyqGxbXU/LmSKyDCc6eYl0/tdzP/YA3kQV9yf+2Vzor0iHywhUg4M0gOQ8guIgC1eSUjfMVIIBo5JH0az7eH2BfbV4i25MdD4uXxWuPwnKyNxOqJWhhwjkXzuIhSOC9I/AkgoYnVIgF1RVmYbhXmye3QrqcDkx116SgK1rf8FZtVaJv3/azBu5r/5jj1qFZp4v6LejS45ml9C2wwUTzk8qyAaw2xRV8aMZnB/p86SQiY+pEBdI/kBLcDaJ3YbRpdVG3EGKJEHqqLwUuXrrgBY2mL+Y5rVfIjRe96oUwwwEq+NrKFLxzMxfH4MAw+18P43wcS1sJ3OHSzrYM4EEg3FTb6DrC+biWu7fIFWZjWOQFzj11QlAPjibowrykG4FFBN9wIEVCKbM+/5EJP2dISkcFgXy5DdKk4WMgq8UMDojrwi8HI1HEvHrpYWDwVVYLcx5syNhpagrUW6m1F7Aa5/5blQcXSOpxztciIFOBIE1BscDOWiTwUH9aTuEuua9G4/u2X/eFdl52OdHG2Wxo+tn3F61jW8ojEn2BG1VIIFiKaL8hYcwC9ch0ly8RNvmUuCXwuvItn3iHGNEAMiDV9WccGcIxkPKxTVx5sBnM3sMqc196Lvhj+EfsmYn8yFoxgYqsQXGFNnW8JfAJpvfdgbNt/s0HYoeHDiNlkvExJv3oQ5OrjVvbPPR4Ki9YQo4+4YZlX5aHI0Dp4Ar52ahoIfHjFagiWh7IM0s0VCq8VTSMhr7ueq8B1i4nvGhpwYADAkw4Oj8OXWVTNoLlSbkoD86B8KOn6eGErrJHDUjVOl2v0ihFBPlLhHUa0EytKSZZqW/oW7Mdt8nMruMorGE8OtlTA91q5XfOgvYYIXX
- 2z8KtQb5
- mBS0HLFKBIBJMHks3uvnyL3fTPy3xRHEypKir79enpckDS+541nNEmrpy518sZRHUozq7RJRCvW+cCbLWuex03H/2ZOFmJwZM5gU9Lv4g1iLfb+ab4y4ieS7X8D3EO4bF5PMoZmzYUy+9pccBDFM1VCKfbvBvagSiV+VskT1+yHriCO6I7bjv94w3K3slVIkQ/2C1wxgvNAgsg6g0TVGBqjOr55vmcc5KrcVPEYfL7jT0Ih7CN5MVjV4GbNnL0+6UcFbHXWCMoOKNRZ7QZakw2g3NUxZi3IOSj41IknxIJCxCF8qIpjTxgx/x4ntE5WLNIFLKJc2ordcdB+Pq+5lqmEjDNAQRT6m3+Bpv356Erfdk/DkwI0AbDoK5s5gNpfZGOSMVwLEA7fEtI+kAtNdCmarSxN5eOzcaGHZOwi7GafZIe5k/d274wgUciHS9MXXVa6cHJrP+DiqoKuam2ZFynYhGGvkDTx+XDg9gwI0x8CcWYZRB57lNCxVZQoKdC+zQpSHCacvWxdrIpNxWC2Y5JXnlbab9fu6oqEs63xW5MJcJ7mpi8JLTDU43YvqiIEwyFk8nNM1NdJNo3yf6tZeT/jF912qmtxHB7SjShwCPeSzubDrh2046vmjPZGz0W7r+3P05GYLxmFVFYUiaAQmjpN2bnsGrQomeIdG0TIjM7RHvKBZ6jZmLHMPmSxyw9jEaBb63ve22ghZzIkino7gtzpp7m2KW3brETbZlZ786Fwp5EC+oA7UVtCVbBnVyA4PmrItnJBRgxm6bpqRoDBUZhqq4lw==
+X-Stat-Signature: 9ksbgs36srcje4dewtuuffu6eho5xxrq
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
+X-Rspamd-Queue-Id: A91C4100002
+X-HE-Tag: 1798687369-721729
+X-HE-Meta: U2FsdGVkX1/TDD2zUVsToS9Y/wspBGKZjgw3lTEVLK/6n8xhaD1iRkEPs7GiqFsojJa4bIOHyRB4B9oyhey0LqA37UQNZhq6uAPLrWwcr8JhE/RDALVrckbp+PphVvUmb0GbUKM0QdarcTM90ZlCBGLuiQsZYCmFPTggIfDBDKxLE1R9Xlhl/EgYo6SpKeDtEbdfIkR+a/fMzazEYnJ761U9HS5FFPNnBwwtaptKqEK9NGd0o95XttD4F6jxGcXk5CeBjELEDrXbMd2/wUzhhCrwkLH0S9xqN3HwP5U685wT00bwaACrSm5KmTqH/A/3xTCy4UXyZUQvV5bsZNFQeIFf2edYkPECt4JYaz/C1jelhvCo4eqe5BGXbQ9wNZ35bEAKmyo5FrCSTkDDWhaX5z8Uum2xHJe1tdFZpNfi8OJ6cF2Rk9VYu8d8jnYYGHCM5Z2uxqk9v7lfk6pWAnbfSxR1MPkZjty0JmWyounYlZcR1C1z80DP0pcuwdvjpxKVwV+0AsHIWWvVvYI+vzUKD4ZZRv8RIeVBWBtcQrRINGIs+sJEl1zC+TQ3TQ3B13yUciWBW/1HNQ5Bx272N36xR4LyUiJUxoiIKzF0eShg9za2yCfAxVtmXFxWMSnwj9MaauJ+tkj0zbKqOgddwXtTcK8MFsMUETrVOJbKwBb2xpvQXnO0qWkJ/a2wCAV8QaX/qrqV7PPeMLs2h/c1mOipVGlnRtovv0qDn3gjbz1m1Uu3JpzhTPJd8VA0jLl+644RU6OHYSNmugmtoldm43wAvB1UmOpHHhX6Ov32vobP3TfybIhqVyE944TKcmlWXfdOnfkVn0pgxaYbhGY32565PYk/ZENoB6B/zWYL+VYeDOPUoNQBGYq/LZDlABJcw7N4n7dzz+vTpqCnceeq7HjePLRVL8P0K0p/IR7fwK0psJiEHZtcM3VFYA8UyCiMjLl30ITzvSLQ+NBNKk5MMwq
+ ywxr8/dg
+ uksE7DBz0XSl5/Gv9kjoV4rW4sbnwvqvIRbMz50LRgZEheDUgpM/7794u/F+IXp2F5LblfcGye5FVvshWBn8Wc3Dk5d1P+f27+2awH3ZhCvArHDOxxzca5etgbl5AzkxTcMs2LAKchpnmu/2RGWoFgTWZtLjupgNVmLvMNf0xmgjyyz1AjB6KKCK9lIHbV7pRnoweGHjk3dEd/oEELfF8CnQt2ikVz5oCxd8Nxja3DZsykgp9DlFC1rm4gQ5J3jB3iRcruYCddlzQLxcegHhlXcNsdDArkx8R3J6dMCQGPILlV/zI48Hr7hhZkjkRwBGWNeEC6Njq3QpzCXQ5GqSfb6E+dlC49/UEihF1kEUBh3SCJT6BAyZbw/wwu1Sfsgpg37/Knu1BUKUgakNJxdJQ4dLDPCLSvmmxAcsK/UafSrSJ17AA1S4j6GcVYk1mBG19iRXd1c2HbD8RMhn3KEbE04mQTk6I+KCuVsNK32p48pU+ANqP2ueNwslVJFGkh5efYq99WkUONtvl3hwU4Y6n4RdH/g==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,40 +98,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: missing Fixes trailer for commit 65044d30c44f
---
 
-commit ff8109d47bd8c326899d9403e8407ec375ad8679
-Author: Muchun Song <muchun.song@linux.dev>
 
-> mm/sparse-vmemmap: reject unexpected PMD mappings for HVO sections
->
-> An optimizable section can span more than one PMD even when each of
-> its compound pages occupies less than a PMD of vmemmap. Finding an
-> existing PMD after installing shared PTEs can clear the section's
-> optimization state with read-only mappings still in place. Later
-> struct page initialization may then write through those mappings.
->
-> Reject an existing PMD when the section or compound-page vmemmap
-> covers a full PMD. A neighboring section cannot account for that
-> mapping.
->
-> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+On 2026/12/31 10:30, Xiong Weimin wrote:
+> The CMA debugfs getter reads an unsigned long, but order_per_bit is an
+> unsigned int. On 64-bit architectures, reading the field through the
+> generic getter can also consume adjacent bytes and report a value that
+> does not match the configured order.
+> 
+> Register order_per_bit with the u32 helper so the debugfs read uses the
+> field's actual width. Keep the existing file name, permissions and
+> decimal format.
+> 
+> Tested by building mm/cma_debug.o with CMA debugfs enabled.
+> 
+> Fixes: 28b24c1fc8c2 ("mm: cma: debugfs interface")
+> 
+> Signed-off-by: Xiong Weimin <xiongweimin@kylinos.cn>
 
-[Severity: Low]
-This fixes the incomplete existing-PMD check in vmemmap_populate_hugepages()
-introduced when commit 65044d30c44f ("mm/sparse-vmemmap: support PMD mappin=
-gs
-spanning sections") replaced the section_vmemmap_optimizable() check with o=
-ne
-that only tested nr_pages.  Should this include:
+Thanks for the patch. The same patch was submitted earlier and is queued in mm-new.
+https://lore.kernel.org/all/DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com/
 
-  Fixes: 65044d30c44f ("mm/sparse-vmemmap: support PMD mappings spanning se=
-ctions")
+Besides, it's holiday season:
+https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231022320.2555=
-944-1-songmuchun@bytedance.com?part=3D1
+> ---
+>  mm/cma_debug.c |    3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/mm/cma_debug.c b/mm/cma_debug.c
+> index 523ba4a0f9f7..c25ed495cb73 100644
+> --- a/mm/cma_debug.c
+> +++ b/mm/cma_debug.c
+> @@ -170,8 +170,7 @@ static void cma_debugfs_add_one(struct cma *cma, struct dentry *root_dentry)
+>  	debugfs_create_file("alloc", 0200, tmp, cma, &cma_alloc_fops);
+>  	debugfs_create_file("free", 0200, tmp, cma, &cma_free_fops);
+>  	debugfs_create_file("count", 0444, tmp, &cma->count, &cma_debugfs_fops);
+> -	debugfs_create_file("order_per_bit", 0444, tmp,
+> -			    &cma->order_per_bit, &cma_debugfs_fops);
+> +	debugfs_create_u32("order_per_bit", 0444, tmp, &cma->order_per_bit);
+>  	debugfs_create_file("used", 0444, tmp, cma, &cma_used_fops);
+>  	debugfs_create_file("maxchunk", 0444, tmp, cma, &cma_maxchunk_fops);
+>  
 
