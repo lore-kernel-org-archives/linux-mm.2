@@ -1,91 +1,94 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 35677606A31F
-	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 02:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6282606A683
+	for <linux-mm@archiver.kernel.org>; Thu, 31 Dec 2026 02:40:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=1Ej7Vj57
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=sfms1Pgz
 Received: by kanga.kvack.org (Postfix)
-	id 394206B05B2; Wed, 30 Dec 2026 21:40:18 -0500 (EST)
+	id E92EC6B05B3; Wed, 30 Dec 2026 21:40:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 36BB46B05B3; Wed, 30 Dec 2026 21:40:18 -0500 (EST)
+	id DF2DF6B05B4; Wed, 30 Dec 2026 21:40:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 25A8B6B05B4; Wed, 30 Dec 2026 21:40:18 -0500 (EST)
+	id D09E96B05B5; Wed, 30 Dec 2026 21:40:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 08E216B05B3
+	by kanga.kvack.org (Postfix) with ESMTP id AF89F6B05B3
 	for <linux-mm@kvack.org>; Wed, 30 Dec 2026 21:40:18 -0500 (EST)
-Received: from smtpin27.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 7A3EFA8B70
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:40:17 +0000 (UTC)
-X-FDA: 85602724074.27.075FB15
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
-	by imf29.hostedemail.com (Postfix) with ESMTP id 563B212000D
-	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:40:14 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=1Ej7Vj57;
-	spf=pass (imf29.hostedemail.com: domain of caixinchen1@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=caixinchen1@huawei.com;
+Received: from smtpin15.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 349F9A8B70
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:40:18 +0000 (UTC)
+X-FDA: 85602724116.15.A277F11
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
+	by imf27.hostedemail.com (Postfix) with ESMTP id 3FE1740005
+	for <linux-mm@kvack.org>; Thu, 31 Dec 2026 02:40:16 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=sfms1Pgz;
+	spf=pass (imf27.hostedemail.com: domain of caixinchen1@huawei.com designates 113.46.200.219 as permitted sender) smtp.mailfrom=caixinchen1@huawei.com;
 	dmarc=pass (policy=quarantine) header.from=huawei.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
 	t=1798684816;
-	b=PJj6/+p/tX6hGrER3f9GrAZrnOf0m/sik6C+dP5j4RqLOIzXYbacCb39MsLuoe39S+7m1+
-	SaDdZ8ikoDtIhBNehbpr6GMJDBkflbFXipyRFuQ2VhQkCYQjcu4z55enhzG2eOqMiPvHdb
-	vkO6Q5t3nF7jjCbBsqxXIwlLZUCWPwI=
+	b=mlIdDViWiaZrWhd+dIOnqAsDsEr46BK0+b7k5CfD7IOd9ML1mEgnIHIhEG2Ojf4k38N1ky
+	++0QylP1KUSNJLVZmjTBBoKdLTluNWJ7rZaxyzO7YsBz8NhO0FFfHqON2Y/v6QQH6DEAGu
+	z1/wEqxmwoFun/XLoKosiwmRUrzvaio=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1798684816;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=+P8UuGea7S/eRyq2/Z7wNojjdWtfz7T7ozVu45XvmiA=;
-	b=ZIn7aXzC2fXvzKzh2Cbwdc7PpjI0SDA06Ra0w3QXn8T4pQx4t1QfwI5yBL1dnERmybWkd8
-	siLQpKeybeBM2cv+LoadBa+xEN3VWQQSWDqRT254qfnymV4naGGqUNFKfPdwUmHT96szhr
-	JMB3OVwLWYVWknLZm6D98WCZu2GgRaM=
+	 content-type:content-type:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=CupbE09KIo7QrCayApTpQTuy074f8I+Z/Q+Rqygwk+g=;
+	b=GOnH/bgVxhSbyEOUXWSYuuREf4Ga3+N8OuQNdhlsHPTgcC0CscY+0EYZCxuucGAMFmkmxt
+	AGwGW7oUFU/CH3jluYaBe+aqCAVaK5Wiar4Dn0mX8nqBN7H2LeFpMRy/TyJUWcCH8pqL0w
+	g12+abyqFm+Ax0vawTXpwvXvrnrv904=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=huawei.com header.s=dkim header.b=1Ej7Vj57;
-	spf=pass (imf29.hostedemail.com: domain of caixinchen1@huawei.com designates 113.46.200.217 as permitted sender) smtp.mailfrom=caixinchen1@huawei.com;
+	imf27.hostedemail.com;
+	dkim=pass header.d=huawei.com header.s=dkim header.b=sfms1Pgz;
+	spf=pass (imf27.hostedemail.com: domain of caixinchen1@huawei.com designates 113.46.200.219 as permitted sender) smtp.mailfrom=caixinchen1@huawei.com;
 	dmarc=pass (policy=quarantine) header.from=huawei.com
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=+P8UuGea7S/eRyq2/Z7wNojjdWtfz7T7ozVu45XvmiA=;
-	b=1Ej7Vj57GETDOhm/l6qCq+BaA4fsTnkx2EyEN1tcwT7wtmjIW1e51yz83PDgjQe6/SbDQjrXF
-	lXSY8xtcKwFKrw2rJvNBs4/HAVgt8qafom8Wu04EUftg/6FS4HEM1GcmvsyugyXLhrzBcoiB/Bk
-	bzgHprR8ntCg08dvz0vNRzI=
-Received: from mail.maildlp.com (unknown [172.19.162.140])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4k0B1x1bVGzcZyZ;
-	Thu, 31 Dec 2026 10:37:57 +0800 (CST)
+	bh=CupbE09KIo7QrCayApTpQTuy074f8I+Z/Q+Rqygwk+g=;
+	b=sfms1Pgz+5qMIlFyLAV4m3uKIaOSbgQVYk4+GnaItbYOLt3ag+UVQtsEzCCpICM7ZYarXuomR
+	gpz/Z8RduuSTPhMvo4cnsjrVw1fyQML02+D9/rBxLssalhq9LMsnJkq9Ora0Y5ARRSok61gtRiM
+	tgJ3rQAcgGYsP/LJscY8yh0=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4k0B2X6HXWz1prPR;
+	Thu, 31 Dec 2026 10:38:28 +0800 (CST)
 Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id A1BB92011D;
-	Thu, 31 Dec 2026 10:40:08 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id D960140580;
+	Thu, 31 Dec 2026 10:40:09 +0800 (CST)
 Received: from octopus.huawei.com (10.67.174.191) by
  whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 31 Dec 2026 10:40:07 +0800
+ 15.2.2562.56; Thu, 31 Dec 2026 10:40:09 +0800
 From: Cai Xinchen <caixinchen1@huawei.com>
 To: <hannes@cmpxchg.org>, <yosry@kernel.org>, <nphamcs@gmail.com>,
 	<akpm@linux-foundation.org>
 CC: <linux-mm@kvack.org>, <lujialin4@huawei.com>
-Subject: [PATCH v2 -next 0/2] mm: zswap: stop shrinking other nodes on LRU_STOP
-Date: Thu, 31 Dec 2026 11:06:41 +0800
-Message-ID: <20261231030643.1408630-1-caixinchen1@huawei.com>
+Subject: [PATCH v2 -next 2/2] mm: zswap: stop shrinking other nodes on LRU_STOP
+Date: Thu, 31 Dec 2026 11:06:43 +0800
+Message-ID: <20261231030643.1408630-3-caixinchen1@huawei.com>
 X-Mailer: git-send-email 2.18.0.huawei.25
+In-Reply-To: <20261231030643.1408630-1-caixinchen1@huawei.com>
+References: <20261231030643.1408630-1-caixinchen1@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk100010.china.huawei.com (7.152.184.41)
+X-Stat-Signature: mmf3agndstgsmjb7ye9pmr8ohtsi3hf5
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 563B212000D
-X-Stat-Signature: xhsazurhij7q5eowore6cg1wwoq7rk6t
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798684814-395555
-X-HE-Meta: U2FsdGVkX19EuTr0iOANRH3a9qglxeFbwglKp1+PHfOFjoZtMw0VVvLFb6Jlql0ph6cv1K/Cbd6gligXzy9GUV47uVQh7Dl2si2W/RUW/f7wQCTSIvRjugR+xhQjbMpWSlTBGqUZR4V4k+68TF8Sxxa6GqJiM58npQN79eeRDzkBsjpdgrqmUlU9Qib8sjtXU3zHnUxDfUs4UkiVorn7v+UxwBiHgmpXojRM0rKekEm4tOcnZjNu//khH7scKgd7NoAYUHKqVfqlvzPTC/dKTRSWcUu+ax18ETYUHe3UZbylhDdtL3UyUETgz5Od3aI5FMr00W2O8CWEAA2hMmyUG4fbv9geWFgW+Uc/1WjGwsIOkz+vSuZD47PV80VQkOmmcv9oHNt0axCqzbYLU3hOhXIesi+HBGbj3KmW9TYL4IxjcdLFayeblaUYyo5ua2n8gLJ0WnDCHET6ev3gwxI+K2p+byiyDWWvnhgXYfN3Kn5EqSK16MlhjurPYruh9dj61yr8pudDIc4ndduToMj1iMtX/lLLBPo30UlY0fylXHVmj35tNYyeSbNcxPJ1FbD7QxynYwObqj4qxOrHEPQBQskUN0pfXh85aJMRyKybJmH4OkMP16MDtSyh7RNEIuXG2f1mnTOrO/T8riQg5PX3YcOpeBo9jQPwkg8oyh1OgnTEhTqoznFFgXYPGGoj/t6Y+hr/BCmSRQAEZFItJmLBGxwIP1mcxmwaJH6lrTwGj/JGVCgu6GVLWtW6fxuUwmDXTf6O/2IypfZExWGnUSzejn3A9N0Q0BAoDccaeDT4VomfWrb+QKUkplxhoCrtsOj4bhtjndTga4/pZFTFc/MGEHW/w4RMx0R+qHUfR2//a4hR/x+DmoLpv91ZGuTDTuKpl7Eq6m/pVSO1Jx5gBCOAXgb+GN25c+8Jueo7kVqUp2XqU4xTdG0svsUu8UQ5Jr+Cbk5rQvxL+9U9eEeFsen
- q6XquYr1
- yK78E6z7hk8/AG82KbxqSQQw7WIwE4vheLzy7qXPUp6H695XRTxeQG2HuFtVUX1smVEstb5JqUnLcy64hpQCJO2+BXem/ZNOS24tRv3BgbIpJmxWtrEAAmn45mRUTYn/sg96z+6WngyabOwXceyR21+7NkfNK0yD+rEjkGlfCS/dhDSOnSU4Ai5+nG+0eiGbNmfrYruzcNjwb3nHrAeLqbicy8CftDc4uL8vamVjL7HBLm+VGLuLKZTQzGSOHz8FuCis5U1yOAbU3rkdEkZnuye7vefY23y2bbTnLmx9RcOC2KZ7w6KETmtZojRZaS1Gt8qiCsnHOGaI0qcvvpAGnJpBzAQLiw3aEiDVw5BBC7RVyh2DDLXMpNc8YeQ7TGr12sfMSYClnJZLu7fk7LTULEAIf25PirYNNnZV6XK1kl+e6nFHVllsdlGkyTFP/t/4z4O09ARfxiLsSWnoTWvE3z7pPZw==
+X-Rspamd-Queue-Id: 3FE1740005
+X-Rspamd-Server: rspam09
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798684816-108623
+X-HE-Meta: U2FsdGVkX1/bAdBdhZOvW/k38gcCi/MFC96xwhUU45cSXKC14xUr84v2+PJtqayar+eqq0jn+lGrYAv9FMO9BynJIxQ0wZJwBJf678zaYmJ7Rt+ntkiilaVbB269T171YsyQxu806JhEKNerSFxL/ThPmZgat/ic/V3SFj0DZe2jWweAWfKvaY3IPwo0A8/YLahqLXotrrlcqPp25YnL+DGTrrE/gglKhymEoQCdUMZfNz1zX5FnSXI1Q59RYT2qT481qiw4KcY3Sp1RGq6Yi1HoCFQlAVTtNb3wJZc+pjvKRBTtNOUVBXTaspkv68JtQwaehfGG++yL21E3KAKZLHytH76agJtnapG6ajlrs9MJFJi/ZmF6L+T/WFjWk7B/pj4mkTfH4B5YaYArng6c74mP47ematSvyNDIRaJJtujIksYvSgJdNDn+5K/BC5bOuui/Hn6MFiug+rogIqCWGNzFAiFxszQuF92fN08kzovOBnZ1lscvG6IBPXcMf5LboEgjSShZuB4800Q7FWY8ejph6q6Dv1Jp1smwZpBlGeTI1BTrzsH4/mjALWZEMRqF1032yoY9E0ZBB8E1AW7KgkZMkuDAv4gDer2skWVoCsjkaG6/AipUYA3nofGMhZ+vtzVmVTENJiCgMgVpMs2lJxI6hBbOb/LRtLOeSNsWpo6uGJywjBh7uYq8CiGgetCpHoqsGqS8py4/9EarCfQAYwXZNRCSoVwd4krTre12QhtrShGIWu1ufEAomgSf1LXYbGWnMHQQGVJfK0FBwBLShRAyGm/XDQjMEeS8GtUjn4ff6QvewpFkxQ+yytgL5Ijv09wA4ukx5S931WUL6scqaa0Iw2n07nOmgW753NAopsveg+yT88fr7jUiWp3SAjfVfN7xkbSL9t5R0575CRSw/Wt9FHBDGRV/rYq8SYnzFRRoLucGZwUMUsieh9oJ1l/5rFFLMi/zQRycnT9o2Qw
+ I+6X3zg6
+ tUHApGPY2hZw6yEny1WPor0zxR3DOyNOvVwehd2ffozM6hl5lejbQJ5J8+Us/aVU1i5aUpbFS/KxjF5U6dH6GCtAAWCt1tqHvH7SufPQkbpSSn8ZU0i0TM90TX25OY8gC+k6cIG0AbIf9vRbRB0X048JUIk/Ut4TbuRS7+mHL5WR+SUACQ0f/8NAaSZVn84aMxQ5TV56uEZFopRGVa8YpSvU02hQRbvchQ9Aro2ZbG7ucGV5+JQN4jxJFW0Wvl0ncwtvZZBDZiY89LDGN19Iyy9n0uGuYVOvkQFx8Q1UhqeSxyhFC1vTz/Fg5GG8cE1e9cL11TM1apfFNrZD3UWxsBtkCJH8RiPl/mY6uKF+TsJJdB6b2eaJUs7gW3By5sZwLC1bV4lf3QIZZiRxYL77lwe/sAxXbi1iwuU9P03El5D4uiPiMFBMeV/H89VXDpzXoP4Skp5ptP+5TMefETXU5oktat1f06PhFbhWbQ4CXYagXaLY=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -101,28 +104,28 @@ shrink_memcg_cb() returns LRU_STOP, but this only ends the walk of the
 current node.  The outer loop still proceeds to the remaining nodes and
 starts a fresh walk for the same memcg.
 
-This series stops the node loop once the current walk stops due to
--ENOMEM.  Following Yosry's review suggestion, the first patch refactors
-the stop tracking in struct zswap_shrink_ctl into an input flag
-stop_on_swapcache and an output error code stop_writeback_err, so that
-zswap_shrinker_scan() checks any recorded writeback error while
-shrink_memcg() can check specifically for -ENOMEM.
+Check zswap_shrink_ctl::stop_writeback_err for -ENOMEM and break out of
+the node loop once the current walk stops.
 
-The second patch breaks out of the node loop in shrink_memcg() on
--ENOMEM.
+Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
+---
+ mm/zswap.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Changes since v1:
-  - Split into a refactoring patch and the shrink_memcg() fix.
-  - Replace encountered_page_in_swapcache with stop_on_swapcache and
-    stop_writeback_err, as suggested by Yosry.
-
-Cai Xinchen (2):
-  mm: zswap: refactor LRU stop tracking in zswap_shrink_ctl
-  mm: zswap: stop shrinking other nodes on LRU_STOP
-
- mm/zswap.c | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
-
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 7306906f6eef..04386377c55a 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1430,6 +1430,9 @@ static int shrink_memcg(struct mem_cgroup *memcg)
+ 		shrunk += list_lru_walk_one(&zswap_list_lru, nid, memcg,
+ 					    &shrink_memcg_cb, &ctl, &nr_to_walk);
+ 		scanned += SWAP_CLUSTER_MAX - nr_to_walk;
++
++		if (ctl.stop_writeback_err == -ENOMEM)
++			break;
+ 	}
+ 
+ 	swap_write_submit(&ctl.io_ctx);
 -- 
 2.18.0.huawei.25
 
