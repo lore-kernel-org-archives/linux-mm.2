@@ -1,144 +1,92 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE928606A31F
-	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 20:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C89E8606A31F
+	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 20:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UQ+vh1zC
+	dkim=pass (2048-bit key) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=KwXhkd0k
 Received: by kanga.kvack.org (Postfix)
-	id D331D6B00EF; Fri,  1 Jan 2027 15:25:39 -0500 (EST)
+	id 72EEA6B00EF; Fri,  1 Jan 2027 15:53:52 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id CE2E86B05B1; Fri,  1 Jan 2027 15:25:39 -0500 (EST)
+	id 6E05F6B05B1; Fri,  1 Jan 2027 15:53:52 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id BD3F06B05B2; Fri,  1 Jan 2027 15:25:39 -0500 (EST)
+	id 5F6316B05B2; Fri,  1 Jan 2027 15:53:52 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id 8CD456B00EF
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 15:25:39 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id BD056140326
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 20:25:38 +0000 (UTC)
-X-FDA: 85609037556.09.4D88DFB
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
-	by imf05.hostedemail.com (Postfix) with ESMTP id D079A10000E
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 20:25:36 +0000 (UTC)
-Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=UQ+vh1zC;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf05.hostedemail.com: domain of meakash7902@gmail.com designates 209.85.210.49 as permitted sender) smtp.mailfrom=meakash7902@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798835136;
-	b=nrNBOm065UjT2JHW9R2pbCpVC6Lwhr5vaFCk+FvXrTyxEkwd0w27uuli4WyK7JcCe6mn7h
-	9YEwVSruB0ssXnhAmSksmSd2x3e2VhaD3DNrT1h+Z+3oafrlm9sbUZTsUj3sbPqxtGOlaZ
-	3lK9mk7yx1d00z7TupEtIIaodrVWAow=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798835136;
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 2DD1C6B00EF
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 15:53:52 -0500 (EST)
+Received: from smtpin22.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0153C160505
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 20:53:49 +0000 (UTC)
+X-FDA: 85609108620.22.780B989
+Received: from out-2z4y-a128.jellyfish.systems (out-2z4y-a128.jellyfish.systems [198.54.127.128])
+	by imf24.hostedemail.com (Postfix) with ESMTP id 36090180010
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 20:53:48 +0000 (UTC)
+Authentication-Results: imf24.hostedemail.com;
+	dkim=pass header.d=tychen.cc header.s=spacemail header.b=KwXhkd0k;
+	spf=pass (imf24.hostedemail.com: domain of hi@tychen.cc designates 198.54.127.128 as permitted sender) smtp.mailfrom=hi@tychen.cc;
+	dmarc=pass (policy=none) header.from=tychen.cc
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1798836828;
+	b=anBKvI+Bw7ES+MrRSRzH4Sujnj9AxhNqeH5WIUj7kJdzfOlOEukM8VamtJ7o9xWcG4Aijk
+	N5OKXKTcCwjDinv5W3OBXoJNMSeRB2Y4YcN/+/XgemK47LOMR/AwvNYPJdiBZ3QHlQS3nK
+	XKWlAXngP2DAZtcZ4JsPcosgvVFQrW4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798836828;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=Wvlv7xdl/ZIy0GiZmd0kNJ1RKorr0Gl/zI3uNIXlaRg=;
-	b=Jm0WJq++0mfI01otjI5qv6L8Huevt+yga2Bnw/UkB54S7/+7aY0/U64OtRQdCniFbnrnx4
-	PM6+zzk4zj4u2lu38XhNgX457pGSgHK4q6qlX9c02OL54oMyQuXLKJa1Q2IgXaaK0+xVmu
-	mRfnOv0RNdam9C8Js+kKPDGAowWxfuQ=
-ARC-Authentication-Results: i=2;
-	imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=UQ+vh1zC;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	spf=pass (imf05.hostedemail.com: domain of meakash7902@gmail.com designates 209.85.210.49 as permitted sender) smtp.mailfrom=meakash7902@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8688eee9e57so788467a34.3
-        for <linux-mm@kvack.org>; Fri, 01 Jan 2027 12:25:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798835136; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cJB7eYnZgcVbdysx+EmNlyf3dCOWWoHV9ixfBm5F0qzIneG/aluOh1MpRJM7Fd0HcB
-         dqoyYBmCJxOIJjnBkTMvb77dg/Dw0os2zONdlwY9nB9PgtY6mfha2UmwrQREPTs0kKAS
-         adfXWAasplK0MYgkg+EvxkKbgpu8lso4b3LVeJuZDhFI6rJ8tsVxeYJv7keo7WaQ8NG/
-         1dGIwZsuSNfMYBVYSEGDnvHn1oDFpgzN5Y2bilL8k88bdQgxTWLTgtUOI9Hexfoc/QHn
-         aAvl35p6KJ2T2yBLvsUsCnTuQEqxgJefm0qMv/wrf78Mk5IsHq6BGK/D7+3/RSbZkxKX
-         1T5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Wvlv7xdl/ZIy0GiZmd0kNJ1RKorr0Gl/zI3uNIXlaRg=;
-        fh=YPfJQK7wqkP0ZpBsUDHcgR3mfQikQ7ZNnsY1LLB1NvQ=;
-        b=PS1RNEZCb/PyQ4eoIZYYJZey8/GjR+A4H/N/FJHlKjTKkDnLIpKLjPXYmiQcoHiYpc
-         Q9lfSGWyxCFgxvYKAh6d8t61lJMvATHU51hXFau4/sTEkNihcIcCfLtCUt91svbgF60C
-         j6NQxKtKyocgcOKCDk1KhdXJGdPGc69aousKMx0/ZF8J2SYWGtkq6sW1lpY/X5LVXHFv
-         /Am1AywTvLUNtPZGDhu8ciT2guoDwhWyy1VNLdkS/rXbwftfFJLIBCtVpvyP0yBgTssi
-         WZKQdQ1UOBKFgJf60PO5O7+6YyRuHFmtLZzx/4MiktQ9XMkhyTa3J8wKAMsBI23o2v6M
-         uYSA==;
-        darn=kvack.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798835136; x=1799439936; darn=kvack.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Wvlv7xdl/ZIy0GiZmd0kNJ1RKorr0Gl/zI3uNIXlaRg=;
-        b=UQ+vh1zCdgOyhA1QcvtuAabjmGgceGwnc8n32fea+CxHZoK6eoEdJYTzz0I2rhSxAU
-         hw4hOv4pPvT0R2kHEcFTSthjWOnsbL3RoypVrQzus4uwkWxG0ZqEVF6GObsPFGPeYI3j
-         ec6NgxvUbtzzXZLA9iaQMaNSinys04cMRNtL40BgV2F31nFaZPpLW0hlzwU5jOhcIKfh
-         +USdbD3WFPnLmmX5z6Ds7u9vkLL1fXlnW5UaA9jATHrL67hps5637ko3RlX+DWMI0ABZ
-         bfjjDO70ieW0Z2kA8PIJs8lHbgrzWDXWhIZch/a8JiHhYij5ApId2noiQvMG3VM80HU6
-         NBAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798835136; x=1799439936;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Wvlv7xdl/ZIy0GiZmd0kNJ1RKorr0Gl/zI3uNIXlaRg=;
-        b=10ZtndBYR+dAJyUntBxDMb4q3dixPNQZFjcpFu7pD9kkx1oM2kr0km08en2EKnf5Dx
-         9EzxHrD1atY/69MPS6qqCnnrvvkZAgnXJ09wAdvnqgahp3IdB9v4ifONrizlvrY3GNiF
-         GDTnOdNCZyHBdg5y+QmXOqqXKLhx7lE6LB0w002DX5XqGq8+JSMNlVh/xQjmbM1k7qp3
-         vz1AJpUn2Z4OAdaqWnVFa6uB70DCcI0B+63XGjsialPtsRsUU8O+248iJKq6Kbd+7c5v
-         zSziaAe7zHNSYJGl+vlWGeYOgGYP+3v+WdrGhVe1izjeQOT9sdu1SxMoW+x7nBpv5xga
-         FnMg==
-X-Forwarded-Encrypted: i=1; AL+hErFTm2yK9u8cEFEejFIQUq82X2FwHqnF0oCG2ZOP6gcfAR/Hgp7sg6SLkmI7XseCTS/dQcjFMAjefQ==@kvack.org
-X-Gm-Message-State: AB4q+uGXhovmFoO0mh3jLalXwMM1+QLtaATVi6iSqK0B3K8V/NqECUu/
-	EtyN4p8dX5bqXXO/E+Z95ywiPf6E/qvCH5zOv05mW17EXP9OCVTl8dAlWb4MRcZFcjRsSIyURe4
-	LBhRgqDSVMwR5U7iazxt/1zkuG0C4HF98lOsgvnQCJgKSduX29jG5WEV9tyYetJ79nHSAtBM=
-X-Gm-Gg: AZFdTZfVYrmws1nECI7EwKmvYSmJ3g7SOGv77+HTXIclPjaaKgmimBgBJopJnDsei6b
-	IRTMnFjRbmHYCV8906gZK4tJ55eqoauTl42IhLBPJrrH4x4smuvVpBuNe5LGY/QkG87dCmelSgn
-	AUjy4qc07aCwFI7ImrRRWGy/PZpUfwAC1qSN8rdvhlgfSX04+fcwODPI3qyE2B/WZ3CGmcN6qdJ
-	hORyit0tsX0Ftgw97RUirKnnMugz17i6V6FkKL7mUzZlJFEaC6yOpuU0uw8FkXnwkZridHVYJNW
-	kQvaOqF0UAZe/YDqd6e5RcgcU22BLVF6NhkY4LApqnq5hKFJnq9qdAZGqaxKJpKQ+L91DCYk7Ql
-	JB4m+TAEDA2MIHYU3fiSHU6SqXPUQaHL1aIBOA7InIe/ipCNHDVDI+PHdCQ1PfNUWnmpe3FBHm8
-	2nr1v5b/QiCTc14bhiLdt7AVg1KLNJQ7z4ErdXCsCIt0GeWj1yNkbvsWAvBvwmhI4B64rQmylCN
-	M3wzvKMu7ndbRzebVrgxFlL6Si6yukOsG5dFl+Cw1y8rtIPCZbf0ErmGhL4/KKbUbKZUQEgkBxr
-	Ljug59acbb3PRnSk
-X-Received: by 2002:a05:6830:2b0e:b0:866:770f:734e with SMTP id
- 46e09a7af769-8668403912fmr32776466a34.18.1798835135779; Fri, 01 Jan 2027
- 12:25:35 -0800 (PST)
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=Nxh0ETs/IlsbWSFQSMhUy1GV4qMEUBpCP7MV/4pcTlM=;
+	b=KcgS3kmETPluTX2wHrY/ZBFknymstURI4k7IhM9AVozCrQ4cTLVkn8zz5odxEH5t96+EmJ
+	Hf7vUHozJfiW6cnXoaiVkRGMFSAbVLdfP1ek9vpZO99b5YiuNuZcve/rgyeM7K0cYAjfIY
+	YNAkwa7GVp9RQu0FdNaT8TwadVGO0F8=
+ARC-Authentication-Results: i=1;
+	imf24.hostedemail.com;
+	dkim=pass header.d=tychen.cc header.s=spacemail header.b=KwXhkd0k;
+	spf=pass (imf24.hostedemail.com: domain of hi@tychen.cc designates 198.54.127.128 as permitted sender) smtp.mailfrom=hi@tychen.cc;
+	dmarc=pass (policy=none) header.from=tychen.cc
+Received: from tychen.cc (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4k1GHY4T1Wz6tkL;
+	Fri, 01 Jan 2027 20:53:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
+	s=spacemail; t=1798836811;
+	bh=Nxh0ETs/IlsbWSFQSMhUy1GV4qMEUBpCP7MV/4pcTlM=;
+	h=From:To:Cc:Subject:Date:From;
+	b=KwXhkd0kyvp0ZOsyNYVz4pIHe/Eo2spqcikz9Az4pg+tedRdXqFrklLaZGPRTKOcG
+	 +STHE6joalO8c95MC2aFBnTV+X6X5OJAF7O3mZn/i847I4TZd69nxxci8K1ckjuGK2
+	 0CgmpHCT6f10h0TVhh/qEwx8XQBD9ymemGoUfq0qu+NBfaCIy6uEJmOdbmh/dK3Ovq
+	 bGbHtD96uWj3jOutachAz+iXQiEbVh2ZiCxm3h3QLBkNU1Na5+O52r7HH2RRFjgcbY
+	 lYoopm6ThVB5eZr00u4Ppckv62QRfMV+t1NxfKj5zsXxW+S0TZy/Hkcsi98p5Ch3qz
+	 SVLm4vIVbJ7TQ==
+From: Tianyi Chen <hi@tychen.cc>
+To: Tejun Heo <tj@kernel.org>, Jan Kara <jack@suse.cz>,
+    Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Christian Brauner <brauner@kernel.org>, Liz Fong-Jones <lizf@honeycomb.io>,
+ linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org,
+ Tianyi Chen <hi@tychen.cc>
+Subject: writeback: retry cleanup when an offline wb drains?
+Date: Sat, 02 Jan 2027 05:53:26 +0900
+Message-ID: <179883680690.428300.17801155548879805005@tychen.cc>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAH7bVTvP_-zAk8EqFXmMV5yvgETeoknBL1PQHktLaxvws3yCOQ@mail.gmail.com>
- <DNCMEDJNMXCD.WDPN1I2297KJ@gmail.com>
-In-Reply-To: <DNCMEDJNMXCD.WDPN1I2297KJ@gmail.com>
-From: Akash Kumar <meakash7902@gmail.com>
-Date: Sat, 2 Jan 2027 01:55:24 +0530
-X-Gm-Features: Aa3M54oth1bgihTycnXi4KuhVruDPgwgYbXFBjWgx3Bv3N7ooJ1kDCZ-M_vSv0o
-Message-ID: <CAH7bVTtnZYaHrvR7_dgiWL=ni950By8EA0SRpx-W5LH9Wd+F2w@mail.gmail.com>
-Subject: Re: [Lsf-pc] [LSF/MM/BPF TOPIC] Intake rules for tool-found bug reports
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: lsf-pc@lists.linux-foundation.org, bpf@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
-	Lsf-pc <lsf-pc-bounces@lists.linux-foundation.org>
-Content-Type: multipart/alternative; boundary="0000000000004718a8066407f18f"
-X-Stat-Signature: kx98cu6bfuxeti8dbykzphisia5dppam
+X-Envelope-From: hi@tychen.cc
+X-Stat-Signature: jmmquejtbpotgg8htthboqwz6wkmyekb
 X-Rspam-User:
-X-Spam-Status: No, score=0.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: D079A10000E
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 36090180010
 X-Rspamd-Server: rspam01
-X-HE-Tag: 1798835136-388153
-X-HE-Meta: U2FsdGVkX1/EV0pp33YolhztOUlitb/6cblgy4nCBa+IjxRKDDnXNJkrjXetnhzIjVoxSj/GfapXg260hGVKajkEunHicBS2L314elhRkWEH+CZlVGYhKSXzZ+QOQzrT7qa/f31BnemUfcX+AFZlZDzoW4MBlWkE2pFX8U7kPMF6anUHy7CdXwXwZMwvbcgq6jjq1DwIhrsQqMVytUGO4vHz84Fxa6pyCoowWjlTcmDGn5O2KHPIvCQJP872+facck3d5ZRL1kAVjiHNkGVJD84hE3nstoxfmtnVDnotykDej+bhrS0LRvoGYLuzEsYNi/XXj3Jy55wDaXIWYCiEdPUO++SeCzi2hOxLhusXyogF5qORQZERJFgxrNLlL9J6VOAqOvP/4Th/Kh4b+RMp88Yb+rasQNtRDb4lkjFBGLdek/qBiCELpL8rC+buEgb1ysOX6wpODZ0cO6qM4xD4M2MXfZC7XH+FHhzlK6tFpTeJeCR2SesXtUpkyay3jjX2j2wJbxJ+2AoDOT4Ot1HzPVitGPBCDpJO3ediFMAg20/IkljUwTnKys+LOzVZkZdX9AmIAgW3w+tjyYJSSJh5E+esplIJLVQ/S5VBmVfke6KQ2X7pMakpt8y/O5cjXDCZGts6gFaqjDiTa8LM/v9OQpAJ9msop4690HhSO1NnSLhSHjpzBuseHyZoHUFFzCRBgqOd8kf9aOgxrg67JqhOY65PvtFh/kncmCRKTWo+DNzxPTJ3VnKip9VdVe1uxdPJMT9VjOKEmBnHV/loLpmT+fANLQWVHhXI+IYRt8TX1GzMrfad4ejE+Va3CoShiAz9BN6kowMv/gJMm/X1bQYLTyCmpEXiO5jpF2+lHiS30E5EiDxjFy6G6S28MOZhhQLWSq/DVnXQSdJtdGtAvHasOnlwarF5trsmU2WLvZAeqDmtoflHdBkmYZs3MD6ykJXF/Vz+ZpFGkfN1awN1pGq
- u2Uk/9Bp
- ye1mHHaMlyJV6GcsiK7HyStT5v3PFT5YX3W1tEz/EnYR13FGFPVkYAI8z1sVbpvB+jzXtBFZBL6DFfdVCsDIWm9ULKkExAwC9eeQxak5eNFgTeTzXxT6Bi9TJciIY+OHcZNqxlc817ewM9tY1VSl3ygVCD927Xy3jisZiRU2+5a2dx+C8WH1dxuRguOXXXaHudCrXU4xHh2oXRZYhTiiyADQgziQKd5Eqzd4RDDfoUBE/agNiUBp34EF7+XXdk2KSUmVV/QH2wOvluVBvCEvv/l8VezEY3rLr//Enx6pOzcleD53J6UlVwSPmyRSSiADTDWP3gTll+3stsvjsbukqNVtEw8YSE7NnYy/nDZ4+kfSxxliBoMA9cjfGzjzOTVZpw+XUEDuad2w0nQziF6J9GY0E+UyYC7nZ+45UBqn2VfJmrmTwabC3kziMd2PKgJps8XBG3T00bAGqhlQ4+RG6leTwiy2Jwc7LXy2jZPEgPujfGb7RHYHdqqiBqBJ/faDCTcUgui3+hscQzPIrscIQ4jI1Ijat9iv79vaZNkY79cHi7Hn3koxUtpIbtndXZp2rZlQn5lxG/uWnvpKgoNZaAdtR8vn3Xtj/CrcS/OYZh/SZHPTiVwcUgtQ1GXcjEU33uest/NipACPFW6stiM8GHsbo+dfcgW1kXmJsCpyHLDiye+K6iOtCWhUGGW4lX+ULGCEglazeqJTVlKfIz9wuPDyR7JafLPjL8EBg0Qmjowcxh5VVk3yJcNgYmjJchMIeyCD4AEX/i0/HJnGgHzJCNB1UTFQF5r19o/CNlUJDgbs/b70CpCSOKn6Q8OyCXA1/w0tzhqJYkdbC+Uw+w+KdaE+6GheiE6/otiDjCYkIqExoQwey19sGPCNoI4Hw8VP5FVNb3KzB3iJ0+YCXneH4nEKOEOW/EAk4hxmJAwF/antMAJg0R9yaiu2fUUo4vFhR15fzqkkMX0tDhPEaa2la7WnEGTgm
- PfCvjN0P
- jTttdG1fvwfcyT3Uidn0Uw==
+X-HE-Tag: 1798836828-447802
+X-HE-Meta: U2FsdGVkX1/ts+e+bV9N0c6LzxW9VoOozty/s4c+thlt8WZTRGBmDjjjzEECew1LhFTqNyFWrSw6TdZvuEkolmLr1UmYcseRGS9dR/knVPI9eqMaE0LB7q2GYu8S9uHmYkJjWZ1x/GSww62rBWBYxS+swVSZjoOXervcxFNZkNBOq1VOU2z4iwEB09lI0+MBC4c3rbaJBvJA4wuQDjLX40XBlqFGkwtRszMTfRA4CwK8fPCPXhVXpfSx/Koom1Ag39ClWqPAzYy7r2H17OhsAzlqqEg48FT8lnnyzcHdvqgwdYQPutvl3UIK1ytGpoT2ZmThuYn9ppMsEDKgZf64GNevVhdz0Yk3yR19a3eMd5A0QtAK9+hAcjpUU94UH82GF6MByTUbN6s48WGn++z/BvYpVsmVJZqCmCQz5Ew6wIx+SQ3kFjaTOTohkVslGliZzuoCx0qWXacPeSlwWQSP2AjtGIWhjgJVy7uOIYdMfcUdDJNfXkLqg2D7jn91oOxQk+dMY1emdFqzSkzpc/TxMaKFW3o8Ehl/kU4wmXKhIZ6+w6elGbCOCQfJ5Kz/cqAUH7yhQPS5UCHCs8cpDjXbZWs+wtEY9kyIRdHxCztM3FfW0ceVyiNKk+uWJNqLrMTI224GBP9sXf6qJHuNPHJPrZ41cCk1yT3QwJ5nEAkVeykoPuTXkMe6Fg526/8oT496XqZik3DhLcFM/CNHkUrFdtiX0xGUxsRAInM47CP8t/3B9H+8E5THsJ0nsbjtb2F2rwfIMxivJG36Uz+kA7c2Bz1+fC9kU/9P5wnm4x/oJfKRLn2HpAXm8XXUsqBl0yk0zrsiGUErusyiWO76rBGIy6T6f7oMbHu4w4JSD2OIhLrg0GmZiKPGf9jHWwt3WBscsFoHOVzkXtKyaVELpuTuPm6ePiHifnyFeqnscRJI0IdoPXqwcJO65T2F9AoHw2KtU1GPGtIlNpsWrNIFXFb
+ DGXf/kGF
+ 1k1CSkHURxUEGskOpq6kEWWwDYhDIS2iX4KcpbvlHFcf89/X9zR5Zu8FpR73Jwq3vRpArFlNvNAcIm8RmSOyHyf89NmV+ZkL8qxVyv9Y3gNQ/gXXz9V11d4hMYe21FroLKciWIMr0vtgs9QHd2YzCkDnSDYh9fR0VI/Y6iEcYaOS84Bzqj92YEZlEnaNlRm5KaQIbYHD+M24mj4A7e8XOWo5nbsEI1WEKVTszdFlOs5amFTLyJDAohDxUdiADrzX9iAaZVsr8OMReMr3Mi2k6T63rX1hUEimqM7bJwUNy52u+5bDAqnPeMd6goOyaAy4WspCwpHLF+udAyYbpphRYNn0OMVMqRyz9Am9S1u+2huHzr1P2CO7GuCGTREsg5MgnmWEnSyAXWhC65h1y1JiQ2uEqhstncQBOqyCJe2syOfry/LfFGmO5Ltpkipt7aEcAlCVijFeiCVjC2biQm3Wsie5vT/DDmNAicmbQ509W3YsqBf5t6RBlWpuzx4cNtqZki070RY8rh9xvehtcW0okrXVzLgwbp+0lej/UvSc9A8ePt5rvjgbU3jV4n/AhlC46yDcmBTFK2zZSFRstvwPR+89k79hOpL0zdSucLUzCcFHi1PhALb1yAGzZEt2RwJZrlXxfqxDwacEmGr+RAShKUciTd94b53ElG1K38Za9SHvWIv9iPNl+w3Lb1JN8LQN9qQf+Kf62AgtjdA6Hiv6CU1CsBn0uWzogR7gO4jWFTif0iQSIK4/7d+AcU0C17sBVLwtBIQ1JInIweNrC+XZXQaVPIDJ2+hIGuCOZM18x/XXI9+FhLI7XOTPvfA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -147,33 +95,136 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000004718a8066407f18f
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hi all,
 
-=F0=9F=98=82
+I can cut the fsync() time for a 4 KiB append on XFS from 256.5 ms
+to 4.0 ms just by removing an unrelated empty cgroup beforehand.
+Those are medians of three KVM boots each on 4282ca8931bb.
 
-Akash Kumar reacted via Gmail
-<https://www.google.com/gmail/about/?utm_source=3Dgmail-in-product&utm_medi=
-um=3Det&utm_campaign=3Demojireactionemail#app>
+The original writer was capped at 16 KiB/s. After it fsynced the
+file and exited, I removed its cgroup and ran syncfs(). The append
+came from a sibling cgroup with a 1 GiB/s limit.
 
---0000000000004718a8066407f18f
-Content-Type: text/vnd.google.email-reaction+json; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+In a separate trace on ec4bfec84a86 with both writers capped at
+16 KiB/s, the new bio queued in the old group for 252 ms even though
+syncfs() had emptied the wb's dirty lists. Removing the empty group
+triggered another scan [1] and the inode moved to the parent.
 
-{
-  "emoji": "=F0=9F=98=82",
-  "version": 1
-}
---0000000000004718a8066407f18f
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Once the wb drains, should cleanup retry on its own or wait for
+another cgroup to go offline?
 
-<div><p style=3D"font-size:50px;margin-top:0;margin-bottom:0">=F0=9F=98=82<=
-/p><p style=3D"margin-top:10px;margin-bottom:0">Akash Kumar reacted via <a =
-href=3D"https://www.google.com/gmail/about/?utm_source=3Dgmail-in-product&a=
-mp;utm_medium=3Det&amp;utm_campaign=3Demojireactionemail#app">Gmail</a></p>=
-</div>
+The reproducer is below (idle vs. drop).
 
---0000000000004718a8066407f18f--
+Thanks,
+Tianyi
+
+[1] https://lore.kernel.org/all/20261015-wb-dying-cgwb-flush-v7-0-9278d9ebaf5d@honeycomb.io/
+
+--- repro.py ---
+#!/usr/bin/env python3
+"""Run once per fresh VM as root. syncfs covers the whole scratch filesystem.
+Use a directly mounted XFS virtio disk and a cgroup v2 parent with io and
+memory enabled in cgroup.subtree_control. No other cgroup churn during a run.
+
+    python3 repro.py /mnt/xfs /sys/fs/cgroup idle   # also try drop, pre
+"""
+import argparse
+import ctypes
+import os
+import tempfile
+import time
+import traceback
+from contextlib import ExitStack
+from pathlib import Path
+
+now = time.monotonic
+syncfs = ctypes.CDLL(None, use_errno=True).syncfs
+
+
+def until(deadline):
+    time.sleep(max(0, deadline - now()))
+
+
+def writer(group, path, epoch=None):
+    pid = os.fork()
+    if pid:
+        if os.waitpid(pid, 0)[1]:
+            raise SystemExit("writer failed")
+        return
+    try:
+        (group / "cgroup.procs").write_text("0")
+        old = epoch is None
+        with path.open("xb" if old else "ab", buffering=0) as f:
+            if not old:
+                until(epoch + 1.5)
+            start = now()
+            if f.write((b"H" if old else b"C") * 4096) != 4096:
+                raise IOError("short write")
+            t = now()
+            os.fsync(f.fileno())
+            end = now()
+            ino = os.fstat(f.fileno()).st_ino
+        when = "H" if old else f"C write +{1000*(start-epoch):.3f} ms"
+        print(f"{when} ino={ino} fsync={1000*(end-t):.3f} ms", flush=True)
+    except BaseException:
+        traceback.print_exc()
+        os._exit(1)
+    os._exit(0)
+
+
+def run(mount, parent, mode):
+    if not mount.is_mount() or mount.stat().st_dev == Path("/").stat().st_dev:
+        raise SystemExit("use a separate scratch mount")
+    dev = mount.stat().st_dev
+    disk = f"{os.major(dev)}:{os.minor(dev)}"
+    subtree = (parent / "cgroup.subtree_control").read_text().split()
+    if not {"memory", "io"} <= set(subtree):
+        raise SystemExit("parent needs +memory +io")
+
+    with tempfile.TemporaryDirectory(dir=mount) as tmp, ExitStack() as cleanup:
+        path = Path(tmp) / "data"
+
+        def group(base, name, wbps=None):
+            p = Path(tempfile.mkdtemp(prefix=name, dir=base))
+            cleanup.callback(lambda: p.exists() and p.rmdir())
+            if wbps:
+                (p / "io.max").write_text(f"{disk} wbps={wbps}")
+            return p
+
+        m = group(parent, "M", 1 << 30)
+        (m / "cgroup.subtree_control").write_text("+memory +io")
+        h = group(m, "H", 16384)
+        c = group(m, "C", 1 << 30)
+        u = group(parent, "U")
+
+        writer(h, path)
+        with path.open("rb") as f:
+            if mode == "pre" and syncfs(f.fileno()):
+                raise OSError(ctypes.get_errno(), "pre syncfs")
+        h.rmdir()
+        zero = now()
+        until(zero + .2)
+        with path.open("rb") as f:
+            start = now()
+            if syncfs(f.fileno()):
+                raise OSError(ctypes.get_errno(), "post syncfs")
+            end = now()
+        until(zero + 1.1)
+        action = now()
+        if mode == "drop":
+            u.rmdir()
+        print(f"{mode} syncfs +{1000*(start-zero):.3f}..{1000*(end-zero):.3f} ms"
+              f" action +{1000*(action-zero):.3f} ms", flush=True)
+        writer(c, path, zero)
+        if path.read_bytes() != b"H"*4096 + b"C"*4096:
+            raise IOError("unexpected contents")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mount", type=Path)
+    parser.add_argument("parent", type=Path)
+    parser.add_argument("mode", choices=["idle", "drop", "pre"])
+    args = parser.parse_args()
+    run(args.mount, args.parent, args.mode)
 
