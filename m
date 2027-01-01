@@ -1,62 +1,62 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 21A18606A31F
-	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 18:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0624606A683
+	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 18:01:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jujDpiM+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gn+5FDHJ
 Received: by kanga.kvack.org (Postfix)
-	id ED8586B00EF; Fri,  1 Jan 2027 13:01:41 -0500 (EST)
+	id 0325A6B05B2; Fri,  1 Jan 2027 13:01:50 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E61ED6B05B1; Fri,  1 Jan 2027 13:01:41 -0500 (EST)
+	id F25526B05B3; Fri,  1 Jan 2027 13:01:49 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D2B8A6B05B2; Fri,  1 Jan 2027 13:01:41 -0500 (EST)
+	id E14006B05B4; Fri,  1 Jan 2027 13:01:49 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id AE1056B00EF
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 13:01:41 -0500 (EST)
-Received: from smtpin07.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 171DF12046D
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 18:01:41 +0000 (UTC)
-X-FDA: 85608674802.07.A9303C7
-Received: from out-35.mta1.migadu.com (out-35.mta1.migadu.com [95.215.58.35])
-	by imf29.hostedemail.com (Postfix) with ESMTP id DC985120004
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 18:01:38 +0000 (UTC)
-Authentication-Results: imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=jujDpiM+;
-	spf=pass (imf29.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.35 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id B775F6B05B2
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 13:01:49 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id B9F3FA8065
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 18:01:44 +0000 (UTC)
+X-FDA: 85608674928.13.4E5385B
+Received: from out-41.mta1.migadu.com (out-41.mta1.migadu.com [95.215.58.41])
+	by imf19.hostedemail.com (Postfix) with ESMTP id BB18C1A0012
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 18:01:42 +0000 (UTC)
+Authentication-Results: imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Gn+5FDHJ;
+	spf=pass (imf19.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.41 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798826499;
-	b=dleFjNR/34YfSxRdY/sYyIXzzVCJqUh9+T6RNFJ74slxklwMxWH4xGfGNqdYXDWbsmOO/y
-	P8geJ3/ukkntUATniNwr9OcYKa6S7m3h7Tgn0KvkHGl6FLvhC7HMIKy9KUywqzi8VvHkQ+
-	LBFfJdyuEuvUSpl5VJ95ZY7Y71ZQqyY=
+	t=1798826503;
+	b=cj8FcnCoeaOAt3oHjIwMwdpfx+xIPNTNI3WYpuRQn/kl5DyAkXqle5DOQ7+CDo/vEj+MJf
+	uv3NIhbxBUhEMesv/lonaiUPN2AUocIUXlKMEDsDHLNRoI8fDz8dmghpL6jmdKr23WQM5r
+	SnIu1qzzB6CqhpNuskbNXTGAlgcU+Dw=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798826499;
+	s=arc-20220608; t=1798826503;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references:dkim-signature;
-	bh=XDZLZs6KcGF4nawwUqrAv72duBXhImF5roqigRH4gjo=;
-	b=t03XtIUdvRAzrY4J1F13jIQAClyphaDpb0ou2/eGj1UWieqANRfCLpbX5flfka+BUQfL6b
-	C3L73J2ZJDCdTU9wkLmriL51W/GcfvLQVhQpdLPqtvK4ZsMytwEcQHHrjZzeYeRtXk2y4S
-	qYDU+ix3vmpaWI+ELIk9QlJCGNP1LwY=
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=V286j627QRBomiKYKZsT96j2YLyoffC5DofhElggQlE=;
+	b=XvX3fIoo9xisrghVW55xzF6/vmgfU79X2osGSinxwPe5hPrzmF7ILUsWrdeEDG/sOfGO43
+	LjKpppuOIEDwFnDvMURvvB1Z3I1AcIb/BuRhCetRykBrAnaH1EYYuTZe4LZQ16notJkpAn
+	6X+ZTztW7ixeL4c5LUhtwpug5BMaV88=
 ARC-Authentication-Results: i=1;
-	imf29.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=jujDpiM+;
-	spf=pass (imf29.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.35 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
+	imf19.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=Gn+5FDHJ;
+	spf=pass (imf19.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.41 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
 	dmarc=pass (policy=none) header.from=linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=zmv7D0SydEYIIhOjb8dpwCEh714XOibFgHSnMGIKnIA=;
+DKIM-Signature: a=rsa-sha256; bh=9Y8ikfGfZ5GooscWSxk4lju2H8QzQszTP8Vn2XvhK9Y=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798826495; v=1; x=1799431295;
- b=jujDpiM+MUfMfDRcbyTa9JUVUFZZoKPup96+V6xrPmp8QozWRyh2NYV7fwwu1G2VRHzykOH9
- b9W56fwcr80Z4o1aErmsPpmXNq2n/bT7PIl3lEO+BLNJ7YLrn3vsersuY3K/K50+7wfKi16UP0i
- SnLnr1p4/VCaKWpdQMqlQnTU=
+ t=1798826501; v=1; x=1799431301;
+ b=Gn+5FDHJm70jxha5VjtmMAfCpRftWPLw3igOjgQVZqutIxnaAy/4+fU+d01Su6CqTozCX66K
+ vZycO+SM8bNSZBa3xHQWIs8GdMMlhnCRhUDbdFKAQ90SC1Um2XeIW3xnkcorMh0Laa+pY7WqWdT
+ xMT6TBTeVodjelbyk9p9UxV0=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta12.migadu.com with ESMTPS id 61ca6f1cd29250a1;
-	Fri, 01 Jan 2027 18:01:34 +0000
-X-Mizu-Trace-ID: 61ca6f1cd29250a1
+Received: by mta11.migadu.com with ESMTPS id ee22d644487e7084;
+	Fri, 01 Jan 2027 18:01:41 +0000
+X-Mizu-Trace-ID: ee22d644487e7084
 X-Migadu-Flow: FLOW_OUT
 From: Bradley Morgan <bradley.morgan@linux.dev>
 To: Kees Cook <kees@kernel.org>,
@@ -82,25 +82,27 @@ Cc: Lorenzo Stoakes <ljs@kernel.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [PATCH 1/2] fork: remove the max_threads_suggested argument
-Date: Fri,  1 Jan 2027 18:01:31 +0000
-Message-ID: <20270101180132.2483710-1-bradley.morgan@linux.dev>
+Subject: [PATCH 2/2] fork: drop unused tsk from alloc_thread_stack_node_from_cache()
+Date: Fri,  1 Jan 2027 18:01:32 +0000
+Message-ID: <20270101180132.2483710-2-bradley.morgan@linux.dev>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270101180132.2483710-1-bradley.morgan@linux.dev>
+References: <20270101180132.2483710-1-bradley.morgan@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: DC985120004
+X-Stat-Signature: dnf9r8t6by4jcp5ba7ong9c1eknj8sew
 X-Rspam-User:
-X-Stat-Signature: d5544tyhhr39dg1hdm8oky818h6kma7u
+X-Rspamd-Queue-Id: BB18C1A0012
+X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798826498-909598
-X-HE-Meta: U2FsdGVkX1/x23DxYicCHVl0Wl0qJjLAKPrpeqxrnedu/omaKY7bAdB6c2pR8ZHdV0v9h/iopXcPvr/Cpr8GYswmP4mmb2SIRfvqqxa346KXmzlvHogyfijQ2gwUVK91EI3XMHKx2VRgZbI1Oc6WSpSQB+uCFyyrt5gdDHjVKF3OhWs9XVp0hLI4AGVXae6+een5DJCOgNTeQG9MHQHuzePop7ydJL18Xt56oX7eVpEhPgpaggj+8WhrO9xLVYX2qv0GsXu1PgNM2Et4lItDVNTSZENQEy9ncK4kjjFa1r/lLpa7KhbZDzGnkP9hQe/Gm0VrdXS7LV1ZOPNhPUT3iU8TLyS4VyrK4tcGi2NtNSQznf51IIcndyOVShm5wjtesxgpe+VuzladmF4bRN0ABa6JTGtkRTU3kr+dqSNp/Jdd/T8GmkTxxoDbGPVCXzgXQL+2PgbkV5PKLp8+7wLcYyZQSsrqlPG+xQ+MHs4f1rnXiSWLNmRiSZX63m+SSXB30abfV/6KpOXyZvV0t2FveZJaGAaPKisBr5HPl2zxZU0KOqs68Sk3qP97GAneUqidmzmHCwVWue7XYaqbclJG1b3Yy4J6ImDebg65pBytXwLS44uLs4HmSi19sox8i5co92fg0xf3wuOQpaVWQVCIuIgH8rgs08rlnOq2ef422Suycbh0x836LyTzVInq6O3HeXvkW5l3DDwaSWSeS/QAhzLIBXpNAijbr/OBJNaMcLXm+ZUTQI3TsZC5/Lk9dCfcOwuTMXsRPVLuxlArcF5+7hIpWAWjIUu3iuEIHjuU49QHXgr/qklRFHJtiIyY6kp+xRiv/lJC2xqjzWMuRjQHfc8ln1oNRIkxb98KxFNsdiXxt0t1DsO3BN8faWRaUM9QF+Ov+9tx/YxSEN6B1BZAgNFHdH1aRoCswa032j/DpupgstH0UjtmNvE71u+xor6REejcDLUXS5pHcllXcqO
- C2zMHZwQ
- TS69KF5X36jKu3jRF5sPYNtXoB1eNlTByvf9cVBhshkie6ZjYNY4i23qVfm5hbEiy8k6leGMjd9gxix2CQbS3IT2Az3ggy42UYGNCZKo3k8A4Qc2YILogppnWBY6WBJFnZEL+jetnue1Iu2+tM33WYKdHth8BisFMrgrXyQfkXL33UIX/6vDXhKN8VEa/+pbAa87go7dRMIoFuhvNBklT2Qadkfkl2hXoN6L2qKvt2ndJMVlGID5jaTTcQypQfUS6aZEbMkRevIiRX6zFZP0a/KaGGE/vgGVMHFXeDkfELqO/rxgFXLtP+7s4MeZ2xHAVWevtsOfUKLNULFtwdl7ra/jPGVoFwMowGJQxtNIDRBytUMheIsU3JxZoW8m6RCOka5fLUPv6d4+OGhkyNd0FfyjRhxSTiWYIJnDDv/zspuvwoSNDXnuquwbiP37z1+IM4hDIlk+fHrGGEpFEoEvmtUnw+SRw9xka7WUZS40Y7VhN7IQ=
+X-HE-Tag: 1798826502-633258
+X-HE-Meta: U2FsdGVkX19fCPC/mY2+AofT4rbOzFfV3D4XeINYJhCG1SGxjCm7oAIubOp1P5pfSKYvPzF0IK7KJH1tae1G7vSjVpzhEh3cI7jEk8OONkvuLfxzxwlxN1KM3FeSviVSUOX/NVQzYbqGgYCHysAatzajqrJF27Vfmbc/ql2v6MZDvXi9OexMbOP6+wQ85gV1zsR2n6diItCBwan90ZzVPUz5n9raf1FbzVDcf2MV8/Nn9czocRfUbhsCDUDWqmjmXP8G26pPQnJDRHBms+LMTQzFoCiBYty1rehudvjM7h12N8Idatz+uGN2VjB9sUCUDpI9h0k38ZK9ImnCgm+bfWvLXTwZp1rQJYIJQW4dPlbHxwneI1xXLANK/hY295/5Dma5r1Z9JM/Sh2PB5azUOl1ozRJHUR0GDWtGjeIh1xBHzRPIhXe273Z6wAvHJPK8NWxMOhnbpw+/eXVPb1kA0YdtOh6+tP8EKOkSiot4TsV+I/nA08F+a5gx34IHd7E9JWS/wATCpT99UNrJvzlucu6Q37h/Fozmuu9hplrwKnIB32XcRhF5sTgND+w69YEI7tepF4d4hfXZPGHHbZShZifLKdHm9DH6Hg40AYfNT9guBur5AD6EmO4zOkosZOkx8vv+RRNDHsbC8Qz7t898kgKrrOifdXKav66hRuOcGb3vB4DE8PEJBOiNOHZVcQ7faSsNFijeGcfEyn7ztUWGsNd+u7kaHR4vEFrI9Y6i4t9zAEiE1s7J7cJQweORWTJ5ldR3mAPNTTtRhdJiHaeYIZOIWZmJ0NrmDM+5RY9Xm9TLvVxLBp4R88+ofdqJGzC4BnHz1RpKeQCjfmusNlba3d08slsL/uK8v/5zdO464zHc8xX7hTFWIpj5cjURTGsa7ololRVTaVEkguTTrzhH1bvWwMF6cojj32vwyd/1m581AQiLZSSp9XD8nzlTx/HCZ6wSNHELJkn8iZHe8qM
+ 0NZ5VkOf
+ WYOEgzNfSKfQN+mNt3eq7R6LtF+F5pk55W5qQEKMZjgD5UjXGYjSpUZboV1SHZlaULLYzSjQ2dzBfCTt/0w+KmpavUJwOR1T+VFS1goCzH3MRGwN57EmtXdmLP6cKLBx91zhdcP5cycjJ/ce4oQtYUH/oyXpc0mkCCiKUXW6EM0d429g+6ZI63ksDQa6N/tAm8ANbzM17sFSaTWYs908+EMunUkhvTIigAeYRh07OT5fp4m0PihaNEcQyNkug6nv6jTF/LR/FRa/1g7gXLtwrGsxv6CuiD+6CynNbXDlPOSW19Wk8hHJlvwDgvBmgXiDjmAiw/ysnRwmFARbQOmA8QERsvzLpiarGFo58IDCLMpLo0NHI7HE7+70qPSal8LwkOnGDP6hjD2kA/ttnym0C1VoUDvp2lkFAda7eVRDN0zw1lEIOZc/bcRxIniyhC3C4zCNLCS7I4V/5h1TM1/fr0VzknYREGueaUTyEOyWRl0zHvUQ=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -109,49 +111,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-set_max_threads() only gets called with MAX_THREADS. This is useless
-because the max_threads_suggested check is just the same upper bound
-clamp_t() already enforces, both are just leftovers from when
-sysctl_max_threads() still called set_max_threads(), before
-b0f53dbc4bc4c.
+alloc_thread_stack_node_from_cache() takes a tsk argument. This is
+useless because the helper never uses it, so drop it from the helper
+and its one caller.
 
 Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 ---
- kernel/fork.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ kernel/fork.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 67270eed6609c..00d5595d58a37 100644
+index 00d5595d58a37..2a2ff1549b272 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -796,7 +796,7 @@ void __init __weak arch_task_cache_init(void) { }
- /*
-  * set_max_threads
-  */
--static void __init set_max_threads(unsigned int max_threads_suggested)
-+static void __init set_max_threads(void)
+@@ -213,7 +213,7 @@ struct vm_stack {
+ 	struct vm_struct *stack_vm_area;
+ };
+ 
+-static struct vm_struct *alloc_thread_stack_node_from_cache(struct task_struct *tsk, int node)
++static struct vm_struct *alloc_thread_stack_node_from_cache(int node)
  {
- 	u64 threads;
- 	unsigned long nr_pages = memblock_estimated_nr_free_pages();
-@@ -811,9 +811,6 @@ static void __init set_max_threads(unsigned int max_threads_suggested)
- 		threads = div64_u64((u64) nr_pages * (u64) PAGE_SIZE,
- 				    (u64) THREAD_SIZE * 8UL);
+ 	struct vm_struct *vm_area;
+ 	unsigned int i;
+@@ -336,7 +336,7 @@ static int alloc_thread_stack_node(struct task_struct *tsk, int node)
+ 	struct vm_struct *vm_area;
+ 	void *stack;
  
--	if (threads > max_threads_suggested)
--		threads = max_threads_suggested;
--
- 	max_threads = clamp_t(u64, threads, MIN_THREADS, MAX_THREADS);
- }
- 
-@@ -857,7 +854,7 @@ void __init fork_init(void)
- 	/* do the arch specific task caches init */
- 	arch_task_cache_init();
- 
--	set_max_threads(MAX_THREADS);
-+	set_max_threads();
- 
- 	init_task.signal->rlim[RLIMIT_NPROC].rlim_cur = max_threads/2;
- 	init_task.signal->rlim[RLIMIT_NPROC].rlim_max = max_threads/2;
+-	vm_area = alloc_thread_stack_node_from_cache(tsk, node);
++	vm_area = alloc_thread_stack_node_from_cache(node);
+ 	if (vm_area) {
+ 		if (memcg_charge_kernel_stack(vm_area)) {
+ 			vfree(vm_area->addr);
 -- 
 2.53.0
 
