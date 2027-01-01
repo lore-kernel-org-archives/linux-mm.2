@@ -1,92 +1,135 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42245606A31F
-	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 10:51:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 206E5606A683
+	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 11:05:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NvwjZz35
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kq25UaCi
 Received: by kanga.kvack.org (Postfix)
-	id 51CCC6B05B0; Fri,  1 Jan 2027 05:51:24 -0500 (EST)
+	id 2F3166B05B0; Fri,  1 Jan 2027 06:05:18 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 4CD9B6B05B1; Fri,  1 Jan 2027 05:51:24 -0500 (EST)
+	id 2A1C96B05B1; Fri,  1 Jan 2027 06:05:18 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3E4396B05B2; Fri,  1 Jan 2027 05:51:24 -0500 (EST)
+	id 191206B05B2; Fri,  1 Jan 2027 06:05:18 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id C1AD26B05B0
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 05:51:23 -0500 (EST)
-Received: from smtpin30.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 3403A80D14
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 10:51:23 +0000 (UTC)
-X-FDA: 85607590446.30.F462150
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 6DB41180008
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 10:51:21 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NvwjZz35;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id E5DDB6B05B0
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 06:05:17 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id D567EC043E
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 11:05:15 +0000 (UTC)
+X-FDA: 85607625390.26.9D6F551
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	by imf09.hostedemail.com (Postfix) with ESMTP id 22D1E140010
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 11:05:13 +0000 (UTC)
+Authentication-Results: imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=kq25UaCi;
+	spf=pass (imf09.hostedemail.com: domain of ahmedsabri85@gmail.com designates 209.85.128.43 as permitted sender) smtp.mailfrom=ahmedsabri85@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798800681;
-	b=muyYteGivCpKUU9BJlHNhA+en7SC2b5R5vYa1SNiAEoSMnrmnLIlUut7Qx3TAmNpDczh/L
-	XqiAm6mFuLZxjLgtcISSuuSuAbi7rgH6/YtRi2h0R41ZhxeQ/kxmuNHHyna13/JNrbz/ZY
-	YbxINtA3j0t4LoRKgF5N4uWhQX5MAAU=
+	t=1798801514;
+	b=O7YMlZX+oEKWcfDhZbDOhl/swoauQgVfszX6lAAOb1dYhR7c94G4kOfEX9h3fLpQ/n/LFu
+	4j+38yIDb4UUxMCXmHqOweag1sGf0zRVSJRE0vWEX6jEzsqM/j1gUF9d5gLAmjEEMoL/04
+	ds5/e3rRaAOIAK9EKF4JVYkbADsIbm8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798800681;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+	s=arc-20220608; t=1798801514;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=oXMLfkhkXpsr+9Va6fDY9xFWLs67WNRYSRQNcUDCvhs=;
-	b=3zrTWjV3dod/7cFTgJjGx3IPP+/PsOsSYxyNyHaDUu3URHVHIPLrGBsOdQ062HKuLwBtGz
-	4iU4HyzxzmPFoEfVJuBYo6ZL2+KXw/J6sWGbivk4yLDjx6l42VRzYPwxkv+iOthMkimYUf
-	Main3ikxL3Ce2L++elmNXeFJCOh1IgA=
+	 content-type:content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:references:dkim-signature;
+	bh=Q5upaRT71hnlE6clwzEnQtJ7bozDkQC+zBImBf9UOs8=;
+	b=Lyz2/wGiMS5+ow2s10mtSVot/V05JvMkbOXfrFlF8lKXhsorhY1obHn6VHWd+CgW59wG/r
+	YrS6WMp03PmjHNW82uiwgoaN0Rlq6CAKMfHSYa3yUpESpCwk1S5Qbse80RS6L9bqmfWTuf
+	pRmB8n47/ImVj5TKuuLYJhshDuqy0wc=
 ARC-Authentication-Results: i=1;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=NvwjZz35;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E20D942088;
-	Fri,  1 Jan 2027 10:51:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9539E1F000CA;
-	Fri,  1 Jan 2027 10:51:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798800679;
-	bh=oXMLfkhkXpsr+9Va6fDY9xFWLs67WNRYSRQNcUDCvhs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NvwjZz35UZqJdUZJB434g+tDoF+JBLu2WQvOexkYB6PUP3h0Q0hbiBjyqP3pqwIkH
-	 lI5dJ4gWOz1wLxAcIr0t5R9aJUWAynSGY2lp+MyHMWjA5FS9Ty+mqybtnGrPlTJbSU
-	 8Bp03QrTBNunjZT+hX48ed30I+lMNYWUvs5aWEMNqdpBJUHE2enOVkVdHtCF+1T8oc
-	 KyVqnL73cn3ulKn9MrQSbnwPl7YEigvNA+qn+s37b2YcESILsULCYvUUUaFv81ogJr
-	 vnZsFFJJ8+SPCZSKRjGoLAMT4fhbLdYVWWwtFCWQT9YtanXyeQWXCu8YlJrPD/Zgkh
-	 mUo6R6XmJWBNA==
-Message-ID: <sashiko-outbox-294666@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] delayacct: support per-type delay accounting via bitmap
- sysctl
-Reply-To: sashiko-reviews@lists.linux.dev
-To: xu.xin@linux.dev, "Andrew Morton" <akpm@linux-foundation.org>, yang.yang29@zte.com.cn, bsingharora@gmail.com
-Cc: linux-mm@kvack.org
-In-Reply-To: <20261231105045.6232-1-xu.xin@linux.dev>
-References: <20261231105045.6232-1-xu.xin@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	imf09.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=kq25UaCi;
+	spf=pass (imf09.hostedemail.com: domain of ahmedsabri85@gmail.com designates 209.85.128.43 as permitted sender) smtp.mailfrom=ahmedsabri85@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so73730715e9.2
+        for <linux-mm@kvack.org>; Fri, 01 Jan 2027 03:05:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798801512; x=1799406312; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q5upaRT71hnlE6clwzEnQtJ7bozDkQC+zBImBf9UOs8=;
+        b=kq25UaCi+wmwm+ajPilhC2YiWDn2dhv1JjlujQCoqBMu2fz+eE7Qd+QoZOj4/qO/IU
+         8SdUOsIjxJYrRjPfVOf0JaG78GKQbspLS9RanC+vpvcRUxnwT/3Hm65zH8uFwHO9JlMG
+         KNQZBEb31W4mO8w6fImTMM7Y5oNjRvdSmksfz9M0xWO88+wA1al6M53keg35fr64eW9W
+         4duz/EekdzO7qysCg1eaASDOKBioFBzGIZTQy2aiLpBkves8xxVoKl6uGWtOlrFyUdQL
+         h59+ZLq3cCBFmyce9Fpj9s40pL3a+NoZAKjqHQZGv9QZ+9ohOl5fljjeQkIz5+at+Puf
+         Q44w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798801512; x=1799406312;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q5upaRT71hnlE6clwzEnQtJ7bozDkQC+zBImBf9UOs8=;
+        b=mUsmcenjkpNcrV6AI/hXrjdEy9hq9Qor9KxwbMLY7gE7bLi/8hNkYeaRFkYBfpfg8m
+         iyB6aj2B4FbjvIbCFKJRPfgR3hQhbGm05Zt1c1bYYvvErrZSlf3aeDF/Oi3MVrTcHl6T
+         hllhbVaAzhBLfbhz9Dy+BLjeaFq4ZNAa1fYN2XiBk0zL4ScOjw+cEP0UHWPiaxeRAu0S
+         DEEiMhYI8dmOFA8reAF70894jn+HjDlX/mTJ5nvze+E+70VXj2mAucxh6iU5rJ+Mcje6
+         b1Wr6ze+ZL99Im9isxkNA8jyhEi/CoJZcbDSzYQkxw2gUTpBINirJrPYsGgNCoSNVDjM
+         v/RQ==
+X-Forwarded-Encrypted: i=1; AL+hErGQxwsItxEaiEJTAic6UYPkClf49ttsFtJIJfoqvj0l120woTTLmk4HPVi55i49ttOkZSjmhxHKVA==@kvack.org
+X-Gm-Message-State: AB4q+uEd6X7cDL84rvPn7eVlPuYe3jBv8A2AhTaWr6+1z3gnUQtHh2B6
+	5AoLc9RITBPyp3Gz8tZHCOKwFWoKXGDT8HAZ7+cTsvh2AgAtyttFvAcq
+X-Gm-Gg: AZFdTZfgqGcyg6soGcdlNoi3Y/qsVMAtxfqaVFW20r4R0xp0/LKeFnBgupkUdT8D9F3
+	QUvMFB8I720NYIiAV0R8hEzmV3XjAusGgnL5FvtbQwfjvb7oN2VahVQAZaZ/503Qnb2n4OEi2Ds
+	lI6i+eB5+NAUnhcs3yv4T3OZ6mFCmRzBQDPb+qc+V3zG4Mn11OnnUHWeWDiH7jfHUResvg3wuth
+	fU1/4DTh2p6K0TotabOHL6J5nPSUZQVZFmTGZFgSHp3B7XDTr6tYmGihMUkOmDO5SGTU5Yud5wI
+	OfizNel5bAmcL8z4YD23USbeX/58ZqV6h961UwHRRD4w2eDLhkmZtsSSWmMLmU+IMeWNksDz60R
+	rap2SsbRi5EOp0TFheif+Gfp7mOtlECH55nIFN+Dz/rE/2Hmk4ULnI1Jgx6nlxKKnarNvNZD2r3
+	5sLcjFmo+/1gZidPwns11ACFCnPDwFKlQ/LmExBIsZ9FI6Jr+MHikW285WyurWg1OqzzeeW02Qq
+	HAVRN//NoThXhKD1yyYEPVFkzw8vcRhsRecWptwwAEXGovUWRVVjUJSoj28AP0p5jJsQ6X8+eFQ
+	GaSK1+dCE/cE3gw7eVyY4c4p5jsa1HRPg8dGUhKZXFq4Fzv8T7f6ve7ZfVfDBkdobrJ4KYESSIA
+	0xVma/cEo4pKBpNZoT4OJBnWqiqKyD7wUjRxt2qcfCvV1owKz60icazeOf9XUOKh6qKu7IUD1I2
+	JMBoSDrtXrA5ti3iXm2SNE805EkwAYjfo=
+X-Received: by 2002:a05:600d:650f:20b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bdcf891513mr310939865e9.7.1798801512231;
+        Fri, 01 Jan 2027 03:05:12 -0800 (PST)
+Received: from expensify-bounty-vm.epromvcn.oraclevcn.com ([130.61.113.139])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm1196072695e9.3.2027.01.01.03.05.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 03:05:12 -0800 (PST)
+From: Ahmed Mohamed Sabri <ahmedsabri85@gmail.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Kees Cook <kees@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Daniel Micay <danielmicay@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hardening@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] arm64: let stack randomization follow vm.mmap_rnd_bits
+Date: Fri,  1 Jan 2027 11:05:11 +0000
+Message-ID: <20270101110511.2901389-1-ahmedsabri85@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 10:51:19 +0000
-X-Rspamd-Server: rspam02
+Content-Transfer-Encoding: 8bit
 X-Rspam-User:
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Stat-Signature: a6snws5rytocadwphdzezrpssuukc1tm
-X-Rspamd-Queue-Id: 6DB41180008
-X-HE-Tag: 1798800681-806702
-X-HE-Meta: U2FsdGVkX1/y6izg9uTsrUUTjzAmuSKzULKONiNEJuJBSDa494l+X1soTWs/asnWpzptFlSHP0gggkB3xwQOwrYEvKNClv/t20Bld99uJYh0qQUh8QiP2IU8cLzkTiC2KCeJOsV9jPwVRzabdVff0C1/Vz7j1h+DCWXfjA+L3BOZxTpBE6dgCqd/btvU749VjovBgDU9N/DYp9M2Goz2AZwwTlNFmo3S6Davp1HEZd9N+o8iCnSYALlovefbge/KoAto8boCQfaXrw070aduVnl90/voOio/hH2neF1vJipON9qwa3paBetDpsPXg8Sobe0fbHyA4RdWONm+LGwXPAt/j8BGxVnqLgJzo1YFNfySPhY4NHHv+xUIFSjB5xP2rw6LDqXpsZq+Od1l5SH0pgd9ZvFm7OxaKmCXaodsotYpvREl/Qx5pQ8xVPa2uLEhF8HmZNZV6+EUV/r7l+I7SMFqUWZn47j/Uywq+zNoiNUh2r24iqlVF9tYDyBSWfbaZ+fOPLXRDc5CZjeqZhkCFr3GJvdcw7OS5c9mK6rVEfcqkZHODZJWpCeKd8kJf5fnM1GPymJa5bpAyDi5SVcFLuvIaPXtUMYpWqBE/mNcgSYS9FESWe2YHySeomOXS0CfvcLDEtQJkGlHChBbHtCt3d1gUK/gcctSjT4FlVCIl8noFzhI2RN/WrgNF84ERi3x9CJZXW6wc6GVRFsC0lRaOqtIxrkPRoBr9lYXW12Qt7uF/afIJECs0rfW/EwBbrPZh9sXUyDf2xVFXYk3H90/iaCzCbb7cJ0APjGQ+pO4Pg7tKAoLmGqTPGrtyF3drn2s6kn10dfZRhW47Sd/WVDngiE44BVT2F3M+RL9Aa+jaFo2iYTQTnhKSP1Yex5sx7AqfUYwo4YsGQj60W/pHKXAUXs8Q1lyutgdTqD82E9v+CN0FaA2ToK0Us9rjO896j7eUkCOuWjgLYZtO9co90o
- kX3qH2dS
- 4Khi7HH7BZjx6ZNfvKQiVd3DlPBoXu04ThNFjzh+aNmffT2UUGcVjhYxtuqYuZTq9Q0KxxE/2xme7YPYOCydhD2VhUrrahTQNek1zTnnVFtEyGSHGPAAjvT9etIhz5Sd7Glrocq7CgAQNzWtCfv+rOdkQp6se7BU43Sfk2UgQ2glclScMzfVWL9A6nSPdLTCqeHll9aMm7UE8UVFlrixj/kGUq20Lo0YaodPZN3pzucXd5/pqDtrdCvc6UTwQBPtmy2VvhBXv2k2u02R3NDlf9eougk1chi4ziCCImqrBUSKx3cxewwBxWidmA6FnMX0TLZmSTsHxfuBdvFVqnctqnH9MAY2lU/kKfZqH1LQ1yiEcxNxcCqxU35uInd1K1AZIeyXoYs7WF0ZkvcFqeLo9RIOk4zYVudwcuvcZgMWmq7iGe0K503L+tI7bt2v5XSovH47a67nBTPP41vyEoxf1t65YPqejwADfx/YH5QddB55ZqrTj7IYj4jy3/hjf5w6Q9V75TuFqHurIx4/Rmxas8UkeIqTHRxG2PNtOL6xG0039etwGdfd+HRfFhGw0zPtUsVL0jAOWslj7gpfBB67HoXvJaF1yprcJjcfeKLOy05a6/p+75VrcQebeoiPunxzFj5Ze8fUQnGmDEco/RhwBpvIzf6Ys7pQsxU7uAqHi3UjGz9JBPPEuKSgb6rkIgW5lVfdRfrCD4FNlqOvQcSkj5Q5TYQU7nT6WsOeynZJzItBcyBRVeXVW+SfuqMx871ZvageIHik2Ed3mH775FzDXPAclDJ/zsl/K2kQl1dyhRFMKL/eqUbBx/lh3NA==
+X-Rspamd-Server: rspam06
+X-Rspamd-Queue-Id: 22D1E140010
+X-Stat-Signature: mjstqyzb15qp8q3unte7p4pih9pqgiz9
+X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798801513-68176
+X-HE-Meta: U2FsdGVkX1/8YIALHSwdGs01caNSgpjflupjOmJGXLk7FLSKWA6ZBwAuq799D/n0TJmHXhsiHX9aWp7+CycSPq98DTqJCFRDiGRt6IOFcSwD+2ontShrf91pGV5RhIywy1pqxqjrf/VeEztP/fxFfc0HF4bG8ywwnUTQL3zApimrO7yza5hAafB8E5jc1V4Fbw6HDqaQFE/w4SIymT4J+gfm/1VL17WJn4sWKsq23qgxwFNtBUZrPBG10NAHDF6fPj0mO4bny23GplX0Mo+FySE1RK0gFG3eM6diFk5Di+6d8xNlkpUS6Zjh77QQ49riCkn/dmUm2bqnZh2vBetMUUFtySlf76iiEGNFyefVY4NOFCzo5ucUr5Ej7gEohtFQvO7mESUJm5rUhRd5BisE9+GvtXwXlCqW5q2a317oZJIQmELYFHcihGVVUrso5ar61AZ1uY3XSCt/gu9OR0I513UhjYew6fwQzNqN6Wha+M5l851yFLmhNkgTRtgVwHyqtOagUQACLFxhN5nWWva7GJsJ7ryBcfrFZmAgNb6qnw4kWJmea058DVeV2mrm7lewW3IgigN9MeLgFcmsHfp8rX7NFfdzfh21lgUn70TVxc2L5fgeR1fC8seHkZNBLpSTgm0es0wl/hErcjGetasyZyteiYc7qpFJspBgxFOuSG9lrxr9A2sI2D4ag4Z6GhSZgJBBnBOoVVZcOF94VNDisnZ6cZookmoRtJcgJoxE32AEHvlfKrClDwAnd0Uf4ZQs6nHwNmI+L2v327dmI03jhqvIX5p7hGcrOiHfNuOKGvbdI94zWPWzVZzAMD1gy/MCqUpwcfSpyJ7ux6luQCXhhqwKsWSDyKCr+g574hQdEn4pM8AZuV9dabVkxxFyaCucwLC3E7QYHYnZbmjRhRVSv+XxLkzYO70THmZJmrnzXDByl1YobWJOq5HP41gVY29lEIy3dvuVhxxRGbfnsYI
+ b5ihyC4f
+ 09ZR+a0C6RlBNm3B6pYIBzelHeTlbd6MRqAul7RVxBt2irJU09HrjuOby3CeIng/GCmxDkzS75LVKZyjeS8FKhlqVNUGK836LpdCH2N8L9oXOhDksOeRBGfnqALKSxm9y2gyeguOtSfzX2He0jq+NErWaXeIeupOvWsXjr2Wy4WcNejxgkpoVtsIkfFkDRNlFKCeVqSFiWtpFad/wZTV97fSwFrnPsEW0SKrR7EfxTtOi2jl9PgJ9HygtnzZRzD8DozU1MXC54WBdjs2q48z/HpzaItXzKY+z/1wwdIOXNqO+jmwMryRqFocE29DnmUVtVUozBq7/YS6sGNh6Kah07Ef/hRqT4DJRlDFZDJkHylcyHlf8Jz2W+2z5MRlPm8f1gqbYiR4OQOaOAbagib6xUvKCA9gW7/jOIaUjthH39obXS7/d5BdHQbvLmblIX3FrgfbU9Du9SWQug/+ozR3hs9s8HVwZvv9+JoKR3KlEhQNRWJbY9T5LB+vKzOSBF5sahaOmhRIYFC+UVwyznziNXbzWMoGP93AVDBbw6AkB/a1hPDTdFImKOF8vZD3bgZYGS5MUGGr4ynHfKhZuIuz62lF16mjrbGSYL6MzQ+oY8QxVX8rES+Eh1DaDy/dcleujSkgptUqiJPu8bima0zcMUXXlIHsQsLE3mqMz7pUgJ8LLQFraeBL89xxZ1Y6XPRmvXbQu2xe5gAsBWJPjHvbnhJwZm4GLNzid/3eI8bUMo4pn9+Oq5qHG496yOcLE8l4bXXQMVNvB5txn0LE=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,268 +138,124 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] delayacct: task_delayacct readback returns 254 instead of 1,
-  breaking UAPI
-- [Medium] delayacct: delayacct_init() exposes uninitialized spinlock to
-  hardirqs
-- [Medium] delayacct: enabling keys mid-interval corrupts
-  delayacct_end() with uptime
-- [Medium] delayacct: toggling thrashing key reads uninit stack and
-  leaks in_thrashing
-- [Low] delayacct: docs, commit message, and DELAYACCT_MAX misstate
-  valid range
-- [Low] delayacct: unlocked plain reads of delayacct_enabled_mask race
-  with updates
-- [Low] delayacct: unbatched static_branch updates in set_delayacct()
-  amplify IPIs
---
+The top of the user stack is randomized by a fixed 18 bits of 4K pages
+(1GB), while the mmap base and the PIE load address follow
+vm.mmap_rnd_bits. With 48-bit and 52-bit VA that is 28 bits of 4K pages by
+default since commit ac9de62b1902 ("arm64: raise default
+ARCH_MMAP_RND_BITS for 48-bit and 52-bit VA"), so the stack has 1024 times
+fewer possible positions than the mappings around it, and raising the
+sysctl does not help.
 
-commit d96177450d11c1303dd76d0adeaf75b4d585be90
-Author: Xu Xin (vivo) <xu.xin@linux.dev>
+Use mmap_rnd_bits for native tasks. Its minimum is 18, 16 or 14 bits for
+4K, 16K and 64K pages, the same as the fixed mask, so no configuration
+loses entropy.
 
-delayacct: support per-type delay accounting via bitmap sysctl
+mmap_base() reserves the whole stack range. At the maximum value the stack
+and mmap would each take one eighth of the address space, and mmap_base()
+could fall below the highest PIE load address and leave brk() no room.
+Stay two bits below the maximum to keep mmap_base() above PIE. One bit
+would also do, but leaves only 1.3GB between them with 36-bit VA; two
+leave 3.3GB. The one exception is 16K pages with 52-bit VA, where the two
+ranges already overlap at the maximum today. The defaults are not affected
+by this limit.
 
-This commit extends /proc/sys/kernel/task_delayacct from a boolean toggle
-to an 8-bit bitmap, replacing the single delayacct_key static branch with
-seven per-type static keys so individual delay types can be enabled
-independently.
+The cost is address space: mmap_base() is about 1TB lower at 28 bits and
+8TB lower at the maximum, out of 256TB. With 39-bit VA it is at most 16GB
+out of 512GB. Compat tasks keep the fixed 8MB, because their address
+space is small.
 
-> diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/=
-admin-guide/sysctl/kernel.rst
-> index 608055d7ccc4b..cae158c5f0aa1 100644
-> --- a/Documentation/admin-guide/sysctl/kernel.rst
-> +++ b/Documentation/admin-guide/sysctl/kernel.rst
-> @@ -1263,9 +1263,28 @@ task_delayacct
->  =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Daniel Micay wrote a similar change for linux-hardened in 2017, linked in
+the issue below. It has no limit at the maximum and also covers compat
+tasks.
 
-[ ... ]
+Tested with 4K pages under QEMU, by reading the [stack] line of
+/proc/self/maps in 250 (48-bit VA) and 120 (39-bit VA) new processes per
+setting. Random stack bits:
 
-> +Valid values are 0 to 255 (0xff). Writing 1 retains the original behavior
-> +of enabling all delay types; reading back returns the expanded mask (0xf=
-e).
-> +Bit 0 cannot be combined with other bits, so values such as 3 or 255 are
-> +rejected with ``-EINVAL``. Enabling this feature incurs a small amount
+                            before   after
+  48-bit VA, 18 bits        18       18
+  48-bit VA, 28 (default)   18       28
+  48-bit VA, 33 (maximum)   18       31
+  39-bit VA, 18 (default)   18       18
+  39-bit VA, 24 (maximum)   18       22
 
-[Severity: Low]
-Does the documented valid range contradict the actual validation?  This
-says valid values are 0 to 255 (and the commit message says bits 1-7 have
-valid combinations 0..254), while the next sentence notes that odd values
-like 3 or 255 are rejected with -EINVAL.
+32-bit programs keep 11 bits, and no stack randomization is done with
+randomize_va_space=0. A program that uses brk, large mmaps, a deep stack
+and threads still works, also when built with AddressSanitizer or
+ThreadSanitizer on 48-bit VA at the default. ThreadSanitizer from GCC 13
+fails at 33 bits with and without this patch. Other page sizes were only
+compiled.
 
-Only 0, 1, and even values 2 through 254 are accepted.  In
-kernel/delayacct.c, delayacct_max is also set to DELAYACCT_MAX (255) even
-though sysctl_delayacct() always rejects 255; using DELAYACCT_MASK_ALL
-(254) would match the real upper bound.
+An AI assistant (Claude) wrote the patch, this text and the tests, working
+from the KSPP issue.
 
-> diff --git a/include/linux/delayacct.h b/include/linux/delayacct.h
-> index ecb06f16d22c5..b864dce1987a5 100644
-> --- a/include/linux/delayacct.h
-> +++ b/include/linux/delayacct.h
+Suggested-by: Daniel Micay <danielmicay@gmail.com>
+Link: https://github.com/KSPP/linux/issues/279
+Signed-off-by: Ahmed Mohamed Sabri <ahmedsabri85@gmail.com>
+---
+Not addressed: mmap_base() and randomize_stack_top() each read the
+sysctl. If root raises it during an exec, the stack of that one program
+can end up below the gap that mmap_base() reserved for it.
+arch_mmap_rnd() reads the sysctl the same way.
 
-[ ... ]
+KSPP #279 also asks for x86_64. This patch is arm64 only.
 
-> @@ -171,7 +177,7 @@ static inline void delayacct_freepages_end(void)
-> =20
->  static inline void delayacct_thrashing_start(bool *in_thrashing)
->  {
-> -	if (!static_branch_unlikely(&delayacct_key))
-> +	if (!static_branch_unlikely(&delayacct_thrashing_key))
->  		return;
-> =20
->  	if (current->delays)
-> @@ -180,7 +186,7 @@ static inline void delayacct_thrashing_start(bool *in=
-_thrashing)
-> =20
->  static inline void delayacct_thrashing_end(bool *in_thrashing)
->  {
-> -	if (!static_branch_unlikely(&delayacct_key))
-> +	if (!static_branch_unlikely(&delayacct_thrashing_key))
->  		return;
-> =20
->  	if (current->delays)
+ Documentation/admin-guide/sysctl/vm.rst |  3 +++
+ arch/arm64/include/asm/elf.h            | 13 ++++++++++---
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
-[Severity: Medium]
-Can toggling delayacct_thrashing_key while a task is waiting on a folio
-read an uninitialized stack variable or leak current->in_thrashing?
+diff --git a/Documentation/admin-guide/sysctl/vm.rst b/Documentation/admin-guide/sysctl/vm.rst
+index 18dd0ac9e..a2dc844c6 100644
+--- a/Documentation/admin-guide/sysctl/vm.rst
++++ b/Documentation/admin-guide/sysctl/vm.rst
+@@ -610,6 +610,9 @@ resulting from mmap allocations on architectures which support
+ tuning address space randomization.  This value will be bounded
+ by the architecture's minimum and maximum supported values.
+ 
++On arm64, this value also selects the number of bits used to randomize
++the stack of native tasks, up to two bits below the maximum.
++
+ This value can be changed after boot using the
+ /proc/sys/vm/mmap_rnd_bits tunable
+ 
+diff --git a/arch/arm64/include/asm/elf.h b/arch/arm64/include/asm/elf.h
+index 5a0bd3d38..fe78c38ed 100644
+--- a/arch/arm64/include/asm/elf.h
++++ b/arch/arm64/include/asm/elf.h
+@@ -131,6 +131,7 @@
+ #include <linux/bug.h>
+ #include <linux/errno.h>
+ #include <linux/fs.h>
++#include <linux/minmax.h>
+ #include <linux/types.h>
+ #include <asm/processor.h> /* for signal_minsigstksz, used by ARCH_DLINFO */
+ 
+@@ -178,13 +179,19 @@ struct linux_binprm;
+ extern int arch_setup_additional_pages(struct linux_binprm *bprm,
+ 				       int uses_interp);
+ 
+-/* 1GB of VA */
++/*
++ * Native tasks follow vm.mmap_rnd_bits, whose minimum gives 1GB of VA. Stay two
++ * bits below its maximum, so that mmap_base() remains above the highest PIE
++ * load address (except at the maximum with 16K pages and 52-bit VA).
++ */
++#define STACK_RND_BITS			min(mmap_rnd_bits, mmap_rnd_bits_max - 2)
++
+ #ifdef CONFIG_COMPAT
+ #define STACK_RND_MASK			(test_thread_flag(TIF_32BIT) ? \
+ 						0x7ff >> (PAGE_SHIFT - 12) : \
+-						0x3ffff >> (PAGE_SHIFT - 12))
++						(1UL << STACK_RND_BITS) - 1)
+ #else
+-#define STACK_RND_MASK			(0x3ffff >> (PAGE_SHIFT - 12))
++#define STACK_RND_MASK			((1UL << STACK_RND_BITS) - 1)
+ #endif
+ 
+ #define COMPAT_ELF_PLATFORM		("v8l")
 
-folio_wait_bit_common_timeout() in mm/filemap.c declares an uninitialized
-bool in_thrashing on the stack, calls delayacct_thrashing_start(), sleeps,
-and then calls delayacct_thrashing_end().
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+-- 
+2.43.0
 
-When another delay type is already active so current->delays is allocated,
-enabling DELAYACCT_THRASHING mid-wait lets __delayacct_thrashing_end()
-branch on the uninitialized *in_thrashing, triggering a KMSAN splat and
-bogus accounting if the byte is zero.
-
-Conversely, disabling DELAYACCT_THRASHING mid-wait skips clearing
-current->in_thrashing =3D 0.  Because __delayacct_thrashing_start() exits
-early when current->in_thrashing is set and fork does not reset it,
-thrashing accounting stays disabled forever for that task and its children.
-
-> diff --git a/kernel/delayacct.c b/kernel/delayacct.c
-> index ea1424524654c..90b61ac74ab68 100644
-> --- a/kernel/delayacct.c
-> +++ b/kernel/delayacct.c
-
-[ ... ]
-
-> @@ -29,24 +49,80 @@ do { \
->  	d->type##_count +=3D tsk->delays->type##_count; \
->  } while (0)
-
-[ ... ]
-
-> +static void set_delayacct(unsigned int state)
->  {
-> -	if (enabled) {
-> -		static_branch_enable(&delayacct_key);
-> -		delayacct_on =3D 1;
-> -	} else {
-> -		delayacct_on =3D 0;
-> -		static_branch_disable(&delayacct_key);
-> +	unsigned int new_mask, diff;
-> +	int i;
-> +
-> +	if (state & DELAYACCT_ALL)
-> +		new_mask =3D DELAYACCT_MASK_ALL;
-> +	else
-> +		new_mask =3D state & DELAYACCT_MASK_ALL;
-
-[Severity: High]
-Does expanding DELAYACCT_ALL (1) into DELAYACCT_MASK_ALL (254) break the
-existing 0/1 readback ABI of /proc/sys/kernel/task_delayacct?
-
-Previously, booting with the delayacct command-line option or writing 1
-to /proc/sys/kernel/task_delayacct caused subsequent reads to return 1.
-With delayacct_enabled_mask storing 254, sysctl_delayacct() now returns
-254 instead, contradicting the commit message's claim that existing 0/1
-semantics are unchanged.
-
-This breaks existing scripts and configuration managers that check whether
-task_delayacct equals 1, and any future delay bit would change the readback
-value again.  Preserving 1 on readback when legacy 1 was set (as
-kernel.sysrq does) or using a separate mask sysctl would avoid the break.
-
-[ ... ]
-
-> +	diff =3D new_mask ^ delayacct_enabled_mask;
-> +	if (new_mask)
-> +		delayacct_enabled_mask =3D new_mask;
-
-[Severity: Medium]
-Can enabling a delay type bit while tasks are mid-operation corrupt delay
-accounting with deltas equal to full system uptime?
-
-When any bit is enabled, delayacct_tsk_init() allocates a zeroed
-task_delay_info for new tasks (and publishing delayacct_enabled_mask
-before enabling the keys also exposes this on a 0 to non-zero transition).
-If a new bit is added while a task is already in an operation such as
-iowait or reclaim, *_start() was skipped and *_start remains 0:
-
-CPU0                              CPU1
-delayacct_freepages_start()
-  /* key off, start stays 0 */
-                                  set_delayacct(0x0a)
-                                    static_branch_enable(...)
-delayacct_freepages_end()
-  delayacct_end()
-    ns =3D local_clock() - 0        <-- adds full uptime
-
-Because delayacct_end() neither skips *start =3D=3D 0 nor resets *start to 0
-after accounting, the unmatched *_end() adds the entire CPU uptime (or a
-stale interval from an earlier enabled period) to *_delay, *_delay_max,
-*_delay_min, and *_count.
-
-Checking *start !=3D 0 and clearing *start =3D 0 in delayacct_end() (and
-enabling keys before publishing a 0 to non-zero mask) would prevent this.
-
-> +	/* Only flip the static keys whose bit actually changed. */
-> +	for (i =3D 0; i < ARRAY_SIZE(delayacct_keys); i++) {
-> +		unsigned int bit =3D delayacct_keys[i].bit;
-> +
-> +		if (!(diff & bit))
-> +			continue;
-> +
-> +		if (new_mask & bit)
-> +			static_branch_enable(delayacct_keys[i].key);
-> +		else
-> +			static_branch_disable(delayacct_keys[i].key);
->  	}
-
-[Severity: Low]
-Can this loop batch the static key updates with
-scoped_guard(static_key_batch)?
-
-Toggling multiple bits (including legacy 0 to 1 or 1 to 0 transitions)
-currently runs up to seven separate text-patching and broadcast-IPI
-synchronization cycles instead of one.  Wrapping the loop in
-scoped_guard(static_key_batch), as ddebug_apply_class_bitmap() does,
-coalesces them into a single arch_jump_label_transform_apply() cycle.
-
-[ ... ]
-
-> @@ -54,15 +130,18 @@ __setup("delayacct", delayacct_setup_enable);
->  void delayacct_init(void)
->  {
->  	delayacct_cache =3D KMEM_CACHE(task_delay_info, SLAB_PANIC|SLAB_ACCOUNT=
-);
-> +	if (delayacct_boot_enable)
-> +		set_delayacct(DELAYACCT_ALL);
->  	delayacct_tsk_init(&init_task);
-> -	set_delayacct(delayacct_on);
->  }
-
-[Severity: Medium]
-Can enabling delayacct_irq_key before delayacct_tsk_init(&init_task) expose
-an uninitialized raw_spinlock_t to hardirqs during boot?
-
-start_kernel() enables irqtime accounting and calls local_irq_enable()
-before delayacct_init() runs.  Inside __delayacct_tsk_init(&init_task),
-tsk->delays is assigned before raw_spin_lock_init(&tsk->delays->lock):
-
-delayacct_init()
-  set_delayacct(DELAYACCT_ALL)        /* enables delayacct_irq_key */
-  delayacct_tsk_init(&init_task)
-    init_task.delays =3D kmem_cache_zalloc(...)
-    <hardirq>
-      sched_tick() -> update_rq_clock_task()
-        delayacct_irq(rq->curr, ...)
-          raw_spin_lock_irqsave(&task->delays->lock, ...)
-                                      <-- uninitialized spinlock
-    raw_spin_lock_init(&init_task.delays->lock)
-
-A timer interrupt in that window triggers a bad-magic bug under
-CONFIG_DEBUG_SPINLOCK, a lockdep error under CONFIG_PROVE_LOCKING, or a
-deadlock where an unlocked spinlock is non-zero.  Initializing a local
-pointer before storing tsk->delays (or enabling the keys last) avoids this.
-
->  #ifdef CONFIG_SYSCTL
-> +static const int delayacct_max =3D DELAYACCT_MAX;
-> +
->  static int sysctl_delayacct(const struct ctl_table *table, int write, vo=
-id *buffer,
->  		     size_t *lenp, loff_t *ppos)
->  {
-> -	int state =3D delayacct_on;
-> +	int state =3D delayacct_enabled_mask;
-
-[Severity: Low]
-Can unlocked plain loads of delayacct_enabled_mask here and in
-delayacct_tsk_init() race with the plain stores in set_delayacct()?
-
-While set_delayacct() holds delayacct_sysctl_mutex, fork() calls
-delayacct_tsk_init() and sysctl_delayacct() reads delayacct_enabled_mask
-without the mutex or READ_ONCE()/WRITE_ONCE(), triggering KCSAN data-race
-reports.
-
-In addition, reading delayacct_enabled_mask outside delayacct_sysctl_mutex
-lets concurrent sysctl readers observe the new mask before set_delayacct()
-has finished flipping the static keys.  Using READ_ONCE()/WRITE_ONCE() for
-delayacct_tsk_init() and locking delayacct_sysctl_mutex on read fixes both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231105045.6232=
--1-xu.xin@linux.dev?part=3D1
 
