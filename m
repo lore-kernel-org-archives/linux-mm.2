@@ -1,108 +1,90 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0624606A683
-	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 18:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5FB2606A31F
+	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 19:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Gn+5FDHJ
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hw8lat8T
 Received: by kanga.kvack.org (Postfix)
-	id 0325A6B05B2; Fri,  1 Jan 2027 13:01:50 -0500 (EST)
+	id 780216B00EF; Fri,  1 Jan 2027 14:27:31 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id F25526B05B3; Fri,  1 Jan 2027 13:01:49 -0500 (EST)
+	id 72FF76B05B1; Fri,  1 Jan 2027 14:27:31 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id E14006B05B4; Fri,  1 Jan 2027 13:01:49 -0500 (EST)
+	id 646C76B05B2; Fri,  1 Jan 2027 14:27:31 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
 Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id B775F6B05B2
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 13:01:49 -0500 (EST)
-Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id B9F3FA8065
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 18:01:44 +0000 (UTC)
-X-FDA: 85608674928.13.4E5385B
-Received: from out-41.mta1.migadu.com (out-41.mta1.migadu.com [95.215.58.41])
-	by imf19.hostedemail.com (Postfix) with ESMTP id BB18C1A0012
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 18:01:42 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Gn+5FDHJ;
-	spf=pass (imf19.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.41 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	by kanga.kvack.org (Postfix) with ESMTP id 403E76B00EF
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 14:27:31 -0500 (EST)
+Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id A95708052A
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 19:27:30 +0000 (UTC)
+X-FDA: 85608891060.11.2A8B2B2
+Received: from out-111.mta1.migadu.com (out-111.mta1.migadu.com [95.215.58.111])
+	by imf17.hostedemail.com (Postfix) with ESMTP id 8129440003
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 19:27:28 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hw8lat8T;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf17.hostedemail.com: domain of aveline.noir@linux.dev designates 95.215.58.111 as permitted sender) smtp.mailfrom=aveline.noir@linux.dev
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798826503;
-	b=cj8FcnCoeaOAt3oHjIwMwdpfx+xIPNTNI3WYpuRQn/kl5DyAkXqle5DOQ7+CDo/vEj+MJf
-	uv3NIhbxBUhEMesv/lonaiUPN2AUocIUXlKMEDsDHLNRoI8fDz8dmghpL6jmdKr23WQM5r
-	SnIu1qzzB6CqhpNuskbNXTGAlgcU+Dw=
+	t=1798831649;
+	b=ndFiRjx3y7d19Sp3k/xfS7rYOBOy4c4wqzv6PfLvUOkCoF1FZHx20uVkCSErYPYA75IaZK
+	DGkmU35FsZOTrzmOFhR1YdVaf5GA0I7dhsoagkNZDS6+4hGZXEuT35X+T5x8CCqIPHJK55
+	5Ju7/ed+WwYhC0uXneaG04p8r0vDp3M=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798826503;
+	s=arc-20220608; t=1798831649;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=V286j627QRBomiKYKZsT96j2YLyoffC5DofhElggQlE=;
-	b=XvX3fIoo9xisrghVW55xzF6/vmgfU79X2osGSinxwPe5hPrzmF7ILUsWrdeEDG/sOfGO43
-	LjKpppuOIEDwFnDvMURvvB1Z3I1AcIb/BuRhCetRykBrAnaH1EYYuTZe4LZQ16notJkpAn
-	6X+ZTztW7ixeL4c5LUhtwpug5BMaV88=
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=IKZF1u7X8xYpsnYIdth3znZao8z/+/VLhVqsiWAHHjI=;
+	b=W4G+ZXZecfMIB7kHzO8gyTB5Q975LsbQj9KQIG3bi4W+oKPYli8AX7z1wJCcBaOKn7H9n+
+	1MQKjYoacSDmeYse3iBOW/WKUHKE2zr/o0uXJW86EVHBezJp+3XhlpDPTgBYymuVFWKPL8
+	H/xTLZZqohH3tqzFUep56ZvBlxItTOg=
 ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=linux.dev header.s=key1 header.b=Gn+5FDHJ;
-	spf=pass (imf19.hostedemail.com: domain of bradley.morgan@linux.dev designates 95.215.58.41 as permitted sender) smtp.mailfrom=bradley.morgan@linux.dev;
-	dmarc=pass (policy=none) header.from=linux.dev
+	imf17.hostedemail.com;
+	dkim=pass header.d=linux.dev header.s=key1 header.b=hw8lat8T;
+	dmarc=pass (policy=none) header.from=linux.dev;
+	spf=pass (imf17.hostedemail.com: domain of aveline.noir@linux.dev designates 95.215.58.111 as permitted sender) smtp.mailfrom=aveline.noir@linux.dev
 X-Envelope-To: linux-mm@kvack.org
-DKIM-Signature: a=rsa-sha256; bh=9Y8ikfGfZ5GooscWSxk4lju2H8QzQszTP8Vn2XvhK9Y=;
+DKIM-Signature: a=rsa-sha256; bh=9cuoOZk362Tuj6HpOJWF2SszwfqqYYtUewh3qWoC7TU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798826501; v=1; x=1799431301;
- b=Gn+5FDHJm70jxha5VjtmMAfCpRftWPLw3igOjgQVZqutIxnaAy/4+fU+d01Su6CqTozCX66K
- vZycO+SM8bNSZBa3xHQWIs8GdMMlhnCRhUDbdFKAQ90SC1Um2XeIW3xnkcorMh0Laa+pY7WqWdT
- xMT6TBTeVodjelbyk9p9UxV0=
+ t=1798831646; v=1; x=1799436446;
+ b=hw8lat8Te3Cfx6V6IIPgpC96JHk7OzvFGV162rFvYA7QSCLbPYL0bsjtoPxT2mfmv5+m360p
+ 7JJ6wEtzZ2k9yCtS0C3xLjzmrqdeHoz7iUzt8109LpcS5Bj/G3DFjr1C/XCaelRYFLFHjs5sCVM
+ d8UBew242RJ892FfVIvcIQAA=
 X-Envelope-To: linux-mm@kvack.org
-Received: by mta11.migadu.com with ESMTPS id ee22d644487e7084;
-	Fri, 01 Jan 2027 18:01:41 +0000
-X-Mizu-Trace-ID: ee22d644487e7084
+Received: by smtp.migadu.com with ESMTPS id 7437897cb498a0e3;
+	Fri, 01 Jan 2027 19:27:26 +0000
+X-Mizu-Trace-ID: 7437897cb498a0e3
 X-Migadu-Flow: FLOW_OUT
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Kees Cook <kees@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Mateusz Guzik <mjguzik@gmail.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Bradley Morgan <bradley.morgan@linux.dev>
-Subject: [PATCH 2/2] fork: drop unused tsk from alloc_thread_stack_node_from_cache()
-Date: Fri,  1 Jan 2027 18:01:32 +0000
-Message-ID: <20270101180132.2483710-2-bradley.morgan@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101180132.2483710-1-bradley.morgan@linux.dev>
-References: <20270101180132.2483710-1-bradley.morgan@linux.dev>
+From: Aveline Noir <aveline.noir@linux.dev>
+Date: Sat, 02 Jan 2027 06:26:45 +1100
+Subject: [PATCH] mm/damon/ops-common: score pgidle_set hits as cold
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Stat-Signature: dnf9r8t6by4jcp5ba7ong9c1eknj8sew
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20270102-mm-damon-pgidle-set-score-v1-1-f4fdd2ef3bf3@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WMywrCMBBFf6XM2sE0IK3+irjIY9KOmKRkqgil/
+ 26iS5fncs/ZQKgwCVy6DQq9WDinCv2hAzebNBGyrwxa6UH1SmOM6E3MCZeJ/YNQaEVxuRBaOwY
+ aw5mGU4DqL4UCv7/t6+3H8rR3cmsLtoc1UrVikpvbFOPxL90usO8fSRZqxagAAAA=
+X-Change-ID: 20270102-mm-damon-pgidle-set-score-bb8fe8f9e75f
+To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+X-Mailer: b4 0.15.2
+X-Rspamd-Queue-Id: 8129440003
+X-Stat-Signature: w17e74z4owgjcneniurrydbhqen38776
 X-Rspam-User:
-X-Rspamd-Queue-Id: BB18C1A0012
-X-Rspamd-Server: rspam09
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798826502-633258
-X-HE-Meta: U2FsdGVkX19fCPC/mY2+AofT4rbOzFfV3D4XeINYJhCG1SGxjCm7oAIubOp1P5pfSKYvPzF0IK7KJH1tae1G7vSjVpzhEh3cI7jEk8OONkvuLfxzxwlxN1KM3FeSviVSUOX/NVQzYbqGgYCHysAatzajqrJF27Vfmbc/ql2v6MZDvXi9OexMbOP6+wQ85gV1zsR2n6diItCBwan90ZzVPUz5n9raf1FbzVDcf2MV8/Nn9czocRfUbhsCDUDWqmjmXP8G26pPQnJDRHBms+LMTQzFoCiBYty1rehudvjM7h12N8Idatz+uGN2VjB9sUCUDpI9h0k38ZK9ImnCgm+bfWvLXTwZp1rQJYIJQW4dPlbHxwneI1xXLANK/hY295/5Dma5r1Z9JM/Sh2PB5azUOl1ozRJHUR0GDWtGjeIh1xBHzRPIhXe273Z6wAvHJPK8NWxMOhnbpw+/eXVPb1kA0YdtOh6+tP8EKOkSiot4TsV+I/nA08F+a5gx34IHd7E9JWS/wATCpT99UNrJvzlucu6Q37h/Fozmuu9hplrwKnIB32XcRhF5sTgND+w69YEI7tepF4d4hfXZPGHHbZShZifLKdHm9DH6Hg40AYfNT9guBur5AD6EmO4zOkosZOkx8vv+RRNDHsbC8Qz7t898kgKrrOifdXKav66hRuOcGb3vB4DE8PEJBOiNOHZVcQ7faSsNFijeGcfEyn7ztUWGsNd+u7kaHR4vEFrI9Y6i4t9zAEiE1s7J7cJQweORWTJ5ldR3mAPNTTtRhdJiHaeYIZOIWZmJ0NrmDM+5RY9Xm9TLvVxLBp4R88+ofdqJGzC4BnHz1RpKeQCjfmusNlba3d08slsL/uK8v/5zdO464zHc8xX7hTFWIpj5cjURTGsa7ololRVTaVEkguTTrzhH1bvWwMF6cojj32vwyd/1m581AQiLZSSp9XD8nzlTx/HCZ6wSNHELJkn8iZHe8qM
- 0NZ5VkOf
- WYOEgzNfSKfQN+mNt3eq7R6LtF+F5pk55W5qQEKMZjgD5UjXGYjSpUZboV1SHZlaULLYzSjQ2dzBfCTt/0w+KmpavUJwOR1T+VFS1goCzH3MRGwN57EmtXdmLP6cKLBx91zhdcP5cycjJ/ce4oQtYUH/oyXpc0mkCCiKUXW6EM0d429g+6ZI63ksDQa6N/tAm8ANbzM17sFSaTWYs908+EMunUkhvTIigAeYRh07OT5fp4m0PihaNEcQyNkug6nv6jTF/LR/FRa/1g7gXLtwrGsxv6CuiD+6CynNbXDlPOSW19Wk8hHJlvwDgvBmgXiDjmAiw/ysnRwmFARbQOmA8QERsvzLpiarGFo58IDCLMpLo0NHI7HE7+70qPSal8LwkOnGDP6hjD2kA/ttnym0C1VoUDvp2lkFAda7eVRDN0zw1lEIOZc/bcRxIniyhC3C4zCNLCS7I4V/5h1TM1/fr0VzknYREGueaUTyEOyWRl0zHvUQ=
+X-Rspamd-Server: rspam08
+X-HE-Tag: 1798831648-190282
+X-HE-Meta: U2FsdGVkX19gERk4Q2Ds+2/VONDoTet+Cs4pzk8xL32EkW+ipUhnTONvX7yt+MgiqKAFGTqy9n6jGFC5zE9ETcvoMB4JED04mthTi3EiG6Z/xIglQhHGKGgG6ESoe2R3FhjPaxHvg6mBQ5OhimDbWoy+6tXfqBDqvt4lMQ6QadA3v/2YqCikpHn2cWTCRKhOTUPCyyamM1q7Ew3SC1hDJ+ypArzvJPblp212tBshMcRh3RGVKNGJCn2QoyO2L9ti9k4No6WCBrIKiLAVI7lUw5ZhrkEi4kJ9pklXRmzyLS80T560zVrl0auanGn5PKEsyTMt3TyQZO56DDBDQrOFKxEkb6lo8ef6PXOTukZwq+jbB5dnEXM5wQ7P8zBF3QAnn/fyzo1+3w/DWhckL5gZFewGdwf2uivSBKTuDZIicVCT5invlBC+JY05ekkfH3rFVRPAdMuHhAAy+Gfrd7yTx8sC+YMer/bGvodSQcPeWJSX8MpwoCd34zzjtAO6EIYmBxoRdZCDImBpGnQ23R0rySJ85XAFeFEEsdoJ72LYIZJMSjsdwSrEY9VOSnhF2psUIPK0S1klDKs8uh/wye7l1m0c/9F1YrgtycscInYKhmycXrFgBAvQtEfvAxPzMWYZtE/vRpcvS+zfYL7riVRZtbqZfttReLiThnEgptk11W3tE2h3c8gFNNqEat/iKTmLYdbWSlqIG6GyRP9h9zUX+IorPTolzIUV5VhR6sDoCSlOXOWNJoijyojAeLJ0RbIrpHKzhnbfzrxyiYgcTUgUezGY2xOlMb6K3CtHTAOfq0W8/pULsLZsZUBdBtfRXQ7nvUlXSTUOC7VtS6ZKf3vJ3NwoRiO87GFnS9JZ4JLfvxEdJvts43vbeTZLBe2RLjZObWHvNPkqCpwfRwmxFl4k0HLS/U+nwrKq+OV29ASeQqrW7igVXM1V93kqNALYPfuEL0IRyTWvRT8nyzWTWD9
+ EgX1iZAT
+ LL2zJR/Sdr3JEVXoTfnI7hyFK8zVrvxaBdGWIFTjJ1GjDFZKDmJA2mAlrz+t+hKJxZ92qSkLIm0EIfKvQnDz3twNtwMnRTgzaWnk6+4lRaKzp51dKWwpMCr5ViS8rvClMDszEP3WGKVEywOZGAqzM1/KszwvN2cHD4T4FsT+NFCl2/d53XJCg1YqMXsQvBnHXBtWWOQOXPR2jdKZEH76XlI+ovqTwWCTfB5CHJLGufe9NWfeoABU7DKnwqtfS1hfh2C3JuwHoho+cLLU/EdtAnr/rnlJZTwMaczy/wyPf157793TzjP/9UoULljM2vsy+CFWcg5NCKEF3hGdGpQVP1f+aSIoTDiZ6Ad4ug8FjdwmfqzOROohz2FOdy5LtWlKvH6EBqwN/u3yIOd8bD0yJEdQj5pib67gdNFf6Ugnl151XrPwPUcF/Qgyj/uQQKBAPthIkoaC5HYKt0mgAoNkjf/7XHVQVSDyOLaEUVw/oKfCv0xbtpu+rr3QI+A==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -111,38 +93,80 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-alloc_thread_stack_node_from_cache() takes a tsk argument. This is
-useless because the helper never uses it, so drop it from the helper
-and its one caller.
+DAMOS quota prioritization is inverted when a weighted pgidle_set probe
+is used. In the worst case, pageout and migrate_cold reclaim or demote
+memory in use while leaving idle memory in place, slowing down running
+workloads.
 
-Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+This is because damon_freq_subscore() counts probe hits as accesses, but
+a pgidle_set hit means that the memory was idle. Count the samples that
+did not hit for such probes instead.
+
+Free memory never hits the probe, so migrate_hot can now spend its quota
+on it.
+
+Fixes: 24b47acc6320 ("mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()")
+Signed-off-by: Aveline Noir <aveline.noir@linux.dev>
 ---
- kernel/fork.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In a two-node KVM guest, migrate_cold now moves idle memory that it left
+in place before. The same test on bare metal was noisier, but points the
+same way.
+---
+ mm/damon/ops-common.c | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 00d5595d58a37..2a2ff1549b272 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -213,7 +213,7 @@ struct vm_stack {
- 	struct vm_struct *stack_vm_area;
- };
+diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
+index adbdba6dc6da..6875f2f0bab2 100644
+--- a/mm/damon/ops-common.c
++++ b/mm/damon/ops-common.c
+@@ -165,18 +165,38 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struct *mm,
+ #define DAMON_MAX_SUBSCORE	(100)
+ #define DAMON_MAX_AGE_IN_LOG	(32)
  
--static struct vm_struct *alloc_thread_stack_node_from_cache(struct task_struct *tsk, int node)
-+static struct vm_struct *alloc_thread_stack_node_from_cache(int node)
++/* Return whether hits of the given probe mean the memory is idle. */
++static bool damon_probe_finds_idle(struct damon_probe *p)
++{
++	struct damon_filter *f;
++
++	damon_for_each_filter(f, p) {
++		if (f->type == DAMON_FILTER_TYPE_PGIDLE_SET)
++			return f->matching == f->allow;
++	}
++	return false;
++}
++
+ static int damon_freq_subscore(struct damon_ctx *c,
+ 		struct damon_region *r)
  {
- 	struct vm_struct *vm_area;
- 	unsigned int i;
-@@ -336,7 +336,7 @@ static int alloc_thread_stack_node(struct task_struct *tsk, int node)
- 	struct vm_struct *vm_area;
- 	void *stack;
+-	unsigned int num, denom, samples_per_aggr;
++	unsigned int num, denom, samples_per_aggr, hits;
+ 	struct damon_probe *p;
++	int i = 0;
  
--	vm_area = alloc_thread_stack_node_from_cache(tsk, node);
-+	vm_area = alloc_thread_stack_node_from_cache(node);
- 	if (vm_area) {
- 		if (memcg_charge_kernel_stack(vm_area)) {
- 			vfree(vm_area->addr);
+ 	samples_per_aggr = damon_nr_samples_per_aggr(&c->attrs);
+ 	if (damon_has_probe_weights(c)) {
+-		num = damon_probe_hits_wsum(r, false, true, c);
++		num = 0;
+ 		denom = 0;
+-		damon_for_each_probe(p, c)
++		damon_for_each_probe(p, c) {
++			hits = damon_probe_hits_mvsum(i++, r, c);
++			/* More idle hits mean colder, but this is for hotness */
++			if (damon_probe_finds_idle(p))
++				hits = samples_per_aggr -
++					min(hits, samples_per_aggr);
++			num += hits * p->weight;
+ 			denom += samples_per_aggr * p->weight;
++		}
+ 	} else {
+ 		num = damon_nr_accesses_mvsum(r, c);
+ 		denom = samples_per_aggr;
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20270102-mm-damon-pgidle-set-score-bb8fe8f9e75f
+
 -- 
-2.53.0
+Aveline Noir <aveline.noir@linux.dev>
 
 
