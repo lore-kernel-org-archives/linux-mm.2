@@ -1,92 +1,144 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F25B606A31F
-	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 19:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE928606A31F
+	for <linux-mm@archiver.kernel.org>; Fri,  1 Jan 2027 20:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JsIk+ONw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UQ+vh1zC
 Received: by kanga.kvack.org (Postfix)
-	id E7AD96B00EF; Fri,  1 Jan 2027 14:40:01 -0500 (EST)
+	id D331D6B00EF; Fri,  1 Jan 2027 15:25:39 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id E2BBF6B05B1; Fri,  1 Jan 2027 14:40:01 -0500 (EST)
+	id CE2E86B05B1; Fri,  1 Jan 2027 15:25:39 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id D1A316B05B2; Fri,  1 Jan 2027 14:40:01 -0500 (EST)
+	id BD3F06B05B2; Fri,  1 Jan 2027 15:25:39 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id A64396B00EF
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 14:40:01 -0500 (EST)
-Received: from smtpin04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 22DA71A050C
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 19:40:01 +0000 (UTC)
-X-FDA: 85608922602.04.AA9D3DA
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf19.hostedemail.com (Postfix) with ESMTP id 70EDB1A000A
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 19:39:59 +0000 (UTC)
-Authentication-Results: imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JsIk+ONw;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798832399;
-	b=W/7A7gUWJEh7aClAnZGApVH7kr61GvaYDu0YV2dMCjMAkRztaX6hcDP+Cn1E4UoZ++eQ5u
-	hAE2kNtPxJQIBcNgcsvXotoSjjPFoIx+esltr9wfkWbgRAIv3aqOS1hFHP6K0HgWbvHNbd
-	HHaeriuh9ntAXrTdmP41pmoT8SjUtyg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798832399;
-	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 8CD456B00EF
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 15:25:39 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id BD056140326
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 20:25:38 +0000 (UTC)
+X-FDA: 85609037556.09.4D88DFB
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
+	by imf05.hostedemail.com (Postfix) with ESMTP id D079A10000E
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 20:25:36 +0000 (UTC)
+Authentication-Results: imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=UQ+vh1zC;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf05.hostedemail.com: domain of meakash7902@gmail.com designates 209.85.210.49 as permitted sender) smtp.mailfrom=meakash7902@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798835136;
+	b=nrNBOm065UjT2JHW9R2pbCpVC6Lwhr5vaFCk+FvXrTyxEkwd0w27uuli4WyK7JcCe6mn7h
+	9YEwVSruB0ssXnhAmSksmSd2x3e2VhaD3DNrT1h+Z+3oafrlm9sbUZTsUj3sbPqxtGOlaZ
+	3lK9mk7yx1d00z7TupEtIIaodrVWAow=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798835136;
+	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
+	 content-type:content-type:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=SY+I460wjyoCGIxtmO1e4swQnESrAkuWDHMbzFpBoAo=;
-	b=6NN+B+ics7FDuTvVowcB3tHLi0qDAEnNA9G4Gzf+8eX6qX8+IEjaxU2VdqEca2y/aHzjrm
-	xmmmPEgQ+D19Lcs2QbslOQ/LJfrj5OKiobCG2836UhAI3lFPXDwF9/zFsUb3SkPNThe3xL
-	dVl8Yl3ayZReuOpEdDCV0wMgyafIRrA=
-ARC-Authentication-Results: i=1;
-	imf19.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=JsIk+ONw;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf19.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B8B9460DA5;
-	Fri,  1 Jan 2027 19:39:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39FD61F000C4;
-	Fri,  1 Jan 2027 19:39:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798832398;
-	bh=SY+I460wjyoCGIxtmO1e4swQnESrAkuWDHMbzFpBoAo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JsIk+ONwN096pk6aAnxaBv2ChWmzSrT6dSFRFJ9VLgomTbaYHeVPioPw+JjfXAchN
-	 p5IHoK2ycacZwtsrvRFlTQLfpNh4bYyfXzfydb5sUg4t89WG/Fe8sxsUuMOnxXpKzw
-	 hd/ovFvyojAO9gFzCW8IEr4qf9sLB/RlTdGh4c2JsbPCzT9ElkZRJpCJodhy3VedIO
-	 JEZgzVe33KZnchK+Mp4H+UJFypAbhVvOEjRokWonl0qspuvVMdQgxTCbLuFGvuw6Ii
-	 FRYQmnW3TzbqbHSXiPKb/9AQbNhDi6sxA3yUM1FTb2mzeGNvD+klCG0O4QS1ocvPi+
-	 8NHNAjSUxSzSw==
-Message-ID: <sashiko-outbox-294980@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mm/damon/ops-common: score pgidle_set hits as cold
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aveline Noir" <aveline.noir@linux.dev>, "SJ Park" <sj@kernel.org>, "Andrew
- Morton" <akpm@linux-foundation.org>
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20270102-mm-damon-pgidle-set-score-v1-1-f4fdd2ef3bf3@linux.dev>
-References: <20270102-mm-damon-pgidle-set-score-v1-1-f4fdd2ef3bf3@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	bh=Wvlv7xdl/ZIy0GiZmd0kNJ1RKorr0Gl/zI3uNIXlaRg=;
+	b=Jm0WJq++0mfI01otjI5qv6L8Huevt+yga2Bnw/UkB54S7/+7aY0/U64OtRQdCniFbnrnx4
+	PM6+zzk4zj4u2lu38XhNgX457pGSgHK4q6qlX9c02OL54oMyQuXLKJa1Q2IgXaaK0+xVmu
+	mRfnOv0RNdam9C8Js+kKPDGAowWxfuQ=
+ARC-Authentication-Results: i=2;
+	imf05.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=UQ+vh1zC;
+	arc=pass ("google.com:s=arc-20260327:i=1");
+	spf=pass (imf05.hostedemail.com: domain of meakash7902@gmail.com designates 209.85.210.49 as permitted sender) smtp.mailfrom=meakash7902@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8688eee9e57so788467a34.3
+        for <linux-mm@kvack.org>; Fri, 01 Jan 2027 12:25:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798835136; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cJB7eYnZgcVbdysx+EmNlyf3dCOWWoHV9ixfBm5F0qzIneG/aluOh1MpRJM7Fd0HcB
+         dqoyYBmCJxOIJjnBkTMvb77dg/Dw0os2zONdlwY9nB9PgtY6mfha2UmwrQREPTs0kKAS
+         adfXWAasplK0MYgkg+EvxkKbgpu8lso4b3LVeJuZDhFI6rJ8tsVxeYJv7keo7WaQ8NG/
+         1dGIwZsuSNfMYBVYSEGDnvHn1oDFpgzN5Y2bilL8k88bdQgxTWLTgtUOI9Hexfoc/QHn
+         aAvl35p6KJ2T2yBLvsUsCnTuQEqxgJefm0qMv/wrf78Mk5IsHq6BGK/D7+3/RSbZkxKX
+         1T5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Wvlv7xdl/ZIy0GiZmd0kNJ1RKorr0Gl/zI3uNIXlaRg=;
+        fh=YPfJQK7wqkP0ZpBsUDHcgR3mfQikQ7ZNnsY1LLB1NvQ=;
+        b=PS1RNEZCb/PyQ4eoIZYYJZey8/GjR+A4H/N/FJHlKjTKkDnLIpKLjPXYmiQcoHiYpc
+         Q9lfSGWyxCFgxvYKAh6d8t61lJMvATHU51hXFau4/sTEkNihcIcCfLtCUt91svbgF60C
+         j6NQxKtKyocgcOKCDk1KhdXJGdPGc69aousKMx0/ZF8J2SYWGtkq6sW1lpY/X5LVXHFv
+         /Am1AywTvLUNtPZGDhu8ciT2guoDwhWyy1VNLdkS/rXbwftfFJLIBCtVpvyP0yBgTssi
+         WZKQdQ1UOBKFgJf60PO5O7+6YyRuHFmtLZzx/4MiktQ9XMkhyTa3J8wKAMsBI23o2v6M
+         uYSA==;
+        darn=kvack.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798835136; x=1799439936; darn=kvack.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wvlv7xdl/ZIy0GiZmd0kNJ1RKorr0Gl/zI3uNIXlaRg=;
+        b=UQ+vh1zCdgOyhA1QcvtuAabjmGgceGwnc8n32fea+CxHZoK6eoEdJYTzz0I2rhSxAU
+         hw4hOv4pPvT0R2kHEcFTSthjWOnsbL3RoypVrQzus4uwkWxG0ZqEVF6GObsPFGPeYI3j
+         ec6NgxvUbtzzXZLA9iaQMaNSinys04cMRNtL40BgV2F31nFaZPpLW0hlzwU5jOhcIKfh
+         +USdbD3WFPnLmmX5z6Ds7u9vkLL1fXlnW5UaA9jATHrL67hps5637ko3RlX+DWMI0ABZ
+         bfjjDO70ieW0Z2kA8PIJs8lHbgrzWDXWhIZch/a8JiHhYij5ApId2noiQvMG3VM80HU6
+         NBAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798835136; x=1799439936;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Wvlv7xdl/ZIy0GiZmd0kNJ1RKorr0Gl/zI3uNIXlaRg=;
+        b=10ZtndBYR+dAJyUntBxDMb4q3dixPNQZFjcpFu7pD9kkx1oM2kr0km08en2EKnf5Dx
+         9EzxHrD1atY/69MPS6qqCnnrvvkZAgnXJ09wAdvnqgahp3IdB9v4ifONrizlvrY3GNiF
+         GDTnOdNCZyHBdg5y+QmXOqqXKLhx7lE6LB0w002DX5XqGq8+JSMNlVh/xQjmbM1k7qp3
+         vz1AJpUn2Z4OAdaqWnVFa6uB70DCcI0B+63XGjsialPtsRsUU8O+248iJKq6Kbd+7c5v
+         zSziaAe7zHNSYJGl+vlWGeYOgGYP+3v+WdrGhVe1izjeQOT9sdu1SxMoW+x7nBpv5xga
+         FnMg==
+X-Forwarded-Encrypted: i=1; AL+hErFTm2yK9u8cEFEejFIQUq82X2FwHqnF0oCG2ZOP6gcfAR/Hgp7sg6SLkmI7XseCTS/dQcjFMAjefQ==@kvack.org
+X-Gm-Message-State: AB4q+uGXhovmFoO0mh3jLalXwMM1+QLtaATVi6iSqK0B3K8V/NqECUu/
+	EtyN4p8dX5bqXXO/E+Z95ywiPf6E/qvCH5zOv05mW17EXP9OCVTl8dAlWb4MRcZFcjRsSIyURe4
+	LBhRgqDSVMwR5U7iazxt/1zkuG0C4HF98lOsgvnQCJgKSduX29jG5WEV9tyYetJ79nHSAtBM=
+X-Gm-Gg: AZFdTZfVYrmws1nECI7EwKmvYSmJ3g7SOGv77+HTXIclPjaaKgmimBgBJopJnDsei6b
+	IRTMnFjRbmHYCV8906gZK4tJ55eqoauTl42IhLBPJrrH4x4smuvVpBuNe5LGY/QkG87dCmelSgn
+	AUjy4qc07aCwFI7ImrRRWGy/PZpUfwAC1qSN8rdvhlgfSX04+fcwODPI3qyE2B/WZ3CGmcN6qdJ
+	hORyit0tsX0Ftgw97RUirKnnMugz17i6V6FkKL7mUzZlJFEaC6yOpuU0uw8FkXnwkZridHVYJNW
+	kQvaOqF0UAZe/YDqd6e5RcgcU22BLVF6NhkY4LApqnq5hKFJnq9qdAZGqaxKJpKQ+L91DCYk7Ql
+	JB4m+TAEDA2MIHYU3fiSHU6SqXPUQaHL1aIBOA7InIe/ipCNHDVDI+PHdCQ1PfNUWnmpe3FBHm8
+	2nr1v5b/QiCTc14bhiLdt7AVg1KLNJQ7z4ErdXCsCIt0GeWj1yNkbvsWAvBvwmhI4B64rQmylCN
+	M3wzvKMu7ndbRzebVrgxFlL6Si6yukOsG5dFl+Cw1y8rtIPCZbf0ErmGhL4/KKbUbKZUQEgkBxr
+	Ljug59acbb3PRnSk
+X-Received: by 2002:a05:6830:2b0e:b0:866:770f:734e with SMTP id
+ 46e09a7af769-8668403912fmr32776466a34.18.1798835135779; Fri, 01 Jan 2027
+ 12:25:35 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 19:39:57 +0000
-X-Rspamd-Server: rspam11
+References: <CAH7bVTvP_-zAk8EqFXmMV5yvgETeoknBL1PQHktLaxvws3yCOQ@mail.gmail.com>
+ <DNCMEDJNMXCD.WDPN1I2297KJ@gmail.com>
+In-Reply-To: <DNCMEDJNMXCD.WDPN1I2297KJ@gmail.com>
+From: Akash Kumar <meakash7902@gmail.com>
+Date: Sat, 2 Jan 2027 01:55:24 +0530
+X-Gm-Features: Aa3M54oth1bgihTycnXi4KuhVruDPgwgYbXFBjWgx3Bv3N7ooJ1kDCZ-M_vSv0o
+Message-ID: <CAH7bVTtnZYaHrvR7_dgiWL=ni950By8EA0SRpx-W5LH9Wd+F2w@mail.gmail.com>
+Subject: Re: [Lsf-pc] [LSF/MM/BPF TOPIC] Intake rules for tool-found bug reports
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: lsf-pc@lists.linux-foundation.org, bpf@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
+	Lsf-pc <lsf-pc-bounces@lists.linux-foundation.org>
+Content-Type: multipart/alternative; boundary="0000000000004718a8066407f18f"
+X-Stat-Signature: kx98cu6bfuxeti8dbykzphisia5dppam
 X-Rspam-User:
-X-Stat-Signature: 8io7f5adxbfgig8itrambbpfntsd7kuf
-X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Queue-Id: 70EDB1A000A
-X-HE-Tag: 1798832399-814279
-X-HE-Meta: U2FsdGVkX18lByxlsLmhNpvPOAz+ZP70dWtp207PbcMbd5N7/Hf5nHac7wJMzZt3P1uFx2WAMB/3FDfkmJYmU3fI3ZaX1XwSAnyOggs3dlNHRS99vDxxeZDvuy+eF9fgbwg6gUwpneNflXECt5OJPc+XMpSXlmRhpIRFNv+nlfDXgK60olLeUkE6eVoNyGSkIqFXetAvvpp+VSH6k0stRFkoMnIrT81ZoJ+QhqAZFC4OZo42TybbmTxS3dSgmpzwxmmX0pLJCj/5MZNUA79pNl4GdGr00n+uyPXGooOvKQJMn2Epp0aPgecSJRv5p0jn55RgyYL9xyFNx5HOZF6+cr7QboL1UjBWzHDzn8RFH+5mz+bvOhIeCXeqFbyvDfOz1SKtI1bDbu+m/63ed92zIanqLBKpCbjTSSIUFmbqgIIgt3Fn9Von7Li1YtCybqv3mfVP93hTH4bTNip2LNr0RpgbsoZEwFEUZ7yM/B+BsTQgCfGzytuzrIuSwLzsBwq69Z0uhnlBtx21pBgdXKGde7ytH+ITK/FA50JXuNadUSM2W85a5NrEZfsBNIzpwaqJ8vEhrAuEqDTSUWoWRZEgaN58VIT500UQ/8t6gTwRYxMhX2YzFQSE3KnFAICKQudCDwqjONcUA/B8NoB8hNn64hZKQl+9HoS7rreW2ZYi6h038mXKtEFC/9KhnSZTXlN5KmZAvVZjpSpgm8Jfrg7/Ce6GuPB0J06JdSlekI4IytDHgKn13gid+tqB4yA+s/Oy9nzH6sJ/q0auguSWN8Js2OAHD4ZbVnFSYgnP/gkw/pOD2QMRPM9YMbxcPK3ss4556FNdOYL3ODz4TEjDngxxZyGjugNeVfQhhJZPSicjkPCe3Sk7pRjvpm3toNRv0eAwLBJlloCjJpc1LBQN/s13Fa9QGZ8BGwa23C+D1JYrP6tQcrFKAgcFWqKDffTnO3BUDVvI8jHc1CbZMzn4T15
- Rny552ui
- 2z2WYmPYPDwteLkK3IhVZDntiWKQ3ZlJLvGQQ8BEP2YITanR97bQiraAB8psCkGouYc15ThOq8ARVGQuSVmkb+WgjqM57iE8WM/+wWcxpKnuTHjdfx+zV1uCL3MwbKMGQ85ucC45SF4MPaj6jJ+z3DHoks5MxktafgAYZU+6jUsy7uaZ70PFiZ42+IWNiAYv2ONf47dXJN2/XV+XfvcWL2Opn+Npz0DdQGT/MnHIDdV2A7WhkJZnv60IQLQrgVJX67roPC6zGjfCo+06wYmS0sqHx3UGK1hmUe+vxt4p2P3rn0JQGKeoPRf+201w9zPWDO8jzwwAgoLBEgZE/b0lDCpoMnxEUFgyTKTbd1/Xa51Vcmbi4I5u6d6chmGgOSG4zJFnqtqu2R/5ONbwwNt+0uegD7nQtCBID7XADf22w2zC127om1sppwNRC/EUjz/ruJrBYQuHYc9G2Ak0rLNzIQKlUD2LIDeaxj5YyxQ0vcerxTpOuJmJtw8KUbswsIbczYXgifo3sx1whfRoTbonnKv2qDAUNCjmDnToGvMFhA7nAgjh5HIpXmVK9njPa/jDSoUwQWEFAfYTO7Cc5byEFyIWGDOk07WHpdxUlnhQbEuvYO7+3GPUtiMFblhnAK1TbB1Ch/kY9G+jSFdzDYCUqhkgEmog2jh/AScZCAGRvmmzVTXhe9ZcbTjeN6bbfSZ+Sc8t8LIHk5dBlM+q/zkx0Go+NDzVd431/FwAQQvMboYRKeN1EVlyODj+qI+N4ZX7W5ojDZK54FOt7HCTAemcoRI33LcxhL4y1tVn0bswGUz/X6snHYY5KibQns6TWNY7mHognqK3KEBp/FQPr1Dig7D8ef/sZbYgSzE8z
+X-Spam-Status: No, score=0.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: D079A10000E
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798835136-388153
+X-HE-Meta: U2FsdGVkX1/EV0pp33YolhztOUlitb/6cblgy4nCBa+IjxRKDDnXNJkrjXetnhzIjVoxSj/GfapXg260hGVKajkEunHicBS2L314elhRkWEH+CZlVGYhKSXzZ+QOQzrT7qa/f31BnemUfcX+AFZlZDzoW4MBlWkE2pFX8U7kPMF6anUHy7CdXwXwZMwvbcgq6jjq1DwIhrsQqMVytUGO4vHz84Fxa6pyCoowWjlTcmDGn5O2KHPIvCQJP872+facck3d5ZRL1kAVjiHNkGVJD84hE3nstoxfmtnVDnotykDej+bhrS0LRvoGYLuzEsYNi/XXj3Jy55wDaXIWYCiEdPUO++SeCzi2hOxLhusXyogF5qORQZERJFgxrNLlL9J6VOAqOvP/4Th/Kh4b+RMp88Yb+rasQNtRDb4lkjFBGLdek/qBiCELpL8rC+buEgb1ysOX6wpODZ0cO6qM4xD4M2MXfZC7XH+FHhzlK6tFpTeJeCR2SesXtUpkyay3jjX2j2wJbxJ+2AoDOT4Ot1HzPVitGPBCDpJO3ediFMAg20/IkljUwTnKys+LOzVZkZdX9AmIAgW3w+tjyYJSSJh5E+esplIJLVQ/S5VBmVfke6KQ2X7pMakpt8y/O5cjXDCZGts6gFaqjDiTa8LM/v9OQpAJ9msop4690HhSO1NnSLhSHjpzBuseHyZoHUFFzCRBgqOd8kf9aOgxrg67JqhOY65PvtFh/kncmCRKTWo+DNzxPTJ3VnKip9VdVe1uxdPJMT9VjOKEmBnHV/loLpmT+fANLQWVHhXI+IYRt8TX1GzMrfad4ejE+Va3CoShiAz9BN6kowMv/gJMm/X1bQYLTyCmpEXiO5jpF2+lHiS30E5EiDxjFy6G6S28MOZhhQLWSq/DVnXQSdJtdGtAvHasOnlwarF5trsmU2WLvZAeqDmtoflHdBkmYZs3MD6ykJXF/Vz+ZpFGkfN1awN1pGq
+ u2Uk/9Bp
+ ye1mHHaMlyJV6GcsiK7HyStT5v3PFT5YX3W1tEz/EnYR13FGFPVkYAI8z1sVbpvB+jzXtBFZBL6DFfdVCsDIWm9ULKkExAwC9eeQxak5eNFgTeTzXxT6Bi9TJciIY+OHcZNqxlc817ewM9tY1VSl3ygVCD927Xy3jisZiRU2+5a2dx+C8WH1dxuRguOXXXaHudCrXU4xHh2oXRZYhTiiyADQgziQKd5Eqzd4RDDfoUBE/agNiUBp34EF7+XXdk2KSUmVV/QH2wOvluVBvCEvv/l8VezEY3rLr//Enx6pOzcleD53J6UlVwSPmyRSSiADTDWP3gTll+3stsvjsbukqNVtEw8YSE7NnYy/nDZ4+kfSxxliBoMA9cjfGzjzOTVZpw+XUEDuad2w0nQziF6J9GY0E+UyYC7nZ+45UBqn2VfJmrmTwabC3kziMd2PKgJps8XBG3T00bAGqhlQ4+RG6leTwiy2Jwc7LXy2jZPEgPujfGb7RHYHdqqiBqBJ/faDCTcUgui3+hscQzPIrscIQ4jI1Ijat9iv79vaZNkY79cHi7Hn3koxUtpIbtndXZp2rZlQn5lxG/uWnvpKgoNZaAdtR8vn3Xtj/CrcS/OYZh/SZHPTiVwcUgtQ1GXcjEU33uest/NipACPFW6stiM8GHsbo+dfcgW1kXmJsCpyHLDiye+K6iOtCWhUGGW4lX+ULGCEglazeqJTVlKfIz9wuPDyR7JafLPjL8EBg0Qmjowcxh5VVk3yJcNgYmjJchMIeyCD4AEX/i0/HJnGgHzJCNB1UTFQF5r19o/CNlUJDgbs/b70CpCSOKn6Q8OyCXA1/w0tzhqJYkdbC+Uw+w+KdaE+6GheiE6/otiDjCYkIqExoQwey19sGPCNoI4Hw8VP5FVNb3KzB3iJ0+YCXneH4nEKOEOW/EAk4hxmJAwF/antMAJg0R9yaiu2fUUo4vFhR15fzqkkMX0tDhPEaa2la7WnEGTgm
+ PfCvjN0P
+ jTttdG1fvwfcyT3Uidn0Uw==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -95,127 +147,33 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm/damon: damon_probe_finds_idle() misses pgidle_unset and
-  multi-filters
-- [Medium] mm/damon: damon_probe_finds_idle() misclassifies multi-filter
-  probes
-- [Medium] mm/damon: pgidle_set inversion desyncs hot score age flip and
-  age reset
---
+--0000000000004718a8066407f18f
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-commit 940cbc27e9dc8ba9461ed61f33062c80dcc4e4d5
-Author: Aveline Noir <aveline.noir@linux.dev>
+=F0=9F=98=82
 
-mm/damon/ops-common: score pgidle_set hits as cold
+Akash Kumar reacted via Gmail
+<https://www.google.com/gmail/about/?utm_source=3Dgmail-in-product&utm_medi=
+um=3Det&utm_campaign=3Demojireactionemail#app>
 
-This commit adds damon_probe_finds_idle() and updates damon_freq_subscore()
-to invert weighted probe hits for probes with a pgidle_set filter so idle
-hits are scored as cold rather than hot.
+--0000000000004718a8066407f18f
+Content-Type: text/vnd.google.email-reaction+json; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-> index adbdba6dc6da0..6875f2f0bab23 100644
-> --- a/mm/damon/ops-common.c
-> +++ b/mm/damon/ops-common.c
-> @@ -165,18 +165,38 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_stru=
-ct *mm,
->  #define DAMON_MAX_SUBSCORE	(100)
->  #define DAMON_MAX_AGE_IN_LOG	(32)
-> =20
-> +/* Return whether hits of the given probe mean the memory is idle. */
-> +static bool damon_probe_finds_idle(struct damon_probe *p)
-> +{
-> +	struct damon_filter *f;
-> +
-> +	damon_for_each_filter(f, p) {
-> +		if (f->type =3D=3D DAMON_FILTER_TYPE_PGIDLE_SET)
-> +			return f->matching =3D=3D f->allow;
-> +	}
-> +	return false;
-> +}
+{
+  "emoji": "=F0=9F=98=82",
+  "version": 1
+}
+--0000000000004718a8066407f18f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-[Severity: Medium]
-Should damon_probe_finds_idle() also handle DAMON_FILTER_TYPE_PGIDLE_UNSET
-and DAMON_FILTER_TYPE_ACTIVE probes with matching !=3D allow?
+<div><p style=3D"font-size:50px;margin-top:0;margin-bottom:0">=F0=9F=98=82<=
+/p><p style=3D"margin-top:10px;margin-bottom:0">Akash Kumar reacted via <a =
+href=3D"https://www.google.com/gmail/about/?utm_source=3Dgmail-in-product&a=
+mp;utm_medium=3Det&amp;utm_campaign=3Demojireactionemail#app">Gmail</a></p>=
+</div>
 
-In damon_pa_filter_match() and damon_va_filter_match(),
-DAMON_FILTER_TYPE_PGIDLE_UNSET matches young folios, so matching !=3D allow
-passes idle folios and rejects young ones.  DAMON_FILTER_TYPE_ACTIVE with
-matching !=3D allow likewise passes inactive folios in damon_ops_filter_mat=
-ch().
-
-Because damon_probe_finds_idle() only inspects DAMON_FILTER_TYPE_PGIDLE_SET,
-weighted probes built with those filters are not inverted in
-damon_freq_subscore(), leaving DAMOS quota prioritization inverted.
-
-> +
->  static int damon_freq_subscore(struct damon_ctx *c,
->  		struct damon_region *r)
->  {
-> -	unsigned int num, denom, samples_per_aggr;
-> +	unsigned int num, denom, samples_per_aggr, hits;
->  	struct damon_probe *p;
-> +	int i =3D 0;
-> =20
->  	samples_per_aggr =3D damon_nr_samples_per_aggr(&c->attrs);
->  	if (damon_has_probe_weights(c)) {
-> -		num =3D damon_probe_hits_wsum(r, false, true, c);
-> +		num =3D 0;
->  		denom =3D 0;
-> -		damon_for_each_probe(p, c)
-> +		damon_for_each_probe(p, c) {
-> +			hits =3D damon_probe_hits_mvsum(i++, r, c);
-> +			/* More idle hits mean colder, but this is for hotness */
-> +			if (damon_probe_finds_idle(p))
-> +				hits =3D samples_per_aggr -
-> +					min(hits, samples_per_aggr);
-
-[Severity: Medium]
-Can unconditionally inverting hits mis-score multi-filter probes that combi=
-ne
-DAMON_FILTER_TYPE_PGIDLE_SET with other filters?
-
-damon_pa_filter_pass() and damon_va_filter_pass() evaluate p->filters in or=
-der
-with first-match short-circuiting, while damon_probe_finds_idle() returns on
-the first DAMON_FILTER_TYPE_PGIDLE_SET entry and ignores surrounding filter=
-s.
-
-For a probe scoped to idle anonymous pages (filter 0 rejects non-anon; filt=
-er
-1 allows pgidle_set), cold file-backed pages fail filter 0 with hits =3D=3D=
- 0 and
-get inverted to samples_per_aggr, scoring them as maximally hot.
-
-An earlier allow=3Dtrue filter has the opposite problem: active pages that
-short-circuit and pass the probe get inverted into cold scores.
-
-[Severity: Medium]
-Does inverting pgidle_set hits only in damon_freq_subscore() desync the
-age-sign flip in damon_hot_score() from the age reset in
-damon_merge_regions_of()?
-
-damon_hot_score() negates age_in_log when freq_subscore =3D=3D 0, relying on
-damon_merge_regions_of() to reset r->age across that boundary.  Because
-damon_merge_regions_of() still checks (score =3D=3D 0) !=3D (last_score =3D=
-=3D 0) on
-un-inverted probe hits, the freq_subscore =3D=3D 0 boundary is no longer gu=
-arded.
-
-With default intervals (samples_per_aggr =3D 20, threshold =3D 2), a lightly
-active region (score =3D 19) that sees one idle interval (score =3D 20) kee=
-ps its
-accumulated r->age and flips age_in_log negative, making it look long-idle =
-to
-pageout or migrate_cold.
-
-The reverse transition from 20 to 19 makes a long-idle region look long-hot,
-and hot regions oscillating between 0 and 1 idle hits spuriously reset r->a=
-ge
-to 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102-mm-damon-p=
-gidle-set-score-v1-1-f4fdd2ef3bf3@linux.dev?part=3D1
+--0000000000004718a8066407f18f--
 
