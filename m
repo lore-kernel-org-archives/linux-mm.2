@@ -1,87 +1,79 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A60F7606A684
-	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 12:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5CDE2606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 12:41:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiG5kDvK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TC5Lq26l
 Received: by kanga.kvack.org (Postfix)
-	id C7ACD6B05B1; Sat,  2 Jan 2027 07:39:36 -0500 (EST)
+	id 775AC6B05B3; Sat,  2 Jan 2027 07:40:59 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id C2B856B05B2; Sat,  2 Jan 2027 07:39:36 -0500 (EST)
+	id 74B4B6B05B4; Sat,  2 Jan 2027 07:40:59 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id B1CDE6B05B3; Sat,  2 Jan 2027 07:39:36 -0500 (EST)
+	id 661F56B05B5; Sat,  2 Jan 2027 07:40:59 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id 8311B6B05B1
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 07:39:36 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 11CF5A041C
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 12:39:36 +0000 (UTC)
-X-FDA: 85611491952.20.CFE5035
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf31.hostedemail.com (Postfix) with ESMTP id 42F142000F
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 12:39:33 +0000 (UTC)
-Authentication-Results: imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PiG5kDvK;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+Received: from relay.hostedemail.com (smtprelay0010.hostedemail.com [216.40.44.10])
+	by kanga.kvack.org (Postfix) with ESMTP id 063656B05B3
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 07:40:59 -0500 (EST)
+Received: from smtpin05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E33BAC0579
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 12:40:56 +0000 (UTC)
+X-FDA: 85611495312.05.741B253
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf26.hostedemail.com (Postfix) with ESMTP id 32692140008
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 12:40:55 +0000 (UTC)
+Authentication-Results: imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TC5Lq26l;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798893573;
-	b=bAO/mGghpx0nurnpOeF5Lsm6p2KABk7DiEaJJtMHHgO7WwIV7/gGA/NL9diahewF1kZ1Ff
-	obGh7rP7StoGFNf68w5vbmwLV2ubBlsFpLIa8y2gxUHERVhZVDHTmircf/saXsjZBR6eNq
-	lzODgLb7al6159jlAeVU+J0vgeYHevs=
+	t=1798893655;
+	b=qD33hYOiATAgUZsbXbBD1chjPtODrrTiimsn0lgHWIBO2w7FeUm9ThXHZWWgOnB1suK3KX
+	VutnXR6A4fTxZX2W2s73lPmhR5YnqMLjYdtm4TpemIyvatY1dhzcUyVJVWniY4nVC05FQT
+	PEGAMeUX8YbxyzX25NMv6jMFs0KGJkk=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798893573;
+	s=arc-20220608; t=1798893655;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=aNmvt42/3bfFq3vhCdIT4a1qL1MCWOavXm3uGtrfgRU=;
-	b=30oDjZM2F5JTxmiqA//c30OlcIBuG1eGXCKToy+BKoM2sOP6pSoC/+B6q8mNJJUKtkBb5x
-	b87wIwLV7NmrwymxeCdfaTSzqHxUISsBCIgaOQxfFCPMCPFfkwp1yyBQAJzQDB4fFT4mX9
-	RIkdOHOpyFgKerlTlMTZComOZSPfxjc=
+	bh=fGOjP7xEHMKbn6aCdKYGjbQozb/Mos5Q4CLZDObbQfw=;
+	b=4ZvQ9rnJMlRWYrXROr3tpMxxWJJV7ZjhisXTpPB3WbvlFBhDlMS++SdnE4GOUaSvDrJpNJ
+	S7GsMe6gzONnLTHwAeaN26MHvfs6US5SEdz9yHB+bqeLU7HJUe/Jf/fnZ3z3D4K350SV96
+	17QU8/4Zw1esBqfJlrO8bv5lJDavEnM=
 ARC-Authentication-Results: i=1;
-	imf31.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=PiG5kDvK;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf31.hostedemail.com: domain of david@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=david@kernel.org
+	imf26.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=TC5Lq26l;
+	spf=pass (imf26.hostedemail.com: domain of david@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=david@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AC688410EF;
-	Sat,  2 Jan 2027 12:39:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DB681F000C4;
-	Sat,  2 Jan 2027 12:39:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 652AB60E4D;
+	Sat,  2 Jan 2027 12:40:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9EDA1F000C4;
+	Sat,  2 Jan 2027 12:40:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798893571;
-	bh=aNmvt42/3bfFq3vhCdIT4a1qL1MCWOavXm3uGtrfgRU=;
+	s=k20260515; t=1798893654;
+	bh=fGOjP7xEHMKbn6aCdKYGjbQozb/Mos5Q4CLZDObbQfw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PiG5kDvKUN62l4+ZnHAvYAJxz4btQYfqHfEQ4HZkWluDZ5AHmorLPxEXMy5b5w510
-	 Ta/lwKEZv3VOciAPKFND4MnR9aOdkceoNPo+WFRiO8Uhdm3Gd3P5I3fK9XUBRp5Qu0
-	 0o6CpCkNzFag3bR0wv7zdlMhLgzL44UhZwkk83t4Icoosl9g0AZl+6mTbmGRMe5PQz
-	 X72ju6SHCxy0wkew5pVMiNDXOZXwGYw4nHnFzJV1FpezLuwpldEpb6jzKIaCeqFB0f
-	 wekrxCah2Ot9dKwCYSzAql1oDv1Ij8fkASteQ6qNXdEIVG0kf5aaufxZJEq8sln2sP
-	 VQW2AgicPViSw==
-Message-ID: <78c834f5-5ccc-4818-ac48-35e4c457e74e@kernel.org>
-Date: Sat, 2 Jan 2027 13:39:24 +0100
+	b=TC5Lq26l2KTyw0HTE5FX+oMLbuDo2j1aHVbTE8QFeog2Hg1W53NuETj3ZGHX/SBu0
+	 q6c7hC8op3AgAKlnuahyn01MerYGnlOh6CzL5t+JatzpHeUYuDo6M8UqLw8PvHA7qv
+	 z7TfgmhaQ2ZPjPbCEYkGLNBLWsws/iJbi4vrth5tKHur8paRYLCiML0xuq9X50hVEO
+	 GwOpeBpJgEE1dxkgQtM7ZVieazxEV00efsldk3mxZl/k0kNld+VpoA4dP2I99fc2KO
+	 mbKevx0f+eQloddO5sZQu30DDGGPZbNLO4N/LHhGQ5GfV0ts1g1iLUnwAPcqcXDwJO
+	 Mp6DjK+N+eRBw==
+Message-ID: <67fde8c2-2c68-43fd-9136-92d1857459ee@kernel.org>
+Date: Sat, 2 Jan 2027 13:40:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/khugepaged: fix bufferless folio left behind on
- collapse rollback
-To: Jelasin <captainai@foxmail.com>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org, Pedro Falcato <pfalcato@suse.de>, tytso@mit.edu
-References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
- <sashiko-outbox-293872@kernel.org>
- <tencent_B0B9599744017303A1706652EA3613ED6709@qq.com>
- <sashiko-outbox-295302@kernel.org>
- <tencent_D4342997084A6906B0CE20B17B1692D54405@qq.com>
+Subject: Re: [PATCH v2 0/2] EDITME: cover title for cat5-gup-longterm-L1
+To: still_@mailum.com, John Hubbard <jhubbard@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org
+References: <20270102-cat5-gup-longterm-l1-v2-0-6ad494545f7c@mailum.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -128,21 +120,21 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <tencent_D4342997084A6906B0CE20B17B1692D54405@qq.com>
+In-Reply-To: <20270102-cat5-gup-longterm-l1-v2-0-6ad494545f7c@mailum.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 3k5ui7duucu1bew5m3td13o7bkgo65rp
+X-Rspamd-Server: rspam05
+X-Rspamd-Queue-Id: 32692140008
+X-Rspam-User:
+X-Stat-Signature: gjkkerz38rzuzp8u9kodoiiim4es8woe
 X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
-X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 42F142000F
-X-HE-Tag: 1798893573-934154
-X-HE-Meta: U2FsdGVkX19ibyC4tRJqwHYQrFSSnhx+kRRkmvlDEnGqaToGRXraES/OOBIL9HWKl+1bjTr1IDKTN4AxhyWO7XZdCrbNbvav4ukr6SjPlqmoGvZZg/pOdtZ6V6lsRZd9ilLlJWeNEadoy2hbQyxum3Fx1cYxN+wuWI6ZgSPTjHuNb1hYSO6r2l7Ar8EbfaLLwh8bAVcKW4KqHfG/2N8I3OnLcR2za271ENATRxUQzvM00LVlqGuAgXGuxkDhvmMZjdS5T9b7lYUy69Gw2Z/ku1mnO3yLzlkgfTTC0bILrrI8LBCpuaGJRVMTeEzjUywMsP0WZtMkHZeU2XIA1/DyLGNcGH/tPgg85NEhvVA3lqgBbx+mqrAhOZxs8MzquwYhSX9ACqhj2eRNGCApvkdlHNym+I1Ag9R9jyBLzAyjx/XVJ0w++cAF8g8MAGDYh9ZwuOUcBSV3zr/waPoSRf5vaG3oPzsSn6y5xQBj4QqE3fK+0ntWxA0zrcZ/RpiZtw6DakwSXv4/K5PwUBJb++DXqB197oKwkgXyj86MRfAuQaG7OSmwc/YXl/9DL/Uu1t3uKBczX+ZevAKeC2ZqBM4X2Uwn/B9vRch37dTaYe3NPMRGKoU8j+/qkl6RLscvp3Ilu7okUSJANHB3cPPLPvRsl732wVD3Kkcnw27M2cbRWAPZ4hF/Gn2Hvi4hM9xLPQJbGCyDVhJyxmpw2Sh2Vg/s7Fq+PvA+46mW7zgG2Aol24wdiDxLY4Cg++pIRPVjNuNWv0c3BX8SVOSc2+BvzxcW4pYYg2Ck83xMQ1iuWvDgCLNgleP8qWeuNoZ2Mnopvc4mQAybK4A8GSRmvbhu+m8yNzGjByJOaO+5g2APb1EogmWM16xuFlXDMXAnhRHvf4wVBbw1ToU1/zYabB+FEL11UwjofUhgzFDuhWrq+Y3rP2gzkJF97+YK2EdYaw/cLuAD58Soz6sgoMkawd8hGKu
- Ka+vjIJl
- cKlIOlr5OH57/qLeB+HmVjUPruUsqNGeGRhWlMzs0wgJ8QyGeq1x5+0Ny5T8YVVq8Igdh7DU63vUV1GbCagVTBo1rbqbTdFeXkIHWxp3xhCB4ghjuScoBVF5nZ36h+Khl79wdLjK2wkDKazd4tTcA0HMPm96zYdKZi/WD6blRN+Ei/Ye8vauqgd1lZEBC4H6kKI1FKZIKizNxSxPkYnec4gLPHcx45bb7iEIOaCUpVbm0DnwhYUgpC3osk8scdZyEWpfOVK14P0I+KhVGcbJSwH3BFY28Xk4V29AnBcylnEijVkbXdiCfE2GS2s2sEeqENbPHbPdRR7COlpgBayS4MQvOseBw1GZ7Edyu1mtSe3borxsloH9loUIUyKY9P/LshiGDDdkIFLAZWF5061gcWkwiXSymy9pjQz4ZqFvGmPKhJdUOhEuVYvU1PgeVFwjx3kG9DR+FpFX/s0+Y5OQahF9VWtMLDz1MMkhtyEUVnbyWaLitcMMRAI2uiKl8s6b1Fok+jAthoyOLIuQzSv0BMmKc1+R919Ofjr0ZMfN2aVQy7Z6AzWW4Yw1Ur91ong7D3+v7J5Li4/RQIDHYuc1BgHZbGvas4wz1V9iV
+X-HE-Tag: 1798893655-837272
+X-HE-Meta: U2FsdGVkX18K1+Nhx6Uvpd/wfr2MVZ/NdcFx5VxHEkPKlOWN8/mWfnm4M15xCl2b2OtiISuvc7QSc7mm3yTpWiHg/+xp6ye+R7ujJmdPDPnHEmkV+M/ZMYPWat5x/3HriasDtUnfyKH2FJjt/nc4JBe3bNv8dDPlXem2hUXY18ss6Gyb8z1yuPDroPYAo+c8fvhORmGs/yDqD13sVyqEhtnJZhZSPOFbeLPRoPyFJ57fPeYz9c6uKNAIKQ7MWF19WQpv6PSj4sm9DeyAZ49B5Tl42JY60HPTXs7npKhe4HoOuoDp6o3edrq/mEzl/Kz0z/ZoInrH53bAN/S2WSs8t7UAa4SbViyuv4pfSt0sZ4p16//HA6NOxhvyrlUTSYsikM3B7ZcRefz4sPJQbSwBsb7fK08bM0uiueWDKTgybVSF264fjASw6KKSoomXEUFcQniD6iLeNxpNJCVuxnIbWxq8De8H6VFKE2PVZ8B/t2d/oFGBZ5np28T57i8e6JCmicyU5wCDYpTyvINoVDlUomWvdI/rB9ldljKHBKZgn/O2vu/Ttu0+JxQNHITRzvxFx6l4ycTIr1JT21pzl8DxfIZMK0BXlPLw1uEMYly27slCFoBpEBW0IvnPAH42FmMoXTkkvmMwHKvawF3hiLLzqq09/JD+dim69bjbqSJPGt0x4ysBtTD0XcTC7wxeFtbNReOeNFHLd5iJkrSPUJpY9scCBE1+1zariG/xmJl5eAz9e/kzFVTn4hitmSp8VyE1Mqs/Nm1UTueWqqMF9g+QW/NxAhN7YNZVvQJRh051o512fIGS5J6fM9mHBuF3ZS3K5N4xIjuXOa8NyLDWoQYX0jycadzeKaBL8cG6SUSVIxv35WZD0zt9/2kUVaURbr2BXJCVj9l/nYeL889qbcbfEsJ/y6+Ub51uqn3IpQYpWF5rcT1UoHUyeBxsORhZBCtvIffpGbAzmjt1yDjUcLS
+ 7hSKY/y0
+ Dy0ihsjjfv4bJ8dJsqiyeJZWuWF8s6j+RSKKmiimBFBXAvq0mjan6DZjP8e+P0cKwdxfS4QiDQjRpSTrzimuLRUi8SBdCDn1HD+GNhx/ezt3/FS0w+taP95fppf4R5h3MehulNzLI5wXQAQNFEfKp+X/mtokWjQhOdKVgexgILl6i8N6J9TbY7L+fVsykTNgk2a7pPYpjX1zE1uKvUonS3KTWgdw9ECo/2lKFNxazh9XeiaDL5e9drmJ//k/3hgoFiJDYCG+bNCTeXvbU4qYWMvZm2VT4HbKQwZo8/nbCYl4NCEamJc79Yu9aShAYo4/Y+sMxTOpmp4bMySjQHUaW2RpFP96c9NrCZrRcRLmvtgii6to+w4sYdOVGe1l3SkJ2DGqXrrUFLnnX9bfHDPLWdXsr3Ofcz3/H7I/GGEzEfyu4H0Emom2D1yY5Dva7BARnghj9Eq26SxszYBRBrWv1x2e9PpaFRSU5hyAYmv7Cay9aU+UODcH9fLlhAakUxSlrUXcaM/Y9mtMamFxi6n3b2M9VZ6VcQ4opHO+yIi3KzYR1EeyTLCdjStCcB6lR9kCBwiNLvCU0RP1YBL4enSWd0/dRaZJ5N1jqrHSDJX8s+xp5aeHGFjhDaOcuOA==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -151,61 +143,18 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 1/2/27 11:25, Jelasin wrote:
-> collapse_file() calls filemap_release_folio() on each folio before
-> try_to_unmap() and before checking folio_ref_count().  For buffer-head
-> filesystems such as ext4, filemap_release_folio() detaches the
-> buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
-> 
-> If a folio has an unexpected reference, for example a GUP pin acquired
-> by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
-> fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
-> is put back into the page cache, but its buffer_heads are already gone.
-> When the GUP pin is released, unpin_user_pages_dirty_lock() calls
-> folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
-> WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
-> ext4 writeback later drops the dirty folio with a "page ... does not
-> have buffers attached" warning, losing the data written through the
-> GUP pin.
-> 
-> Fix this by unmapping the folio and verifying that it has no unexpected
-> references while its private data is still attached, then releasing the
-> private data.  The expected reference count includes the private data
-> reference and the PG_private_2 reference used by fscache.
-> 
-> Private data can also be detached asynchronously without the folio
-> lock, for example by NFS commit completion.  If that happens between
-> reading the private-data state and checking folio_ref_count(), the
-> private-data reference can disappear and mask an extra reference such
-> as a GUP pin.  Re-check after the private data has been released, or
-> was detached asynchronously, that no private data, including
-> PG_private_2, remains attached and that only the expected base
-> references remain.
-> 
-> A FOLL_PIN holder can also mark the folio dirty without holding the
-> folio lock while filemap_release_folio() is running.  Re-check dirty
-> and writeback after the post-release reference check before collapsing.
-> 
-> The folio lock prevents removal from the page array and the xa_lock is
-> not needed until the post-release check, so acquire the mapping xa_lock
-> once after the private-data release rather than bouncing it around the
-> release call.  The post-release re-check still runs unconditionally
-> because asynchronous private-data detachment can make
-> folio_needs_release() false while invalidating the earlier reference
-> count observation.
-> 
-> Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
-> Signed-off-by: Jelasin <captainai@foxmail.com>
+On 1/2/27 13:04, Joseph Morse via B4 Relay wrote:
+> Signed-off-by: Joseph Morse <still_@mailum.com>
 > ---
-> Changes in v3:
-> - Take mapping xa_lock once after filemap_release_folio() instead of
->   taking it before and dropping/reacquiring it around the release call.
-> - Account for the PG_private_2 reference in the pre-release refcount
->   check and check folio_has_private() after release.
-> - Re-check dirty and writeback after the post-release refcount check.
+> Changes in v2:
+> - EDITME: describe what is new in this series revision.
+> - EDITME: use bulletpoints and terse descriptions.
 
-Don't send any new versions before you have feedback from maintainers. And as I
-said, Pedro is likely working on this.
+Please stop spamming us with half-baked submissions like this during the holiday
+season.
+
+All ignored:
+https://lore.kernel.org/r/78c81b25-b867-4825-babe-329090390415@kernel.org
 
 -- 
 Cheers,
