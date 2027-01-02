@@ -1,94 +1,122 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4246A606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 16:11:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32068606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 16:44:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AIpxgKHB
 Received: by kanga.kvack.org (Postfix)
-	id 2480F6B00EF; Sat,  2 Jan 2027 11:11:24 -0500 (EST)
+	id 180B86B00EF; Sat,  2 Jan 2027 11:44:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 21E0E6B05B1; Sat,  2 Jan 2027 11:11:24 -0500 (EST)
+	id 131A66B05B1; Sat,  2 Jan 2027 11:44:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 15C1C6B05B2; Sat,  2 Jan 2027 11:11:24 -0500 (EST)
+	id 020D76B05B2; Sat,  2 Jan 2027 11:44:23 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id E59656B00EF
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 11:11:23 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 51FD71205FA
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 16:11:23 +0000 (UTC)
-X-FDA: 85612025646.09.8F7B276
-Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
-	by imf30.hostedemail.com (Postfix) with ESMTP id 5D60980003
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 16:11:21 +0000 (UTC)
-Authentication-Results: imf30.hostedemail.com;
-	dkim=none;
-	spf=pass (imf30.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.193 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
-	dmarc=pass (policy=none) header.from=ghiti.fr
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 86C506B00EF
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 11:44:23 -0500 (EST)
+Received: from smtpin03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id E4C028064C
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 16:44:22 +0000 (UTC)
+X-FDA: 85612108764.03.D645B47
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	by imf28.hostedemail.com (Postfix) with ESMTP id 3355AC000B
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 16:44:21 +0000 (UTC)
+Authentication-Results: imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AIpxgKHB;
+	spf=pass (imf28.hostedemail.com: domain of orestisflo@gmail.com designates 209.85.221.43 as permitted sender) smtp.mailfrom=orestisflo@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798906281;
-	b=J0m4CfF9kgw9nfAzPBzZMIF4Hkcyg3rKlNzYMN8EnuZ5NgSF10L310NbXyjCtcdL0zv0tw
-	l3HJcfgnHsIxje0FYtIdUYghRp0J0obwfJba44iyWKW05UrOXJsVVz+pB9EfBaqwbGheO0
-	sF0rjH94duB7CAvGJK9kLB65cv746zc=
+	t=1798908261;
+	b=8R+ePdJHjfUnr2hhpGUQb9cn7Q9OVPxKkJHtGMx6liHgnPjU7ZIwfiodm0/4GG+PfFJhlY
+	mhtJYf34/FtM6wXCW/ZXItrWA01gBpmJmgfJgB26z87D9p6AumWilRNy4grMxd8PQZY9eW
+	w/TQm3RG3A9acdTXFaw9Q3pK/xta+64=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798906281;
+	s=arc-20220608; t=1798908261;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:references; bh=3OdvPKsqdV46CDzy0sV31/pUAOhQcaqDzHxARtjKVvw=;
-	b=GV69RXOkVUeKE3kteLps+pvb+pMCJT4JBomBb35VvLLftD3tm7JR3OEuxKQFeh2IyrM+i7
-	dulPZ8uKO2IHQyvyIS+VeXsJmpsr6Cp+s4vIh486yC5Yqu2XLsZsuC7tZ+uBOo8DWRcKpr
-	Zlm4U/wrwlZKQ+XzCZumGRmvu1G+xfI=
+	 in-reply-to:references:dkim-signature;
+	bh=4jNerGQ30lpdvNnOq1h4yIu+jYB8B4XoIC47EYzjYtg=;
+	b=C12ty1R6JnJnCPOM+abGPDBRsT6IQGOBnrct6YCBnYpAmbxW65BmgmNy2RV5j4AEzfdXNL
+	BwZcmb4AY9VStlJ8juJ8k7N7eCAVT80i67PQajwa/X573HWFsbSMUcOPTqlubyuJAnqH5n
+	T0GGVLWJE41Erz4n/5wb802fgYjl5X8=
 ARC-Authentication-Results: i=1;
-	imf30.hostedemail.com;
-	dkim=none;
-	spf=pass (imf30.hostedemail.com: domain of alex@ghiti.fr designates 217.70.183.193 as permitted sender) smtp.mailfrom=alex@ghiti.fr;
-	dmarc=pass (policy=none) header.from=ghiti.fr
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 872D23EBEC;
-	Sat,  2 Jan 2027 16:11:16 +0000 (UTC)
-From: Alexandre Ghiti <alex@ghiti.fr>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Harry Yoo <harry@kernel.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Chris Li <chrisl@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	cgroups@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alexandre Ghiti <alex@ghiti.fr>,
+	imf28.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=AIpxgKHB;
+	spf=pass (imf28.hostedemail.com: domain of orestisflo@gmail.com designates 209.85.221.43 as permitted sender) smtp.mailfrom=orestisflo@gmail.com;
+	dmarc=pass (policy=none) header.from=gmail.com
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so5195307f8f.0
+        for <linux-mm@kvack.org>; Sat, 02 Jan 2027 08:44:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798908260; x=1799513060; darn=kvack.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4jNerGQ30lpdvNnOq1h4yIu+jYB8B4XoIC47EYzjYtg=;
+        b=AIpxgKHBXfhs9Ymigw1VTTFKaXg5XXjtc44RbaW4y4J1e842OZzwfy1XWmCDCiuauQ
+         VecQ218eIQdo+OTLEBp9Wcns3xxXF2p+jlBB6tC9fEOQ/sDPA4gOTME8F0SIxiHaM95z
+         qwSeHPDfJBQDC1ZPwHXFK+/Z8gu1tDTLjSuwjL8gkceni7WzkuvYFTRxDlSY6/n3AS1I
+         5iA53DEetMtGM08M7PXVPtBVFXoVTICE/BhoYz7TphexYl19lRtXDaiyGq3+SswgwxI9
+         PzfNosrpZvYHpFpRpN2FP7os9FBYRdOIb2p6FByqPNFfKzatw5gdD4coSZfUbQBKeUvR
+         JoyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798908260; x=1799513060;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4jNerGQ30lpdvNnOq1h4yIu+jYB8B4XoIC47EYzjYtg=;
+        b=N+OV4JDI9HLsLHS3++SVR+JxsXz1Ba9IHWPx+GLDe2b6tKLLa7TJ8RO0kBpIQgyJnN
+         Jt5qQAtVaDm5If9qTQs5rKjpfdna0uDty3JdCXYFVBOAjzZTKQcVe4nZ4HMUOTed9FGE
+         Xqfh1fs20DTnA7J0M+Ai24ntjHY5hTgdDMQQ4bNj2emQkhU1AzKejTjMecYTcCrot7qm
+         DkdbQk3euUsuLaYDmQ8lfmTQsasZOLBdDOuSDAq4DsDiKRT86Jj9Y/XLnaWDSogpWw9z
+         S075okNbYwUnydIonIhnElKEMsSPN6XoUQm+hdRBeZ2eRgcu58/fRqoNZgY9zVbUarnW
+         Z3gQ==
+X-Forwarded-Encrypted: i=1; AL+hErHN0iP5oCqGiMBsy1YIAmi5Aeq5LOsIdUSRe7eDtKuunaVi1AIbavuevd20GoKGil0CabCeTRZDtw==@kvack.org
+X-Gm-Message-State: AB4q+uHz2ouzUi1Gtq3n7bpksnk+VWNcrTZ9kIr6wwWeRuy6wFFfOtxy
+	BocvMpDwEqEP2dnubTn3iKlRQuiKRmz1mDoYe8J0KwU7UWI9DWJKuZw=
+X-Gm-Gg: AZFdTZd5o2vaqSa2rxabCgs4XtG3XlSIns7hRScW7V1wtn8t7dXevGBULTA8eZqjzm1
+	WhCCB7mcLfUW5ezkETL6dlS2SpawE10WZ8KqfZhpoUu6oPYYYX2jjWn5py8EaVg9BZvGH+310FV
+	CRdQlY9ThstzOsRHH6roNudczNqeE1XT8iJuzXXtohH0HULAndGkMSeWQaCtKRI+//OIfwXCMd7
+	J31LsEzEhM54e9YgM/vHbIgweb3XuwSgkKO/X5+fov2OwTNiYEITRjV4HdjOko27W9X007sBQ9f
+	/hrIsEPy27WpydNM4Fi0ff5EgjvnOg5qCrIrr4ttkkMioFTXEAogkiqRdp2UXtrklxH+P2rI/PR
+	Pz0J+ACod8/aq+49qm8F7GYTiLf242bwSibnCCVRjLUAHm++klolI/9QhlZ5hLq7KNerVY5DxjK
+	68iVMNMDpqCmlPXbzKWwj8vXx2+bpSFGLWpS+A4t7GzZA7MuJo1EjzrwYGwwCD02iGFtez+LLUe
+	XxTLpFpP2VhUZBIx4eCEKYWo+CCvInQs0pIIPNSTnAGRVRuQWh/lhYth7OEVTR7g4mAfaa7MF3f
+	BtPTwep9ydbv5S7F/Algmpqig4J9Kpy0ao+GA2VevDq9zRBZFDoyu/wXw/aKYdfOc/SuE2YxKfT
+	55+DwB7/qKdy/PH+FYCyCY67sfmZL6JLgTZv03c7uQrmR
+X-Received: by 2002:a5d:5d88:0:b0:4ba:e268:831a with SMTP id ffacd0b85a97d-4effb7b538dmr58030569f8f.6.1798908259469;
+        Sat, 02 Jan 2027 08:44:19 -0800 (PST)
+Received: from giraffe.fritz.box ([2001:a61:1299:801:8321:c7dc:41a3:9d20])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm79851854f8f.6.2027.01.02.08.44.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 08:44:19 -0800 (PST)
+From: Orestis Floros <orestisflo@gmail.com>
+To: akpm@linux-foundation.org
+Cc: hannes@cmpxchg.org,
+	yosry@kernel.org,
+	nphamcs@gmail.com,
+	linux-mm@kvack.org,
+	Orestis Floros <orestisflo@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] mm: memcontrol: don't scan anon when zswap and writeback are disabled
-Date: Sat,  2 Jan 2027 17:10:50 +0100
-Message-ID: <20270102161114.3929963-1-alex@ghiti.fr>
+Subject: [PATCH] mm: zswap: avoid depleting memory reserves during writeback
+Date: Sat,  2 Jan 2027 17:43:49 +0100
+Message-ID: <20270102164349.712259-1-orestisflo@gmail.com>
 X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-GND-Sasl: alex@ghiti.fr
-X-GND-Score: -100
-X-GND-Cause: dmFkZTEsdT6bHclvEAUSk2Bk8H+rdjyZ1ZYh5YnJ8Atfnlmu3CTRH6LzX0Ax9fUJoYcUTGiA4k8/HBZNNYE9TPWn4C5OEG/Y/hEesiSZpo1Xo9AB7wmes1arPRzeDEtADaWYWfe3gA4I4jF/n00jM5sqzFyZLj2fbKZjKSWf7HqykrqS89ymTK6NxqlLxxhM/AbC0g/822U2YwafzPU9FwjuVZNZW5bA6pizom1TV8IQFWYdLqIAc5/Ftfofl0+Ph32/Y9j2HeCX9EDlH24mf4DsW9rfcf28sBpLFTdlqd9KJyfgW0zTaG383WC+OURyfibzOG0aQeMU2PXSJJgkr7oLU1a2UqNPXEQdsDBwd+lVeYgX1PLWk7atBdjwQAP9BbUJ8Z8cMWKi8TMVprGTirh+6XA18dPPq6ti1xH4WnECzI3xHXyeu1BXORhERatf76t2OJCRzeL84pgTxGOsZs7KXaigGMP4P4Ym7pOzdxw10ItdknG1zwIM4BZfkjngzzkgp7ZKF7wo/6QyjYzzQXkTUrH8tIvmfk11UpAI5bVxpOq0FUoThuNPpf1lWsMlB2Ca+0olYTGDzHtMl8mdSCfd7Oz1mbuODk87bP0zH+O6r3xdTS5CrCxINdi43Bz3uJ9U4HW2HeRaQyzFOdORBEOpQI+fXjdQLzqkYTxS3+2HZIw5Og
-X-GND-State: clean
-X-Rspamd-Server: rspam05
-X-Rspamd-Queue-Id: 5D60980003
 X-Rspam-User:
-X-Stat-Signature: 5rswr38cir5njx3hfoqzq8knwqbegw3x
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798906281-363176
-X-HE-Meta: U2FsdGVkX1/2eqfYWMGhXp30nXbgqV4ZJYDJb7n7O0njFspgVgKnEnCBn4DnoQwGLMYeslRCdKbp4O2TJs+qcKTX4LvfNmBpJRpdrFW8kRDLk2Qe1VpGXUWhl/jmKIZuTlBQd1hqJtWdewfGShAUYvr6wrx3suPaEpkzAcgTJ/yHu7YmJaC0nGaGZvOFTlLYXT3Jh4iG56L9tYe2LjqHSo5n7+h6P/+yb3ItNrSD+tW117pc+HSE5hdVu1dBwibjWCHX+qtrzy2fnfWDlCj9Ll4IECs99IU4me9f+1uJY9TsyRSDpsDr9s5feWHayhtaRVYD+mqtne5K3V9jSXF0TQcOYpWsyorXXpAsbBfMJui/Zc+Nx1O9KlpQSON21/LmqrjtZ+spSsz02shM4Fg1OWDuQyY1QEYXNivwglp8R6gWCSNAO7LkkRZxGk+ANDZIrrQjG5tCsaj7jYQ3rbkelKMjujgHuChwaOgNrX3ZKegK3JBgAIsOOtUMn9OehsaT/N1tjPHG+W8LcUoxge6A4ltbYYbMO+tfp7nBDbHisxSSr9hRun5kaf0gH29/qfPWRoMEQUbRDSEVfEsP4IPSUAXulmnSRMEVW92R6e4/xrck0mZhfWXxi2na21EzTgcFoBs7XaIU8iwAMAjl9glWG6SNBnmrSbbigx+4qK+WUx3ZhRGJvfwDp34Sb+xLXJxJSFP8sa+aP/3/rIPfiBXTjX9mPDsalim9D8f3z/KlWzJVihns4afprZoOW6rzFkvlEPysFZpdXX/m5jF48dDAzuGEdgmpiRDIcRm/9uECVquV1bN8xd8W7qNZ4PfFnlozVkcub3CqHM3WFsihXTiqE4Z5meYVpj0Tz2uhIxuTBO06vraJP7MshWgh4c79ggHmmpPXGLa+OLFIs3EFOHyzHrCowukydZ37JgXJEGA6mICLll/qq8uV2pdgHailZeLeihIfMgQE1nJJOaDx7VH
- 1Qo1MmRe
- hdIEFbJxzLBf5q0WkobAfcEUz1AjbzlLW2tC74Z9F1tP27CfOIS5xAis3jNEvQ9o7PJuAMatF9L6zmSE4RDndB5g63C4h5lgb4eXqLHfKxGWHnYVNqyVNbPR3A7vL9Gq6em8/hXJkSmHdOjBLUTXFdpwnANU1KVm+6kTDpXyNBKR8nqNQu3O1x1I+FnGN3ayu+HbONXMoJXs4j9DAAkmorv2z/kEbKoa3Sb+sRLa/Oe81n+Sg8s00GfjwJA==
+X-Rspamd-Queue-Id: 3355AC000B
+X-Rspamd-Server: rspam03
+X-Stat-Signature: sc8uwimh7p1fcaadqkn43w9ywyb57a4h
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798908261-305452
+X-HE-Meta: U2FsdGVkX1/0LsFe6/Nla5mA1ko3mhRBnrviThMZJC0iXAiq1rx9/ED9hKEdjUynENjiUWius5cffG3DODpSckoyqg9Qpw9BGwsVaRLTXxHS3iF+GSCkyzORkcggIm2TjeDJnzEexksrPFQBWt/Rx8AmcP+e6zPIXGMh0vmXd3W0QCnKnXg56FmBwYXy2UN5r8/WQIoRzPjweIwpK4VKEkIEK7o8Q3FqKYfeVRQETR5L0pr+PxD36ii5E3BSLWSfo11vVFcZ/KLUrKQQPtauBdOUIotwXnHMKrIKqnSz+uZIjgL4u/+wZL8qzuhYqyExDg6jN4zwjJBvecV6KTasIbt9Z9qvLi0JJoXF4hqpAVIAe1+QEQrjIvGNNozsc7K6rzA6gapE5CVsB/+qZmjHwLl76LVItv6yPofJVlGj6EMb43NJ47EPdEVFORXbHpm/5CXwuSUrCdm2C0/xtAK9tsOwk8bpqAoaFixEGaOM6+dkviQ1h6NOOXD0sx8z+gJmpUCOlbjwtTFj0w5yVS4kJw6S/CnNXsjKxkmtw74nNOIpq29cJLr+oAGKPug0IazP7E5nHI3XCpQgXa0xReOy9qbbu8v8YjSSNknaome7NeEunKaNrrsuRa3Zh91RHQcUwzBo2Tg/Oe3B+XtOtsU5HFq/KPIivTara74oczLTWKBQtmYtc7BuYDOSlC/uirUoAA+pdfrZqigr9NLtaJekiJcUfB3K+0zu0hCWEt83qKo5z0GKw84QlyNsS/ozIe1+PpjH6+HBDbYuZFvgFf1FQjN6e9adVsyQ0t5kCQhRi6GDunVRTIZ5b4SeibHtJbq7sUo2mtEv29qpWJxveQeesLJyL2Gpq61h1vyrk1xFw7lmcOgYMJ3mSY/o53l4piAJXHL6olhzTpjAEl0L+5YcEtoUz4yRfWrvKbgo9w0XS7H5oTojha/OE9u5i9wyjC1z9mbKvCK4J+x8CvpCO0P
+ 6voOGG/L
+ IbbvrpAePklN1GV/zocOQ/go4UMZ3hF+l3F2OrICqXanAYYcZnUPe10KmlQ9gWSEkCxzFB7dN80LPBCNNr5dYyeUyPE1A5gTOtf1KWRsUjdQ4w07xzibRK1i7vqffZbbB9qDOJCzYlSlpDeO41O/dyAWkDTOoKs23Va9C/owMZJ+8AaLMZv7/WLyzpInlj0ImAK0DvPM+GZrcXlrk42iVw/kboRP4rch6KAaQO0xM0SLMBL7Cl9AdNsmjwJZBXRWDDBNewRoo+HWiEXqiEEzZQmUWVsYyAZVuIBS12O2hKBJKUp/04Myp3tv2O/BJzMIKTwCrLFQlG60Qf+WT/wa2O8E7xUxJyJVWHOiXmZBHBYTLqWhDQbKtTc8r7JJOUJzFJbi2wiFqvlM34F083ih9dnKkULbVP1+GjEGA+ChSpABIcATRDE8uDshoEEH0t8fS2LMkDZ1NqZ09F4nD3YQ8vX6QEilYOlpqSWm7+dQVoHpCKuFCuD54CK7a9LFy+7b32KeDrZXYc1ATHpgJ7zPlITK/XSJooVUDq3qgh5bE5Fo2WhsmYC1LhOQJsJTMiItaukDO87sjZOzssS4CyZkuQvI1o6CcoCpAbuOquoyw4StaRHeI13H5CwyF1pSyJlrUZWxjRSyZpCSJ21Nn12v8ejl+C/2iKmZ4YuIMyw/EmaSZ6qMiG1Ibvhg2VQPIWxIuuGDdMYuNofpDTArfZPbY13swf+RpiUWTXPdt
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -97,112 +125,74 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With memory.zswap.writeback disabled, a folio that zswap fails to store is
-not written to the swap device: swap_writeout() marks it dirty and returns
-AOP_WRITEPAGE_ACTIVATE, so reclaim puts it back on the active list, still
-in the swap cache.
+When the zswap shrinker runs from reclaim, PF_MEMALLOC lets the folio
+allocation in zswap_writeback_entry() ignore the watermarks. This can
+deplete the memory reserves, because:
+1. Each folio is held until its IO completes.
+2. Freeing the compressed copy usually does not free a page right away.
+3. The number of in-flight folios is not limited.
 
-If memory.zswap.max is also 0, in the cgroup or an ancestor, zswap_store()
-always fails and no anon or shmem folio of the cgroup can leave memory.
-But reclaim does not know that and keeps trying to reclaim anon folios,
-which fail to be swapped out and come back on the LRU active and dirty.
-We observed this never-ending reclaim loop in production, where the
-workload was never OOM-killed and the whole host stalled.
+This was hit on a 16G desktop running 6.18.68 with several memcgs at
+memory.high:
 
-Treat such a cgroup as having no swap space, as if memory.swap.max were 0.
+  kswapd0: page allocation failure: order:0, mode:0x40cc0(GFP_KERNEL|__GFP_COMP)
+  Call Trace:
+   [...]
+   __alloc_pages_slowpath
+   [...]
+   __read_swap_cache_async
+   shrink_memcg_cb
+   __list_lru_walk_one
+   zswap_shrinker_scan
+   do_shrink_slab
+   [...]
+   balance_pgdat
+   kswapd
 
-This has two side effects:
+Commit 78d2f14c6b12 ("mm: zswap: avoid OOM kills during zswap writeback")
+stops the walk on -ENOMEM, but by then the reserves are already gone.
 
-- Zero-filled folios are not reclaimed anymore.
+Pass __GFP_NOMEMALLOC to override PF_MEMALLOC, and __GFP_HIGH to still
+allow writeback down to half of the min watermark. swap_cluster_populate()
+uses the same combination. If the allocation fails, the entry stays in
+zswap and reclaim moves on.
 
-- Clean folios already in the swap cache cannot be reclaimed, the same
-  behaviour as with memory.swap.max=0.
+An AI assistant (Claude Opus 5.6) found the bug, wrote the patch and
+tested it.
 
-Fixes: 501a06fe8e4c ("zswap: memcontrol: implement zswap writeback disabling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+Fixes: b5ba474f3f51 ("zswap: shrink zswap pool based on memory pressure")
+Cc: <stable@vger.kernel.org> # 6.8.x: 78d2f14c6b12: mm: zswap: avoid OOM kills during zswap writeback
+Cc: <stable@vger.kernel.org> # 6.8.x
+Signed-off-by: Orestis Floros <orestisflo@gmail.com>
 ---
- Documentation/admin-guide/cgroup-v2.rst |  3 +++
- include/linux/memcontrol.h              |  6 ++++++
- mm/memcontrol.c                         | 18 +++++++++++++++++-
- 3 files changed, 26 insertions(+), 1 deletion(-)
+Tested in a 1G VM with several memcgs at memory.high, using a runtime switch
+for the new flags and 5 runs of about 60s for each setting. Free memory in
+DMA32 dropped to 0kB in 5/5 runs without the flags and in 0/5 with them.
 
-diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
-index 99f19dd26f1d..cb912f884e3e 100644
---- a/Documentation/admin-guide/cgroup-v2.rst
-+++ b/Documentation/admin-guide/cgroup-v2.rst
-@@ -1952,6 +1952,9 @@ The following nested keys are defined.
+ mm/zswap.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/mm/zswap.c b/mm/zswap.c
+index cbaf928f869a..6e28eaf20951 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1096,8 +1096,12 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 	 * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
+ 	 * swap if possible. Otherwise, an idle cgroup at its limit can be
+ 	 * randomly OOM killed from writeback.
++	 *
++	 * Limit the use of memory reserves: each folio is held until its IO
++	 * completes, so a long LRU walk in reclaim could empty them.
+ 	 */
+-	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
++	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_HIGH |
++					 __GFP_NOMEMALLOC | __GFP_NORETRY | __GFP_NOWARN,
+ 					 BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
+ 	put_swap_device(si);
  
- 	Note that this is subtly different from setting memory.swap.max to
- 	0, as it still allows for pages to be written to the zswap pool.
-+	If memory.zswap.max is also 0 (in this cgroup or an ancestor),
-+	pages cannot be swapped out at all and reclaim treats the cgroup
-+	as if memory.swap.max were 0.
- 	This setting has no effect if zswap is disabled, and swapping
- 	is allowed unless memory.swap.max is set to 0.
- 
-diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
-index 886ca2fe6210..d5108e9fbac6 100644
---- a/include/linux/memcontrol.h
-+++ b/include/linux/memcontrol.h
-@@ -1972,6 +1972,7 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
- void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
- void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
- bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
-+bool memcg_zswap_enabled(const struct mem_cgroup *memcg);
- 
- static inline bool folio_memcg_zswap_writeback_enabled(const struct folio *folio)
- {
-@@ -1997,6 +1998,11 @@ static inline bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
- 	return true;
- }
- 
-+static inline bool memcg_zswap_enabled(const struct mem_cgroup *memcg)
-+{
-+	return false;
-+}
-+
- static inline bool folio_memcg_zswap_writeback_enabled(const struct folio *folio)
- {
- 	return true;
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index d2f747b0c561..ba8e21072e2c 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -6132,8 +6132,12 @@ long mem_cgroup_get_nr_swap_pages(const struct mem_cgroup *memcg)
- {
- 	long nr_swap_pages = get_nr_swap_pages();
- 
--	if (!mem_cgroup_disabled() && !do_memsw_account())
-+	if (!mem_cgroup_disabled() && !do_memsw_account()) {
-+		if (!memcg_zswap_writeback_enabled(memcg) &&
-+		    !memcg_zswap_enabled(memcg))
-+			return 0;
- 		nr_swap_pages = min(nr_swap_pages, page_counter_margin(&memcg->swap));
-+	}
- 
- 	return nr_swap_pages;
- }
-@@ -6442,6 +6446,18 @@ bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
- 	return true;
- }
- 
-+bool memcg_zswap_enabled(const struct mem_cgroup *memcg)
-+{
-+	if (!zswap_is_enabled())
-+		return false;
-+
-+	for (; memcg && !mem_cgroup_is_root(memcg); memcg = parent_mem_cgroup(memcg))
-+		if (!READ_ONCE(memcg->zswap_max))
-+			return false;
-+
-+	return true;
-+}
-+
- static u64 zswap_current_read(struct cgroup_subsys_state *css,
- 			      struct cftype *cft)
- {
+
+base-commit: e1d0f5fa4809c294a1e03261d51a7f58417098dd
 -- 
-2.53.1-Meta
+2.98.0
 
 
