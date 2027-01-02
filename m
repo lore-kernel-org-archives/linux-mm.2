@@ -1,142 +1,137 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 47198606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 14:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8F927606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 14:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I6rsIt3R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4QFybeH
 Received: by kanga.kvack.org (Postfix)
-	id 13A796B00EF; Sat,  2 Jan 2027 09:11:03 -0500 (EST)
+	id 89F266B00EF; Sat,  2 Jan 2027 09:54:24 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 0EB956B05B1; Sat,  2 Jan 2027 09:11:03 -0500 (EST)
+	id 850336B05B1; Sat,  2 Jan 2027 09:54:24 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id F1BCF6B05B2; Sat,  2 Jan 2027 09:11:02 -0500 (EST)
+	id 73E2B6B05B2; Sat,  2 Jan 2027 09:54:24 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id CAD5A6B00EF
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 09:11:02 -0500 (EST)
-Received: from smtpin20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 377BBA056D
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 14:11:02 +0000 (UTC)
-X-FDA: 85611722364.20.B043752
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	by imf05.hostedemail.com (Postfix) with ESMTP id 5485310000E
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 14:11:00 +0000 (UTC)
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	by kanga.kvack.org (Postfix) with ESMTP id 4BD116B00EF
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 09:54:24 -0500 (EST)
+Received: from smtpin25.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 376FC1A0612
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 14:54:23 +0000 (UTC)
+X-FDA: 85611831606.25.8EED54F
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+	by imf05.hostedemail.com (Postfix) with ESMTP id 164C710000F
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 14:54:20 +0000 (UTC)
 Authentication-Results: imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=I6rsIt3R;
-	spf=pass (imf05.hostedemail.com: domain of olsajiri@gmail.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=olsajiri@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798899060;
-	b=ULL1juO7iVMbLc/I8/v3CkiAMO/07a0GtIVDzwfhVapGIprn6ehX3oRE8QuJHsasIgEDpr
-	aJaXXL5svkJTa+6G2jiWPe+tZnFCBBvfEYkK6KVKgNdMVp+rn8PI++GvBrF0dvehYlmhcv
-	7yGKbr9shV6yu49bvEGFK1z3t4gw2yc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798899060;
-	h=from:from:sender:reply-to:subject:subject:date:date:
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k4QFybeH;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf05.hostedemail.com: domain of devnull+ftruncev.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+ftruncev.gmail.com@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798901661;
+	b=NmIgIWbOCE/sF4kUBRYDOTm/KxZwp6n2wWjF1EJBuPcFXhCZjaajhIBt619nnW6Bpm9mdV
+	cs8EVlUtX1+exLSZB7cMQeY93JQys4l3RjUdcKCM4cnclMK5S5VMcQZVcsFTvmA+QHXvsX
+	RitgUoWo7cuudpDoxC5Bz1NIosRrMGY=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798901661;
+	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=x7v3FWcYxN/4vLMgFWUbwm4EgjQr162mMxpyk2HUWno=;
-	b=1jp3BHh9E5e9zVhjyCn2vD6GXrAsGegQ6NiQjplB+WHLgcbYtytD5z0DRHXQC3NcnuYEl/
-	+57as4BzqOiYf0mozmTueoJgYrhy8Qy7+Git8ApyXQxVyjjLRxaGbBBSJcqY/GQbdH72Fr
-	2Vgw11P4blBcU3y/iNiTRXdkSOCU1/4=
-ARC-Authentication-Results: i=1;
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=gul3inQ+1+hR/4aQ3drm4U8ONrPMjeVpjPtjB15gRcQ=;
+	b=hntCx2U2QLU6mGj8glKPVNVVPfQkm0Rtj98AGFQWIpkyzjFTzjtg3tLDqoy1dsr7FBa5zQ
+	kdwMRzEJVWzAClMUfYw1ZWUmv4cGIWILIu2XS3Fy2s86ohkvWegP3LUIZtrixHR+LqEy2F
+	LvtuoHm8BrBbHrb0lqOS8RCehgcb+oI=
+ARC-Authentication-Results: i=2;
 	imf05.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=I6rsIt3R;
-	spf=pass (imf05.hostedemail.com: domain of olsajiri@gmail.com designates 209.85.221.44 as permitted sender) smtp.mailfrom=olsajiri@gmail.com;
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f152bd44b5so5009560f8f.1
-        for <linux-mm@kvack.org>; Sat, 02 Jan 2027 06:11:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798899059; x=1799503859; darn=kvack.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x7v3FWcYxN/4vLMgFWUbwm4EgjQr162mMxpyk2HUWno=;
-        b=I6rsIt3RzLP2wDawHWWgKtTmYPFnK/st51ogmt95F42GPaUMCOGnJr1J4/H0s0ZGe5
-         WwAteiXpfDckjqmlnl6ElvbBaO4MEs2JKHMjHiEDfX4MwpL+ZTxChgQS+IOC7l4FYVcn
-         pKSe98p68tmgxs4LnK0cWZSIhFFtbQx1/sYf44nANXNEu+LLCQbyC7WI6QhRHTs+zOIB
-         5JMwu9VIh+UH4DdDHTY7ANRZpMdlx01LQc96JZzOsXB8rtM9oVKFCYPL6PRI6d9l9sfg
-         8mcljAJqfr3KKjbOQNjZEWZEaCpCOs4y1yb/kJXoTKhtrbEKPbUr7jr79sjBq7fXqm3D
-         hqMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798899059; x=1799503859;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x7v3FWcYxN/4vLMgFWUbwm4EgjQr162mMxpyk2HUWno=;
-        b=Qea4/d0kNSyXO3lspeGmb5D/0ZO4DaQRQ9ByGJh8MJnGmA7n2CmIT5KrBJ0iPUM2kK
-         gsNB3/0ddavZAQ3vtz+g1SgIJ89slRWx329mAdvyJAvkkvUCehCdMBKPIuQKehOJuReF
-         7aqA8Wyyx0zievywJ56xc5T8wofi6btxu3aITLcJwcfG5q/9NX169hm9UHuE6dCPLqaZ
-         CpI0suwHG1PdHyT/sHUXkOvTDbxTrjWmR4z4gV8bs2g3eOUxS0VcbNsAt1lNBAJb8jX+
-         bQUJXokaWpSSb3vZMYBrgRxN9zHQinisCB/L0kXx8n8ikKktT3EH6FH6Q5KvHi2FMXx3
-         stZg==
-X-Forwarded-Encrypted: i=1; AL+hErFR6NlJDzJv/w4Z8JY+qDnsSarzR7Uvgqis86rjG5oQ6rEw7qBplM3WYylE0ilMWk4uxuh7Z7u/rg==@kvack.org
-X-Gm-Message-State: AB4q+uGdeevc10caVDBu9UBZDZRwk7PoJYycSP7PouTi7emYA2m/mUBE
-	ED10lr+KXE77toiYO5kgRu2IzBhimxqq4HYbPN4PD0DKJUrENkmP7l6o
-X-Gm-Gg: AZFdTZcmfXlsf3ZvQ4jpMUImUyYYK0DuqmJy04Ko9WHFAv+tzo8CHcIb2m1QsVvcErI
-	4SEdvYcj69QPQnHgEROw0YFvoO0H/TfGB8nCheV3Rygmt+U6WkupFHNaygUGHtxRdeclEHaVCpm
-	Ot+f1Mo8xVpxXsjnznXgneLjzNPtzDDwKwTu4YCU40FYp1b1fY4EgmYZ4+RcTGzXLV9puS+abdo
-	07jeAppExAIqr5ZIo8Q3Iz6W57xcEjML2T9BRWOqxPwZhkLlfKD/Rw791qjCA/WHyDZB55HuPV6
-	gplhv0qKzT67mfsCpuqukE0eaduJdUS8ujkiN39iR8aumyyesLJi2PJB7746EZ0Y8F6hoMvPQ/i
-	JG/4Ym5JG3xBM2WTG3ESCB9AScRCVvL3G4olXTlhMneypy/sXe0qaZzKACSqTNqVp7OVRGi/6Ty
-	qGw2IL+Cz2b9Fd5BhSy0OjuK+Fm75bzME1t96bKop7nXj2w3YAX03EhzraPwHRl7d/9fmXvWlOy
-	I4JMOVFAQoDweyUC3Kxfkveq8nYYzSUcxZaizyv6JOMdrbcvgS3EaOLXMUhs1n3mSu+q9GKcAYN
-	A78npbEfF4YZvhXZvpvLr24=
-X-Received: by 2002:a05:6000:4b07:b0:4d7:a608:3795 with SMTP id ffacd0b85a97d-4f00dbfc839mr55472722f8f.23.1798899058471;
-        Sat, 02 Jan 2027 06:10:58 -0800 (PST)
-Received: from krava ([2a02:8308:a00c:e200::25dc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a620sm58827134f8f.2.2027.01.02.06.10.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:10:58 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Sat, 2 Jan 2027 15:10:55 +0100
-To: Chris Down <chris@chrisdown.name>
-Cc: Jiri Olsa <olsajiri@gmail.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>, bpf@vger.kernel.org,
-	linux-mm@kvack.org, Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Federico Di Pierro <nierro92@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	"kees@kernel.org" <kees@kernel.org>, Jann Horn <jannh@google.com>,
-	adrian.ratiu@collabora.com, Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>
-Subject: Re: [PATCHv3 bpf-next 2/8] bpf: Add user memory kfuncs
-Message-ID: <azkFb_InMGsvx-cL@krava>
-References: <20261105102343.311331-1-jolsa@kernel.org>
- <20261105102343.311331-3-jolsa@kernel.org>
- <af5933f4-4306-41d6-a5de-c78d1aedbf75@kernel.org>
- <ay_cEM8Cbzp4j1ZA@chrisdown.name>
- <azBGOkzK6Ekvuheh@krava>
- <azFFY6JPXG5F35PT@chrisdown.name>
- <azPFIhbC8IyWC43v@krava>
- <azPsLquASVObKnHO@chrisdown.name>
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=k4QFybeH;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf05.hostedemail.com: domain of devnull+ftruncev.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+ftruncev.gmail.com@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 68E204012A;
+	Sat,  2 Jan 2027 14:54:19 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798901659;
+	b=ihpdOFEzb+rx1N8DxCykg/A/xhkmqz/qnS+VDsaQ1Jl5GaUVj1yb8mgb+vTeV5oO9hyJ
+	 0cpn7z2YRArpKq9/AwAkubUV8tAaCU0ZVfj/v3T+Q7aYuEpo1DcYnL9OAKxAeA9LRBvN1
+	 KryHzQwzqiuBT4bX8OLBued6MxE1Ng1ZAFuxMgTuSnYI1qfXz+2UH8MQyKO4MMTgWEvu9
+	 oB3VIz//p3XamxkRWolDh/3PD6COpkrdijZZjdV7KPQBS006hLlVCnJYHtu/ArHCS/kgu
+	 eld4nJe6w8K9fkehnl+TVjCQ8ZehhbGTVHB3UYRI7CODMQkpHPwB5XESnL2IWdL5l2A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798901659;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=gul3inQ+1+hR/4aQ3drm4U8ONrPMjeVpjPtjB15gRcQ=;
+	b=QLdMMo6yAUbvN1jFfip1Ob8DOL47NI+MbH75yVkrkYDGSkfXzfBq7/SNyeAFDyZtqh8G
+	 FI722roZyd8npnF2sKJapo04kh/B09AxkB4zxEIsnEE0xieP7+FQiB9a/hdBd2bGsDUot
+	 EzwEWic0/fyqYiy5cxWi1pSAirVcEK7b9wfG3k+4FBYjcpeVMPlesHlW4cXnplPqOIlJz
+	 fGdaOCp8QlDo0aOSonseNPgLbc7aXuyevaOR14o9ebZSd15di9VQuqtfiiEB3c0pq89WI
+	 bKTRPBHL0OO04vbns0PvPm5OA8rhm72Ei8q1vJxfg6H6a6HKfKrVmTwnN7Yp0Ft8QVQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BE1471F000C4;
+	Sat,  2 Jan 2027 14:54:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798901659;
+	bh=gul3inQ+1+hR/4aQ3drm4U8ONrPMjeVpjPtjB15gRcQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=k4QFybeHuKYAeVlpn8flehLJMSS7yEz7Gm8XvfMrrlBvjayzjpIR9C0u6+tww6NT4
+	 D7LNjEqv7EjsIWyZtLQPRHLlBIKWq9E6q+RvCr8JZX06gml1DBOiuTcvAM8RcAqsuo
+	 e8rlXJF7qqUHadJuLiFDTer0Y2f7adfyhxDogHb1QJ0xPYGO+vIFn61pZ4gUbVIjmq
+	 QXXx8yj98JYHYeBDR5Z85e2ZAXl2z0JtSVc/U3s8W1wadp6qeEI8jGwWvUs1hnmwWa
+	 VxVQSfFGoX+wYVOaPDpJ8tWINTmT0L2l77qZeGLJ3Yk40oPqRvi62vbf0bsXQjsoZx
+	 poLBcNRj/B1MQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3BF19595E0;
+	Sat,  2 Jan 2027 14:54:18 +0000 (UTC)
+From: Fedor Truntsev via B4 Relay <devnull+ftruncev.gmail.com@kernel.org>
+Date: Sat, 02 Jan 2027 08:54:18 -0600
+Subject: [PATCH] mm/rmap: batch TLB flushes in page_vma_mkclean_one()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <azPsLquASVObKnHO@chrisdown.name>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270102-mm-rmap-mkclean-batch-tlb-v1-1-c41dd0132d1a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAJkPOWsC/x3MwQqEIBCA4VeJOTegbmzaq8QezB1rKC00loXw3
+ ZOO3+H/L8iUmDIMzQWJfpx5jxWybcAtNs6E/K0GJVQvpFAYAqZgDwyr28hGnOzpFjy3CTsjvXb
+ m9TZaQ+2PRJ7/z3v8lHIDixQsPGsAAAA=
+To: ljs@kernel.org, david@kernel.org, akpm@linux-foundation.org
+Cc: lance.yang@linux.dev, linux-mm@kvack.org, riel@surriel.com, 
+ vbabka@kernel.org, harry@kernel.org, willy@infradead.org, 
+ liam@infradead.org, linux-kernel@vger.kernel.org, 
+ Fedor Truntsev <ftruncev@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798901657; l=5642;
+ i=ftruncev@gmail.com; s=20270101; h=from:subject:message-id;
+ bh=GRts7LAwE1crk2HAJKhMo0Qdy/sNrjfw8/er05kUj1g=;
+ b=ndQaC7AUqYE0sgJgyrJa/J2o3BbdYbrmT8U20oJn11jkauxDz6BPZNUr0qpKbkQbvMoI8/n5A
+ ya+XHxZUO5MAunepUnw1JBTqvs9Crmm9Ox83EFCBWrgFto/jZ5+3+Dt
+X-Developer-Key: i=ftruncev@gmail.com; a=ed25519;
+ pk=gOiF6ZDBg7UvEnd2gP8u7/MWbBAQrRWPdd7GOrA51t4=
+X-Endpoint-Received: by B4 Relay for ftruncev@gmail.com/20270101 with
+ auth_id=2089
+X-Original-From: Fedor Truntsev <ftruncev@gmail.com>
+Reply-To: ftruncev@gmail.com
+Content-Transfer-Encoding: 7bit
 X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: 5485310000E
+X-Rspamd-Queue-Id: 164C710000F
 X-Rspam-User:
-X-Stat-Signature: 1yk9y11836w8pabj17usr5w1knhpanta
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
-X-HE-Tag: 1798899060-504420
-X-HE-Meta: U2FsdGVkX186pM/xmCoI/cR8d/kOUWMVZouSPBMuAIyFUgBvNcqz5Y4uzuCU056G9vskD+xfdmrsCmP15yHuK13IMDd19K6Df+lZjqqbBlfeAFdjdigQg4YhCk3mO8AkOPzK1rRPGL1A4gn36KnbiS+aCk/6lWyZWUlHqujn6vItE4QY/6MlPa28k+sIxW2U0ucr05WqBvk6iXKk2zqPdDU/wHW2hzFb+fJ03rOyKliVBiTiBRvXhXGhiGDA6et8GdK1pPTUXxKGsv2pT33UI+2lmG81OeDmy1h1W0ukHovuBd2OJH72mPTZBITuKQT3kAw0xPvfDwO9Do1jVEq6SxJcETzpAM8N0suU8JRSfHYKddMCMcpbLJDFOQDau+Fhap6PBWJRSzAjacJjx7Q2MmMP3WRbP6h+uO9bWnWmBXIQHVkCl+OwQn7kGM/xmPTqLGo4ec3tv1llLJ7g0TtpWSjz527gEUqk86GFhjv+bh3TAlpkymNvivmRHRJWS0y0kaQJGyP8P2EVsz+/7IArpuC/Jyci+cKtc2UaDD8BN01rbAM5P/pQ+CIVeEG6M1xKEc9RGbi25YIZ/KOspSVFPYUfTFyWSrVcqxRDMPn54MP6429bNjXdOiwcTTVcLloNLj41VUNTgS8cbqIWhKmzoB0DUmbTwI64U4/tCdzlGHe8YAqO03MaTk22nyj/PlmBvHclyU4Qw6GD1soHZbJPG2TM+uiC6mVfTenlTgqZqIFmoLqh2jqwMHUh+LulHncfwi4KHYk6wR8hjHO9f/T9SVU4Rn19LqjDzt7AtggrzJuP1btHr977MM+8cVacRRsZd8S5PI1j+d64p/kLVQCzgttbukCjYAt/9E7sGnVKfDLURRehMVFoUKaRIJRDWIKCl3AgxytTNN/LkxPepOOahZ/03G6jpFo2AlUwJ+vATI+n7oJ6N3RE4b4nJ3xsRhQrIDkwojfHtyFp8l/apFi
- G0AAbvFN
- /br2+9usr6QbG1Yvt3GUqIZDo6bvX//pPKlZ0074Hdy6Rz+8/rstUWpGwEXprhh2apKx0/wrs2y/IXMQ0UU8WwrCIkcUfhuGHNNfL0aqEjZ7I9mNbx5Iks/umk4m22CR+5Ce1lL+QntahyhHJvUNqUb2wSxedtn+fxGN6QHEpCYGwyc0DoGz7yOtZ0ygP51Mfvce5D/hVccBY29yIZEFrxfCjiZFTSNMjwXnevVqjidG35JjH+5YYkjNGKE7y5Dw/jmbO4Js0Oo3yEnWLoT502KUpCMztk44UP8ZK8xlKWDrIT+ZG+0naMrsyxzdv8WYz+RXfAg/5FMtgpC733AQ+HVUHWu+VJ+mYlcpfBM0W8Ic6fB1aWca29zG5bQPlBNE188Soxx5T43dFqt3mW9+EkzihdAqzAOMWjn1tjzNxxeg7FJqBwZTEvvdjG565VZyJTha+akrMzwCqvbZ0oFK/xXPZ8M/kw/ndLNgTgs8iJAgDUUs6n7jaOhJw3/7UJrtv6o+/C/LB6gzZD73UW40lJL+F0gJdz8ub+bN0EiwjeNHOP+Fi0IpZLx4lnBphgzOQV1cw2MY4mHk7JWO2xVJuyBJq918dA2OJRozESBHi9Z5uuxJDo+PK5AFDHIvTxXp9RN/Qz9pNW+5jLQJwibFvrxoquXiv05C6MpVXjWm3FjhubLPdIGiSb4l0y8b4qrE8f1kTx5lyeuIuOFAJWWGu2dwlFKF3sZ0jFfq7I8s2jwohMyD+7KtIST+QUn1zAKDdHT8f/j3u4TSozUjuyTCttWi+2t1yDyFWg5QNEzaOI5kpCSXngGH2+aRqPRmreowyVzd4sfRBHMJmsWsTJG3RTfD91hLGtXEK1xDFYMC6i1J5InrGIoaYrM0yTg==
+X-Stat-Signature: hd9ynw1xzqtqn58gn79mr3cmwx47o3r5
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-HE-Tag: 1798901660-336896
+X-HE-Meta: U2FsdGVkX1+xVTyFuWirxdb+FhbGE06NUNiQOgtZ/rNGkTD44rxIFvIIaAshx50d1erKNwcSjccSG2RTevzUeonC4H2hCoFA7sQPOOWkN8OPr2lSIhIzQ6G+XJFBFBpDOgXszczsyops5Yg0deVMKDFvrfgsIZt0BaVXptCWNuohMosZBMGO6sjOGdGpXJ2vwyJQ0ieXbz91NOpbHyulYZKgzazY4ZILuPZ0zHC512ppiLxJ/Yysu49rrMDkqzy3fYYPOMAsYZA8CM91bHIaEOWeek3KWM/xuAiy1KwAG7imbYdOEkUr6GlUA2YkzC+oC7nGZtPWhhQG0RxoW4iJccn/hFoTa8cArc+mnhKWL0vN59lNXmpRRPQd8VFz8p/zjP/H0KY0izXEkCD83P7mt6t7/xy9UccNdyMmkZflc60bTeYAt85hMJFvtGO7RgW2flJr9W7HwPZzoPyzz7ccURPAZPGPv1peYRBr7yp7ZPVuqi6qEtu/UmlgHmgZKL/A8jiDtnoZ9OD8aW/eQ4MiLCc7roJEi7lIEyEdL5mGoRhfs/zgIQ0bEZ97qrcQwd63Fz1uVaCNFezSFCASSW9SwNQA7TYLCJH6Js+lr8rV7Y3NhOIb563ySKz6Mf5n0VPzI8LwO5s6Prg8gBQj+crhgHiUAB6E8RfZXRC3WnxtbmlvIO0E2CXLdJCde7VrnkKdTDfqLn5U9Q45qOatpg6NkOMj33nuz3niQ2rev2YOr/j7w5k73K4+E2s8Cj9OEaXP1OrIHe3g9y/933HqnLUuHvkghlXfCE7H+ZNCWA5LUfuI8taSPZNr10lbX551YdsVbQsp5N71Ocs+Dg1QmukhZ67/FRaeejSDIVpIoswEk+oh0eskv+BwlMQUbFR5gG5GGGKnOFiKY39xhy16McIO4DhhpCqAixnvHWReb82UwaL8SjZVFYshnKm5ouic0dIhmQ3evdYqTkA/FERSJaC
+ aYdkf9W1
+ DyOuFXnYX65C6b13u43+BNBqT3Pq9WE1be+WKdFj+IY7TFXVMn+pi00hxn+uRC98FU2mcce5aOVOYLBKUb0ZakjFSpB6w4F1sPeLOgt55QBcHqnkpjvTerOOacHOSFtJnGKR4jtMPloSRg2zvzZ1BA7vIZZt0IfOWdNqjwQV9hePWP9jyB1JZRiaC+kJGFqnYogqLtgxWxAzxkSuYNWuTDb+250DmyjqUjg8Dyp22Gcln91DVhHd6xCJaj3xh8NxnI0/SXAAbD418UM/Bj9nK/G3oueYZymFeEgA8nCy45t13l6E+mXPaWquQKDIRH3Pey7CdNFxVi7azQRbaSOGQ1mw7iRMPuMcNN74S+CCvXPs2NlEG/GvkfSFVdf9BT91cTEn01QfWOgnLfga8siVhQ0m9i9DSJjE2rPrcGcAhVSqOLYjUWaL6P6U/Mp3osv12SJM+eDGp2UPqkROucC4KfZc70o5BG0I2UtTWWQcPIDtOrEpJucOorSWy2zgBg5V8EFrHHs0NYSqsseT4FvIAgxlLPgGA1gbV9QFggIBgJ5HsX7Z32KPlp1fza30HD//64HmljPBjNJ7Ir/KvvS3NinJAFVuzOi11RqpDe0+f+EjpTiQz9zsiGARMuMfc8gCoSbGeOLBtDTNFf9hRA9TZapVXl4utqc7QbUjy9fxqSl6rCqP0jAtydkyJLQsjBusA252jXueHKpnmr3k/GSpA85drV4sBozb4IEjOQ3sAf83NUzReZpR5FPIAwaJrnl2BXBTGSW7DurucWa1f8aAwIm9NQT/cmkmTMw09ubz87/6SzEbGHkyVYKhPko74/kbfMTvc1d8V1FDJGV80o/fWmdKerLLj2WUFgMxr8xtOxQxz24Yn0EyMzLnssu6ThqqIrXUsjqlYiAl1s0YhKZjKBxuU2RI05vAhc1rMaPCW4V69/2GrDBfmxkOA+fimWvce6U+W/6P2xa/8jzaHalMK8isZknOA
+ /66yJx3g
+ i4+G6xgwk40w3ri4ghGMP6Z114ouNdtWEr+G7A7OmFgny8k1If5SZVmoe8nqDlng
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -145,168 +140,161 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 05:21:50PM +0000, Chris Down wrote:
-> Hi Jiri,
-> 
-> Jiri Olsa writes:
-> >data is written through the file before it's mapped, so the
-> >process never has writable view of it, there's no rwx mapping
-> >and no rw- to r-x change, so it works with PR_SET_MDWE
-> 
-> Thanks, this looks much better to me. A couple of suggestions:
-> 
-> - kernel_write() applies the target's RLIMIT_FSIZE, so if that's 0 (eg. in
->   sshd's sandbox) the process gets killed by SIGXFSZ. Setting i_size and
->   then filling the file with shmem_read_folio() avoids that.
+From: Fedor Truntsev <ftruncev@gmail.com>
 
-right, I can reproduce that, fixed with shmem_read_folio
+When cleaning a PTE-mapped large folio (via folio_mkclean()) or a
+multi-page range (via mapping_wrprotect_range()), page_vma_mkclean_one()
+currently calls ptep_clear_flush() on every single PTE inside the
+page_vma_mapped_walk() loop while holding the PTE spinlock.
 
-> - memfd_alloc_file() doesn't check vm.memfd_noexec, you can pass just
->   MFD_NOEXEC_SEAL instead, since one can still map that r-x.
+On multi-CPU processes with shared file mappings, writeback / fsync() /
+msync() of a single 2 MiB large folio fires up to 512 synchronous
+cross-CPU TLB shootdown IPIs under the PTE lock.
 
-ok, changed
+On architectures that use the generic ptep_clear_flush()
+(!defined(__HAVE_ARCH_PTEP_CLEAR_FLUSH)), batch PTE TLB invalidations
+when pvmw->nr_pages > 1 following the same pattern as
+mm/mapping_dirty_helpers.c:
 
-> 
-> >it can't touch existing mappings
-> 
-> Are you sure?
-> 
-> It looks like bpf_user_munmap() still can, at least, I don't see any reason
-> why it couldn't.
+- Bracket the walk with inc_tlb_flush_pending(mm) /
+  dec_tlb_flush_pending(mm) so concurrent walkers observe the pending
+  flush.
+- Use ptep_get_and_clear() + set_pte_at() inside the loop and track the
+  dirty/writable virtual address span [flush_start, flush_end).
+- Perform a single flush_tlb_range() after releasing the PTE lock and
+  before mmu_notifier_invalidate_range_end(&range) (flushing the full
+  range if mm_tlb_flush_nested(mm) is set; single-page walkers also
+  check mm_tlb_flush_pending(mm)).
+- Preserve single-page (pvmw->nr_pages == 1) and arch-specific
+  ptep_clear_flush() behavior unchanged.
 
-right, I meant just the new kfunc.. bpf_user_munmap can unmap anything
-and together with the new kfunc we could get new code mapped in place
-of the old one
+Tested on Linux 7.4.0 x86_64 KVM (AMD Ryzen 9 7950X, 16 vCPU,
+CONFIG_TRANSPARENT_HUGEPAGE=y, CONFIG_LOCKDEP=y, 0 warnings) with 16
+threads sharing an mm, dirtying a 32 MiB MAP_SHARED file on Btrfs and
+running msync(MS_SYNC) across 5 rounds (2 interleaved pairs):
 
-I guess we either somehow limit it to mappings created by the kfuncs
-or remove it
+  Pair 1:
+    Before: 21684.56 ms (4336.91 ms/rnd) | TLB IPIs: 289,909 (57,981/rnd)
+    After:    441.66 ms (  88.33 ms/rnd) | TLB IPIs:   3,883 (   776/rnd)
+            (49.1x faster msync, 74.7x fewer TLB shootdown IPIs)
 
-> 
-> >it uses memfd_alloc_file/memfd_add_seals, which so far only
-> >memfd_luo uses, I'm not sure that's ok
-> 
-> I think so, but I've copied in Hugh and Baolin in case they or David would
-> prefer something else.
+  Pair 2:
+    Before: 15359.04 ms (3071.81 ms/rnd) | TLB IPIs: 310,851 (62,170/rnd)
+    After:    524.41 ms ( 104.88 ms/rnd) | TLB IPIs:   4,120 (   824/rnd)
+            (29.3x faster msync, 75.4x fewer TLB shootdown IPIs)
 
-thanks, the current version of the kfunc is below
+Verified data integrity with a 12-thread concurrent dirty-write +
+4-thread concurrent msync(MS_SYNC) stress test followed by post-msync
+write-protect re-dirtying and drop_caches=3 disk read-back across 5
+rounds (20,480/20,480 pages matched, 0 mismatches, 0 lockdep warnings).
 
-jirka
+Compiled with W=1 (0 warnings) for CONFIG_TRANSPARENT_HUGEPAGE=y/n and
+CONFIG_MMU_NOTIFIER=y/n.
 
+Signed-off-by: Fedor Truntsev <ftruncev@gmail.com>
+---
+mm/rmap: batch TLB flushes in page_vma_mkclean_one()
+---
+ mm/rmap.c | 44 +++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 41 insertions(+), 3 deletions(-)
+
+diff --git a/mm/rmap.c b/mm/rmap.c
+index 93355f076..e3fb9125e 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -1123,16 +1123,26 @@ static int page_vma_mkclean_one(struct page_vma_mapped_walk *pvmw)
+ {
+ 	int cleaned = 0;
+ 	struct vm_area_struct *vma = pvmw->vma;
++	struct mm_struct *mm = vma->vm_mm;
+ 	struct mmu_notifier_range range;
+ 	unsigned long address = pvmw->address;
++#ifndef __HAVE_ARCH_PTEP_CLEAR_FLUSH
++	unsigned long flush_start = ULONG_MAX;
++	unsigned long flush_end = 0;
++	bool batch = pvmw->nr_pages > 1;
++#endif
+ 
+ 	/*
+ 	 * We have to assume the worse case ie pmd for invalidation. Note that
+ 	 * the folio can not be freed from this function.
+ 	 */
+ 	mmu_notifier_range_init(&range, MMU_NOTIFY_PROTECTION_PAGE, 0,
+-				vma->vm_mm, address, vma_address_end(pvmw));
++				mm, address, vma_address_end(pvmw));
+ 	mmu_notifier_invalidate_range_start(&range);
++#ifndef __HAVE_ARCH_PTEP_CLEAR_FLUSH
++	if (batch)
++		inc_tlb_flush_pending(mm);
++#endif
+ 
+ 	while (page_vma_mapped_walk(pvmw)) {
+ 		int ret = 0;
+@@ -1154,10 +1164,23 @@ static int page_vma_mkclean_one(struct page_vma_mapped_walk *pvmw)
+ 				continue;
+ 
+ 			flush_cache_page(vma, address, pte_pfn(entry));
++#ifndef __HAVE_ARCH_PTEP_CLEAR_FLUSH
++			if (batch) {
++				entry = ptep_get_and_clear(mm, address, pte);
++				if (pte_accessible(mm, entry)) {
++					flush_start = min(flush_start, address);
++					flush_end = max(flush_end,
++							address + PAGE_SIZE);
++				}
++			} else {
++				entry = ptep_clear_flush(vma, address, pte);
++			}
++#else
+ 			entry = ptep_clear_flush(vma, address, pte);
++#endif
+ 			entry = pte_wrprotect(entry);
+ 			entry = pte_mkclean(entry);
+-			set_pte_at(vma->vm_mm, address, pte, entry);
++			set_pte_at(mm, address, pte, entry);
+ 			ret = 1;
+ 		} else {
+ #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+@@ -1179,7 +1202,7 @@ static int page_vma_mkclean_one(struct page_vma_mapped_walk *pvmw)
+ 			entry = pmdp_invalidate(vma, address, pmd);
+ 			entry = pmd_wrprotect(entry);
+ 			entry = pmd_mkclean(entry);
+-			set_pmd_at(vma->vm_mm, address, pmd, entry);
++			set_pmd_at(mm, address, pmd, entry);
+ 			ret = 1;
+ #else
+ 			/* unexpected pmd-mapped folio? */
+@@ -1191,7 +1214,22 @@ static int page_vma_mkclean_one(struct page_vma_mapped_walk *pvmw)
+ 			cleaned++;
+ 	}
+ 
++#ifndef __HAVE_ARCH_PTEP_CLEAR_FLUSH
++	if (batch) {
++		if (mm_tlb_flush_nested(mm))
++			flush_tlb_range(vma, range.start, range.end);
++		else if (flush_start < flush_end)
++			flush_tlb_range(vma, flush_start, flush_end);
++	} else if (mm_tlb_flush_pending(mm)) {
++		flush_tlb_range(vma, range.start, range.end);
++	}
++#endif
++
+ 	mmu_notifier_invalidate_range_end(&range);
++#ifndef __HAVE_ARCH_PTEP_CLEAR_FLUSH
++	if (batch)
++		dec_tlb_flush_pending(mm);
++#endif
+ 
+ 	return cleaned;
+ }
 
 ---
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 90c114d9bbb4..67842f913a08 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -34,6 +34,10 @@
- #include <linux/mm.h>
- #include <linux/mman.h>
- #include <linux/limits.h>
-+#include <linux/memfd.h>
-+#include <linux/shmem_fs.h>
-+#include <linux/highmem.h>
-+#include <uapi/linux/memfd.h>
- 
- #include "../../lib/kstrtox.h"
- 
-@@ -3894,6 +3898,91 @@ __bpf_kfunc unsigned long bpf_user_anon_mmap(unsigned long len, unsigned long pr
- 	return vm_mmap(NULL, 0, len, prot, MAP_PRIVATE | MAP_ANONYMOUS, 0);
- }
- 
-+#define BPF_USER_DATA_SEALS	(F_SEAL_SEAL | F_SEAL_SHRINK | F_SEAL_GROW | \
-+				 F_SEAL_WRITE | F_SEAL_EXEC)
-+
-+/*
-+ * Fill the file through its page cache. We can't use kernel_write(), because
-+ * it applies RLIMIT_FSIZE of the current task and sends it SIGXFSZ.
-+ */
-+static int bpf_user_data_fill(struct file *file, const void *data, u32 size)
-+{
-+	struct address_space *mapping = file->f_mapping;
-+	struct folio *folio;
-+	size_t offset, len;
-+	u32 pos = 0;
-+
-+	i_size_write(file_inode(file), size);
-+
-+	while (pos < size) {
-+		folio = shmem_read_folio(mapping, pos >> PAGE_SHIFT);
-+		if (IS_ERR(folio))
-+			return PTR_ERR(folio);
-+
-+		offset = offset_in_folio(folio, pos);
-+		len = min_t(size_t, size - pos, folio_size(folio) - offset);
-+
-+		memcpy_to_folio(folio, offset, data + pos, len);
-+		folio_mark_dirty(folio);
-+		folio_put(folio);
-+		pos += len;
-+	}
-+	return 0;
-+}
-+
-+/**
-+ * bpf_user_data_mmap() - Map a copy of data into the current process
-+ * @data:     Data to map, in kernel space
-+ * @data__sz: Size of the data
-+ * @prot:     PROT_READ or PROT_READ | PROT_EXEC
-+ *
-+ * Copies the data to a sealed memfd file and maps it privately with
-+ * vm_mmap(), so the mapping is never writable. No mmap(2) syscall is
-+ * made, so seccomp filters do not apply to this mapping.
-+ *
-+ * Return: The address of the mapping on success, or an unsigned-long
-+ * encoded negative error code.
-+ */
-+__bpf_kfunc unsigned long bpf_user_data_mmap(const void *data, u32 data__sz,
-+					     unsigned long prot)
-+{
-+	unsigned long addr;
-+	struct file *file;
-+	int ret;
-+
-+	if (!bpf_user_mm_ok())
-+		return -EPERM;
-+	if (!data__sz)
-+		return -EINVAL;
-+	if (prot != PROT_READ && prot != (PROT_READ | PROT_EXEC))
-+		return -EINVAL;
-+
-+	/*
-+	 * MFD_NOEXEC_SEAL memfd is in line with vm.memfd_noexec sysctl
-+	 * and can still be mapped as executable.
-+	 */
-+	file = memfd_alloc_file("bpf_user_data", MFD_NOEXEC_SEAL);
-+	if (IS_ERR(file))
-+		return PTR_ERR(file);
-+
-+	ret = bpf_user_data_fill(file, data, data__sz);
-+	if (ret) {
-+		addr = ret;
-+		goto out;
-+	}
-+
-+	ret = memfd_add_seals(file, BPF_USER_DATA_SEALS);
-+	if (ret) {
-+		addr = ret;
-+		goto out;
-+	}
-+
-+	addr = vm_mmap(file, 0, data__sz, prot, MAP_PRIVATE, 0);
-+out:
-+	fput(file);
-+	return addr;
-+}
-+
- /**
-  * bpf_user_munmap() - Unmap a range of addresses of the current process
-  * @addr: Start of the range
-@@ -5347,6 +5436,7 @@ static const struct btf_kfunc_id_set generic_kfunc_set = {
- BTF_KFUNCS_START(user_mem_btf_ids)
- BTF_ID_FLAGS(func, bpf_copy_to_user, KF_SLEEPABLE | KF_PERFMON)
- BTF_ID_FLAGS(func, bpf_user_anon_mmap, KF_SLEEPABLE | KF_PERFMON)
-+BTF_ID_FLAGS(func, bpf_user_data_mmap, KF_SLEEPABLE | KF_PERFMON)
- BTF_ID_FLAGS(func, bpf_user_munmap, KF_SLEEPABLE | KF_PERFMON)
- BTF_KFUNCS_END(user_mem_btf_ids)
- 
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270102-mm-rmap-mkclean-batch-tlb-491f8c936988
+
+Best regards,
+-- 
+Fedor Truntsev <ftruncev@gmail.com>
+
+
 
