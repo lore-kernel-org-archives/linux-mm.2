@@ -1,140 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96EDD606A685
-	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 07:46:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 171EB606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 07:46:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXIwPpTg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PpVvpbHH
 Received: by kanga.kvack.org (Postfix)
-	id 255566B05B9; Sat,  2 Jan 2027 02:46:43 -0500 (EST)
+	id B1C636B05BA; Sat,  2 Jan 2027 02:46:44 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 219886B05BC; Sat,  2 Jan 2027 02:46:43 -0500 (EST)
+	id AF3376B05BC; Sat,  2 Jan 2027 02:46:44 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 01E816B05BA; Sat,  2 Jan 2027 02:46:42 -0500 (EST)
+	id 9919F6B05BA; Sat,  2 Jan 2027 02:46:44 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
-	by kanga.kvack.org (Postfix) with ESMTP id BF0C16B05B9
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 02:46:42 -0500 (EST)
-Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 10EE9A7FC0
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 07:46:42 +0000 (UTC)
-X-FDA: 85610753844.09.3EDA9DF
-Received: from mail-ej2-f7.google.com (mail-ej2-f7.google.com [74.125.228.135])
-	by imf14.hostedemail.com (Postfix) with ESMTP id 2F8EB100003
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 07:46:40 +0000 (UTC)
-Authentication-Results: imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=GXIwPpTg;
-	spf=pass (imf14.hostedemail.com: domain of topalemirfaruk1@gmail.com designates 74.125.228.135 as permitted sender) smtp.mailfrom=topalemirfaruk1@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	by kanga.kvack.org (Postfix) with ESMTP id 68AC96B05BA
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 02:46:44 -0500 (EST)
+Received: from smtpin21.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D23EA1C3D64
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 07:46:43 +0000 (UTC)
+X-FDA: 85610753886.21.A6A959A
+Received: from mail-ed2-f7.google.com (mail-ed2-f7.google.com [74.125.228.71])
+	by imf08.hostedemail.com (Postfix) with ESMTP id EE7DB160005
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 07:46:41 +0000 (UTC)
+Authentication-Results: imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=PpVvpbHH;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of topalemirfaruk1@gmail.com designates 74.125.228.71 as permitted sender) smtp.mailfrom=topalemirfaruk1@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798876000;
-	b=UiTyfPSXHx1gH2n3BMLRc8AJ4LPG/PUDhWs78YrTWPHi0Pl5yENIxIYKn+ot9n4YEsUtlA
-	ypsqmgDMsYx/996BDgiPbglsvS0dnE++L9Nj0vztAYlaNhbkjSERwHGLTNZQHkZJjz+Fqd
-	xAD+FvUOu+M2/7way1T89YUZaMzIzJA=
+	t=1798876002;
+	b=p/YVBnmJ+UYJXrACBF/TCvd4aRmYpppSiWp57FfTViwftn53NLIzgA9HI2dz7lMlnLbn/F
+	wckOcJgf9q8TjFzHiRuJQRXEUUrd3k3PUr79ZhuEVRKRS1YjR1ZMltfJagbSXpRdjGqLG0
+	f5PX3NtxvkshU1vVBh20kgVARrLVnr0=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798876000;
+	s=arc-20220608; t=1798876002;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=1cAsBYwhGnkY8mweEZcnyCOUMMQY6/RJRgUHXu7pAXE=;
-	b=4q0h3k/0hLbJF6YC15/Fu12xd1Msj6UihhUh0oBYtAkMfJ7QGRsB5vdvCDDggshyyd03Wo
-	IDa3BdRnO7f6yTcMStfFtop35j0iM5oIsiiqK3jMFJCZBhUiYjEafQNqAKFG45Exl51ZX3
-	x386CLw47wnU56cox6aaZiqf4QT3LGw=
+	 references:dkim-signature; bh=PqWj6k3+vmboeqFD3KunoiBcYvMe8tH4VFL8mwN0F4M=;
+	b=UJm68AYG2zoRZXxyKwsMbIHnK2CCq4OtRS6tPUcfCDID7uzKzEOup9W5ga52geVITNOZ2O
+	wL9I/xU3+dyecEzn/uCQoBhvNCqUkYcmH8xhaHjvxJqQYJR4syFmkkhSAEvYzilF2EiYsS
+	fW/bu+KYG4dtj9wjyJTyeI2+SEMlR+E=
 ARC-Authentication-Results: i=2;
-	imf14.hostedemail.com;
-	dkim=pass header.d=gmail.com header.s=20260707 header.b=GXIwPpTg;
-	spf=pass (imf14.hostedemail.com: domain of topalemirfaruk1@gmail.com designates 74.125.228.135 as permitted sender) smtp.mailfrom=topalemirfaruk1@gmail.com;
-	arc=pass ("google.com:s=arc-20260327:i=1");
-	dmarc=pass (policy=none) header.from=gmail.com
-Received: by mail-ej2-f7.google.com with SMTP id a640c23a62f3a-c5994662776so587445066b.1
-        for <linux-mm@kvack.org>; Fri, 01 Jan 2027 23:46:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798875999; cv=none;
+	imf08.hostedemail.com;
+	dkim=pass header.d=gmail.com header.s=20260707 header.b=PpVvpbHH;
+	dmarc=pass (policy=none) header.from=gmail.com;
+	spf=pass (imf08.hostedemail.com: domain of topalemirfaruk1@gmail.com designates 74.125.228.71 as permitted sender) smtp.mailfrom=topalemirfaruk1@gmail.com;
+	arc=pass ("google.com:s=arc-20260327:i=1")
+Received: by mail-ed2-f7.google.com with SMTP id 4fb4d7f45d1cf-6e2d0e6f4e8so652732a12.0
+        for <linux-mm@kvack.org>; Fri, 01 Jan 2027 23:46:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798876000; cv=none;
         d=google.com; s=arc-20260327;
-        b=T45ZdRllxlFAAWxDaajnZPwy+0TYdro10UMU+34GWimT/bqU8RsH86kU/d469ASMBv
-         ioA8nXhCKqi3bv3CSKhx0BQX9ETPKbYO0dWbyS3xx0g0DQl3EfqoPS6zW00XUVti/l4/
-         JMyoCn9/QX8ZaI8O95mgPMxoWxuzkpaAUbTAXFZEuSoU4yQL+SVpH521EFI/QgQ6u17k
-         YI8CdmMLeln8BZEMVYOq93s7/9zSPb/o88g0o2qaoN1hQtN1rVMSUNTyu2Pa7n7XfSDz
-         2wEenHd+MFc/ljQ65sx5WKl/fcEGOWvDyymWjkoEp7BmYaBKzC/psEE8Wa+sVtpdf7a4
-         KD5g==
+        b=YMpKLeSo2CEw3mPxBuOBDT7h0UGUnhTuM6YpjTqLA5SyxYMoMpr89r4FxYoFL/CIPP
+         qv4wT3RizT5WgeHhVUUOT1XJNK7eJdDN801JnzcMIJg1agg9VYRWFKXlUALAt7eyJaLK
+         DhDxQuQX0+UDIv4qTgF3Gh5wtSQL3M/VHmTWMDUsTtP48SqpG31NzNOUd5eNHMNgStci
+         Wt/FdLqWFncilBPtTHqIlzv1rh7GHitcV5XDJ4oPynRHEXbrWpaAYGCSnsTUD5jTbo2J
+         ygaMzv4DtfqyibGNkCPvBS7zBaQHO+GGi2bg6MThHy+Ka1znoc2S301XVSw27jDXsyxn
+         hJrg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=1cAsBYwhGnkY8mweEZcnyCOUMMQY6/RJRgUHXu7pAXE=;
-        fh=e+kQFBe1WOFj+uofRqSccv5ZU/iYbhoQkUYyXXw8B68=;
-        b=dh7Xh1PQ9YUl2G4K0Zy/hYOHViTkaEvc4aVeK0c4cpMi3uwABTicQinN7VbyrUARt3
-         QRE7s77k1bYcAh9y9285j/0wv1WBN9n20CIGRVduCReq7PQww6Iw+wdxPkU0hEaHNnG2
-         r0TaISGQljq0hHTuJv/Z0kf9ayFx2R7ZA+iMvtOYMuESeW4MBoHvWg1DJLlLEClNrPun
-         mH+sklWc4dUOO00WezAvRWggVw87pv2sx6g8dNAqHo3wqxaW0z5KXwfA6R5rH6izPYbK
-         CMivGJ0WMYgQModqpmlS5yq+24WdbMjWgGc+Z8LQGhZm9LEwJGwDDNLnWmEG/XRDFTAy
-         88JQ==;
+        bh=PqWj6k3+vmboeqFD3KunoiBcYvMe8tH4VFL8mwN0F4M=;
+        fh=dV0CkyomV16oNwtQ49N3+FS19LiqumHBAimP/Wnywfg=;
+        b=QoNBA7KWvV1ioQ76uowLD5uf0FJStQMkvaNeIQtqFYqsesJzCDUgXrDKONHTz5INsh
+         /b9C1a+H7q5rh+0Amd5a+5DYPxAK7DgkgCGTZbWfVfp6UZ+XTKgu0O+Cs/GY5qzQ0+Ta
+         AQwmTopzZiOdA+gTGhHAI7M5x4HP0sXfdzKRJeflAT4vdiTUmRnpIbn4WjUynCV3aIjq
+         BoGDHEimh1j1QUdW6Eqn87EhiliB9opGAWrsO6A9eiSOqxK91H8POmF68l64DglDzKo/
+         UAFBynC8XLOp9Bgmmn15kpkGwvFJXZdEHFik1HnaoYEmiaD329FUEV5po4mwCjxhhBWc
+         Mjgw==;
         darn=kvack.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798875999; x=1799480799; darn=kvack.org;
+        d=gmail.com; s=20260707; t=1798876000; x=1799480800; darn=kvack.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1cAsBYwhGnkY8mweEZcnyCOUMMQY6/RJRgUHXu7pAXE=;
-        b=GXIwPpTg5hKz0wqPxVgRc9MPZ7ysOi6L8AVA3LbtbtfzBB87A+r3TC0rEY0ErcJDP6
-         refepsizRafafcjNI6QWRmGaJlMfSWZhEdNZj3Gn/BYC1v44cW2zDL859WAcK8BFtI4Q
-         RID2mwcZOmp2beuygwyEHzRHaviVRMVeyVF3ZhED0JGdH6ZLf/Fkn5R2ywQ/UYgkP4f+
-         xlgLIpv+8v6E4eGJVzhr6VmF/BHpqX7lNqiTJdF9V8BIbL3XDmeXrZ92NowVW+RunUBB
-         ESfYfsJg4R5vgDjjeytnXYJ3yAN/B8JCW8ti+N1AtEOQDTJA8/jc3e/I1/HYmc5PC/0J
-         8UYw==
+        bh=PqWj6k3+vmboeqFD3KunoiBcYvMe8tH4VFL8mwN0F4M=;
+        b=PpVvpbHHnG7Q6k3CZoHavea84DrHD/ygphvtPmQNcMZPGwOMnFKnWquGjC+TQBFnCe
+         Y6Xk6X6i2OwuIENQ7x7HGvKTWvlwrXbSrl5l4NEKg20P7AqBXuiw2hQZK71iirIi4ImZ
+         3AklHui/YoOrG1/zyzkwMmKXN53CXEQVjYuHVhjXmC+FPyyh+8ucii9FTxm3LJrlz6UC
+         rrgZRia2Z+AYudxpmmE0VTAW7WIjJK0AKMIM0XXU8BuCbRThsMDdGIfn7pks6fFoIRTz
+         OvKWwWOW3PIk2hwjPDlJk6vgnCd455OQs2rfzeE+HSUIpPZLNwHz+xOpc4PH/Iu+By7q
+         mCWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798875999; x=1799480799;
+        d=1e100.net; s=20260707; t=1798876000; x=1799480800;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=1cAsBYwhGnkY8mweEZcnyCOUMMQY6/RJRgUHXu7pAXE=;
-        b=HOpnW4sCVzTMS6C15leDL1UuPlco+27ZLddJiK7HsLXpAT1GhrJtRX7ZemRe9naXF4
-         KLgJpLTbF+4j2+wGQgQaoJYRc2uqGz17X7KnGMsC0ABTugAsr7x4Zw1jDD7l0JLPa7JH
-         Dvf4x42CYe2TEhdVG7x0cVpUzTF8/YTZkiCpwI4KdxtJMVlwo1jdOvbwtcI3cNl42bBc
-         jEcOn7m1+VXOR2j6XuiNT2JviyIosy8VP2iVAELyPjIfaao8A48hLXMuOfa0FMrOtzm4
-         JXxmlfrM3uieWtAkpXUyGeMAGDMeojngeSovA7QUf/GwdOVTTSA4g3x0uDltsPaEUOzH
-         rNLQ==
-X-Forwarded-Encrypted: i=1; AL+hErGbt5j6U7+EMYx6s4RA5xS8pEsghOuLShtHF/HzoRW7bYL1i9VCd1u1L93fKjLvekXkDZSsbLnysA==@kvack.org
-X-Gm-Message-State: AB4q+uEgHDOI6jiZ+nXaIQzsy2yIhbq/K94sMavcu35zHSQN6Gm2GVqK
-	GiEQq6CN2iexAPvlC8egQeuEkiuHsi78eoOwGn4QATu0eN3hMaK4TBiXG+d+qcrtRIuQVAQZp7r
-	NhPiat97h1nuq1OeWk3QmnVNZlDD/diM=
-X-Gm-Gg: AZFdTZdKC1RVxpB+rnpyOLDizBsnxxYScJqKN1OWxnAYVzfN6+myKycWQYi45y57j+F
-	l3RNyD8110fbj0H1KlPoXHR6UQZ41f8s9aT0yTq9gO/Bt81L9DZaVXIpNdsANbuOV/7Zq42qmMm
-	zs+4ABqqxJ86IPzJwORSJEQ/qazC3X3eHN2luxi/g8M6DYbbWueRloNyXeBb1BBEpjZLqbK6x+U
-	diGBatZP408n+WuLxZ9nCQCNkY3T2E22DcNyOpr54dJOf9vPVx0zCwnXxVAETaxwi1WgOpkb7gp
-	XO047nIwWf+vxcaLqwJsoTczmndlkfJ9dQKEVIQU83vvdhvW+/4fkmPgapTX2jTDyB6KHW+K030
-	V97XML/8/MgaUOtyYUqJXuEM5Nh0zvNnETcZBjg03tlN/tFLTFYbEu744K+YMzoIDPl6jNOeiYX
-	uw9j3ZiGycNPLUUPLgFQVYdX9PTxShmaohBhC451SPyUqkkeMOaM5Fhm8uF6G9n9GklZ8+qKfFM
-	Qw/dzRZ+1kxUF8VFq26gssIL0gdmlJMKQrmP9G9gapMJ/kmaSroaPFWaYhF1ewzOk/NjIwQ+tVw
-	Z0OP+QN5IcWcHRwElbWkWQe2OVAKHfnAJTivp8ENY0DPIvWDWzB13zh6g/iu81k5
-X-Received: by 2002:a05:6402:1ed3:b0:6d3:e9b:f3a4 with SMTP id
- 4fb4d7f45d1cf-6d30e9bfb5cmr15346910a12.40.1798875998468; Fri, 01 Jan 2027
- 23:46:38 -0800 (PST)
+        bh=PqWj6k3+vmboeqFD3KunoiBcYvMe8tH4VFL8mwN0F4M=;
+        b=q1V4KPyPTWYhimDNVG57C/jTDD6+Fdpfa4mt0l/823rxKunG2CODrxa4AzQTde5n76
+         K/RDx1qUCoOKb/Firqe/yCexhR9hn3vN5cPhXyO5KmdBZt9zXkxxACsVon6gGKa9NP9J
+         gO8hIuF0xUNPEk8czRsuodEo+AjoPm1Rs3UQXrbnYnBLZzSAQzRS7oUOBm1duamFQZNs
+         pZjvZr4yhkhjDEAWLu9uhiJCTzKTSbrSiVEjig1pZFW/8uNA7QEahIhnXoDbu18aJukD
+         gtWBGL5lDMF1rqB6Uo2qxPfRQ5uFXghi6SjllVSJbmvLt+9QzC7DShEMohN1NUn/OfGb
+         eSdg==
+X-Forwarded-Encrypted: i=1; AL+hErFO/I964+04dsFHUHZxi7aP+W0Cm4cXZTMifFs3lhR3miOcpp1pmG8nIc6ZylP8xnO62c+Gfj7XcA==@kvack.org
+X-Gm-Message-State: AB4q+uEZ1Xx/hOYnUzBuw6o3/jqG64+qefq1iK8kytcXHE69sf8p2WzK
+	KDWvWo2evPvNGRIUIgezKFpUOAblu0fPhPoa4uMNzR3nZYHQmgigmgd5DGPhgJIJkPqCRZ0YjoL
+	Qy4x27Qe3l7nhiR+FKo+fvaN9Oofe8Eo=
+X-Gm-Gg: AZFdTZch4tqWUhRqoalM4/mQRb7T4TKSQ13y7NhzKu7usrbzNbZc1RynVJAZMMEQd53
+	wXIHmP6cOAbMoRdkIZMgur4+ZUROqBVW3PRXzIx6d+JStKDb7GXKwo6B14gCn0sgIcJJ7q9Y8yf
+	uIEwbzq6VsZ08LXeqYPCoMavFrTNqY7eIMVOHM6z7AHNGSdTEiX+0gEQxWyx3d7pGTjhHSIIguy
+	x+Hnk/bEML7qAc2paNcSZSa3ghHgVRVpT7Kombva10HatWkgdRUf67Pg5et8MD7+sPv4c1cGGCt
+	7QXv6fcCsLbvu9lxpzUP0zU/y5cz6hbpJQvnt9Pexx2s+/swd62fL+q5Vk/IABHwRpidCh9QFtl
+	fMhj049oBwnUiONqZV3B5OBepsQIWGojYnABobiW8FXBOhDDKHl6dwirwXAPHCj/Kz32iWkinIL
+	1OwVggAG1BnM9T8rt1J57rdaxsbTAMrZqZY9KPMiXvnGbYlm7Zp50Z8bcY0ctE4xU48fDKNFmS2
+	zPCnr6TXA30fRg9rvX2klk97bULbM4ULS+ouZw7AP3c3S+zxxWYRvDvnTyIYrRc3JVWsO4g5i+5
+	QkF2Tgj6lrlC2dJV1kMU8HLa1nrIEdiOIzvkWMdKVa5GBz0h+G0MeabxTNGVIjV+
+X-Received: by 2002:a05:6402:42d5:b0:6b8:7e86:3eb0 with SMTP id
+ 4fb4d7f45d1cf-6d30083c55amr15868925a12.40.1798876000081; Fri, 01 Jan 2027
+ 23:46:40 -0800 (PST)
 Received: from 313336824172 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 1 Jan 2027 23:46:38 -0800
+ HTTPREST; Fri, 1 Jan 2027 23:46:39 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Emir Faruk Topal <topalemirfaruk1@gmail.com>
-Date: Fri, 1 Jan 2027 23:46:38 -0800
-X-Gm-Features: Aa3M54pkwktsZJQRV9nQMY_82XQhPWUGr6nLdhw-JIHbzVMxRahBGu5x0dlTMM4
-Message-ID: <CAPRA58bQdkgtWRa21Rk4pK6zLDb=uETt23HQBCuuhWi9XHNSzg@mail.gmail.com>
-Subject: [PATCH] tools/mm/page_owner_sort: avoid reading before the record in get_allocator()
+Date: Fri, 1 Jan 2027 23:46:39 -0800
+X-Gm-Features: Aa3M54rDkpqNeF3GgoXdolNkFvp4j7utxqZUQSBtb3U09seNObNhgz9tQfQ2kGg
+Message-ID: <CAPRA58Yn+KJyjyS=76N8RzDGjvG-c2_6d1Gku1gQ7UbEsVn0Sg@mail.gmail.com>
+Subject: [PATCH] tools/mm/page_owner_sort: reset the PFN line before reading
+ each record
 To: vbabka@kernel.org, hannes@cmpxchg.org, akpm@linux-foundation.org, 
 	david@kernel.org
 Cc: surenb@google.com, mhocko@suse.com, brendan.jackman@linux.dev, 
 	ziy@nvidia.com, liam@infradead.org, rppt@kernel.org, 
 	caoyixuan2019@email.szu.edu.cn, linux-mm@kvack.org
-Content-Type: multipart/alternative; boundary="000000000000e24175066411745d"
-X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 2F8EB100003
-X-Stat-Signature: ra3wz8xawpr9kkhkofmnb3ua89hakbpn
+Content-Type: multipart/alternative; boundary="000000000000fae0100664117477"
+X-Stat-Signature: 7k7d1ezdny59n7uduqn4acmrpyrjq5nc
 X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
-X-HE-Tag: 1798876000-737319
-X-HE-Meta: U2FsdGVkX187zjPtkFHNwvUkjMNN8YlyqBdt8BqDzyTvmTp0wcaCMWiCg7LyewVrLqDdTIQO4UePu/8ICKbSAOcYLiCj9HoECvDM+J/k3ziQWB7Ix4535dj7qhJ2ZJMUQwdoxy1GDzn1ULjSa3ab9ovhFEGxPhyAzZsUYqE2VH9PMEGNgeeBqD2r/4pes1BtFfbVp5aPARFQbn/F6WFyUdKgAkm9iIgS9Rf8O7OIDdNzqezbIFczPRdErc1iZ12AT9B33HOeN2hlhlJlhlqNZx+KFWRV+wpd1K3hVh9DiN7SBkpJ5Lnl52iK0vRinpKBEt1kaN2B89FALW0S0M+RfQYav8HksTrEGEKQewH8HgH0VnNxrUq8QXNEtTrYxaCfKrJGqp2REpMb0jj8eZS8dt03NRrZ68ET+OhEZqedWFK4bXtXkaSHawh7XIfhlQd7jZKvW3BfTYsAIbLi62adj6fAKpveIOh8DnWwqhaox1Ij4lawD+ywoeIKeNrclnjWybD3mDtDwk/Z0CtKFET0wUvRzjmHWQpB9zLMXUBw547iZA/Lk6YyFkFdkzBoGl4f/R7YvLO0vdY6JWbdnM+ngJotzX0+xhI0j5thZtF1jku3wvw2mXp2T/WHdidxOwH8G6CMSt8fBmiwxeSUd7Z8UEISfHKuEyiahPewmUjU/LWJQhRI5PYPCP7N5FtT4pzEfjADyz6B9xXND6n7uOCrTHoNorcdhUtRL/uIzwDrvmsNVdmd8MyjEUoPiDZbBZXxeeHOGg1oLT10M3xKyrdo5jqdmRH3QrwZzsEMI/mwIyNdadG7Jk6tAjuiskKoHyyf54WDApkuYjPtXLBOSRY1dvnFOAmV33QY/ag6rQmDRDUoPFo/1TipqR7XaminRZXy0wScxikBZkvKoUy5j//47eLDwEHK2ic09ChZRuOemEP0QkFl5FXZBU7xKza2FtEg0KzrhuKVWTojQn/hTTc
- pv85E95y
- mTxzLoOQ5JLzCvlNy3uBMQB2SATPmlXA8w8pvdayzF5JVvyQgS9UaBTozgg4OlPPIMTOEoU3MLdR6w2fZpUxNb5MJKqHsuaTQA6s4CBLjFCplo+RQCYDpqENiLSgDjMVyMD1ERsO6m1sROTfGOoTJb4lVLaNrOn0Evj3vXIyRkrbAL2yOhUAaO+Nup1DBd4qx8ahiAYAXgPkUBkeciVuUdUcCue22VrVAEJZXjzHebpJa0AdD0D4kCaNone9scAWpckgEVPIUM4QnrCLtzr8Wb3DpMgDEsEji2iomhS1xXOeCXZTtsrJeB/tSemIqLBHSeBjmH7/FtyiDqxH2SlIk+BQlvonoLjY2orBX+OE4RwO5VAQssbMSo8f+marlHiX2Rv0ksnDhODii4/3mFxqv1TRkO0iK55ZMoEnuLYqLDUZuC5EQxWbErLE6+wxOAv3pjZ3dGs7S8xjM8ZRDw+vCqxjokMVHlsGa3rYmPSfIeKQhnkFwxqKrHu3T+eRdO9VpPvUo3sdlMoGxNDQfKqVT02tsb4RQonRZKQRb+pP9iP2bRR5JqiklORHdggX0dTHSBnzxisyAgiN/tEZ+O+y2VPfp9FjWv0SbOuxZfVwLtTe05f5MfiKCn2O4xs9uG/aHx8mtoowl+Q6iEy3fvI0ONFNxMY0yHD/Mto73XTHW2YcGDLDF4gNhnNE3iXXJoGXeULjgvtg5nPs+fx4FGQkuXUtq/xyR7UZhOx2wgI4LoK+lBAumM0Qfdtzt+JZsPYCwyNCPy0jAvgqgNUcazoTsnMmrEAwngXBIZW9YKKE6N01IdaVOJisPo7yoK//9ZoWM2hClbfVnWUVf/YxRrOQg3G5xSZ7XlIiR+dIeoI2FXNnU/4rFQBPCDY9QrQ==
+X-Rspam-User:
+X-Rspamd-Server: rspam10
+X-Rspamd-Queue-Id: EE7DB160005
+X-HE-Tag: 1798876001-734620
+X-HE-Meta: U2FsdGVkX1+8S0j3LqHeD1fU2LeVUsIkK2SIf4svNxm2XbFbdevTQ3xkD5CR79dTtrvrNfhQRdW+F8NrP3VipLMNq63lRpc96zXGqwlFyy6s87zqnlPOh6I81bWfy8wYz5ZLGpn6o9ZaWofgvTSTKxBdw9+70MTQ5UNpQJ3ct30ftBZR21cM7w3DzqTkGO8KsYZC1pR/54c0IRYZdSHEo3rcpPAyzkOPmvOeiBYNBAKzQzNDzKQ4Wg43wUI9sBOaW20+9S+4qFJ3y1LWzGaXnTfgIgURqQJ3Iv/asE8Bn2Ieh8tjNZ8LeBAo7jv6GfII6/o9Wm8savIfmwrkOiHnf+Hzcm2df8KLKcgau18i8UJyD6rZYwTguQQ3xog2tDnDse5993ZgIzQSyiZcNxQ6CJkgFzUNrNeQABNYPTqACEBgpqmUbH/dGiCRqta7MA+vfBC1aVXnfsU7MqLhqeaEniyDefL8o5MRc7P79jSDr82StEgLjlxvP97Q+E+wh4cPlQKWpK5tLKME+a8syDMVd23Q58d9JdcLj4PSllUERHdnogrKz1nZlp0wLUze20VS4Q6tcxd9EyY9uCGhlIN+Q4OsGalXfim958kCybTnAQ5Li0BqXJKT5BCZgoOnLkFO9DeWkGpS27PvTmXGQXh6tFzp9OTIl8thdeDBFZnoMRhr7LKD08gRvFo5enxCtoSaBZ1Q+9FMVE9VQOw7P6CTvsdbKgzUNky50nw2/bKPSCWNFgjHyEtxiFQGIhvcn0e2vnr0s5DnvY6Afi5p7zGQ7oxrIiuTvlrMITXkPa/vW8c3nikgD3w1xRbdbbFxXwJrKdWNYH5mOp7jT6OcKnsnR5oonSSyiwCeF50FGYaUICYCxtOwRG5KiU3h3jfMp8ROY5kCXhU7ez+jRZz3XecMs2kfCCM0yxzvYo4uD//8/I9v0jrHYPLkYpPpl1wsU4A4woawB6IJj6i9HmG0q6X
+ OOe51DXO
+ Bghb3Ek1znEZmHjLhhq1ed5Du/NIbxeGr6PM4KJIIP7BTJb9H6k+AlxSpIweLrQRHUJes65CDP3ASVvO5shytSRzyW6WJHjJnsTvCWwPMEjSYK/If+bp9+ei4hpX9e/55xeWZE7SDqcIYbOOIYgGJqmHcQ8iVgOTxWtVbv1UhvbjZnOMwPi93xp95zQeW8LfwhCfSsF0SaGMvXwtjB1bpi/nLk4DYlUtzDmk+nig40VzAOpc7h6JPJNsrn363otcBGUAQpvQqhRHivkatxZvkKT5vss3H13AntcNRuw3CAyknHeyUlvpAm9rtGy56d7/LpWQKYBDjUKir1VkYyNp0Ct2j1KD64yUGePxBGjMpDzqiqOFYXonMZcjLExdmjOPYcV9eHCnnCyblMesSphLbG+Am/iVanKwpRv8+YcmeFMb5+Q1XsGd5TWHrsqG1U73Pvv0eMAiiDKUzPQC8otft9twKPDk/EqVwoSoXVf+cEcTMBIVToZYos6xi8hGLv2JOWX0k7LVhL34tTolS2AIuJB6SGvHwqoq6Gq3hnx4h1LAN3z6am5dtrx25NzIJnwXAXvUdNkG4Fv3wa6vJF/BWfbCRCtPVsDrKV5ru+j97rzXnvGh8UulOaQvpL6zOp6GxiQ8oo1AeqDjYorpbMKr6tFqpM/bn8EfyXYCYfMQPEPVPzRAyTvITtpuU1ZTEhQ0jifO4zWw6Vgt+zjjzlHY/Gs9LnnzXL+YBnt3EDvNGcn60tyYAtsRWEH5Z8PGJi8ZlAcIe82/PAFIfR0dK19fVVzn2+t6HqzJu04l1wGZoMTgnq7l6z2mq5OP4O0pgoiziKhGG+b0EtverIkBZHPAbtLoIbGIFbvnu3RZw4/cmJcueLLfNpAPUKsSkzg==
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,98 +144,76 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000e24175066411745d
+--000000000000fae0100664117477
 Content-Type: text/plain; charset="UTF-8"
 
-get_allocator() decides whether a record came from vmalloc by walking
-backwards from "__vmalloc_node_range" to the start of the previous
-stack line. Both backward scans stop only when they see a newline, and
-they do not stop at the beginning of the record.
+read_block() copies a "PFN" line into ext_buf, and get_allocator() uses
+that string to see whether the allocation came from CMA. ext_buf is
+allocated with malloc() and is not cleared when a record has no "PFN"
+line.
 
-If "__vmalloc_node_range" is on the first or second line of the record,
-the scan walks before buf. AddressSanitizer reports:
+The first such record therefore passes uninitialized heap memory to
+get_allocator(). A later record without a "PFN" line reuses the "PFN"
+line of an earlier record, so it can be labelled with the wrong
+allocator. For example, a record that follows a CMA record and has no
+"PFN" line of its own is printed as "allocated by CMA" instead of
+"allocated by OTHERS".
 
-ERROR: AddressSanitizer: heap-buffer-overflow
-READ of size 1
-#0 in get_allocator tools/mm/page_owner_sort.c:501
-#1 in add_list tools/mm/page_owner_sort.c:608
-
-located 1 bytes before 131072-byte region
-
-Stop both scans at buf. If there is no earlier newline, treat the
-start of the record as the start of the previous line. Records that
-have a preceding line keep the previous labelling.
+Clear ext_buf at the start of read_block(), so a record without a "PFN"
+line is classified from an empty string.
 
 Fixes: f09654bb8812 ("tools/vm/page_owner_sort.c: provide allocator
 labelling and update --cull and --sort options")
 Signed-off-by: Emir Faruk Topal <topalemirfaruk1@gmail.com>
 ---
-tools/mm/page_owner_sort.c | 12 ++++++++----
-1 file changed, 8 insertions(+), 4 deletions(-)
+tools/mm/page_owner_sort.c | 2 ++
+1 file changed, 2 insertions(+)
 
 diff --git a/tools/mm/page_owner_sort.c b/tools/mm/page_owner_sort.c
-index 81ec8192c..a277c930e 100644
+index a277c930e..13aea2ccd 100644
 --- a/tools/mm/page_owner_sort.c
 +++ b/tools/mm/page_owner_sort.c
-@@ -498,12 +498,16 @@ static int get_allocator(const char *buf, const char
-*migrate_info)
-tmp = strstr(buf, "__vmalloc_node_range");
-if (tmp) {
-second_line = tmp;
-- while (*tmp != '\n')
-+ while (tmp > buf && *tmp != '\n')
-tmp--;
-- tmp--;
-- while (*tmp != '\n')
-+ if (tmp > buf) {
-tmp--;
-- first_line = ++tmp;
-+ while (tmp > buf && *tmp != '\n')
-+ tmp--;
-+ if (*tmp == '\n')
-+ tmp++;
-+ }
-+ first_line = tmp;
-tmp = strstr(tmp, "alloc_pages");
-if (tmp && first_line <= tmp && tmp < second_line)
-allocator |= ALLOCATOR_VMALLOC;
+@@ -123,6 +123,8 @@ int read_block(char *buf, char *ext_buf, int buf_size,
+FILE *fin)
+{
+char *curr = buf, *const buf_end = buf + buf_size;
+
++ ext_buf[0] = '\0';
++
+while (buf_end - curr > 1 && fgets(curr, buf_end - curr, fin)) {
+if (*curr == '\n') { /* empty line */
+return curr - buf;
 -- 
 2.47.3
 
---000000000000e24175066411745d
+--000000000000fae0100664117477
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">get_allocator() decides whether a record came from vmallo=
-c by walking<br>backwards from &quot;__vmalloc_node_range&quot; to the star=
-t of the previous<br>stack line.  Both backward scans stop only when they s=
-ee a newline, and<br>they do not stop at the beginning of the record.<br><b=
-r>If &quot;__vmalloc_node_range&quot; is on the first or second line of the=
- record,<br>the scan walks before buf.  AddressSanitizer reports:<br><br>  =
-ERROR: AddressSanitizer: heap-buffer-overflow<br>  READ of size 1<br>      =
-#0 in get_allocator tools/mm/page_owner_sort.c:501<br>      #1 in add_list =
-tools/mm/page_owner_sort.c:608<br><br>  located 1 bytes before 131072-byte =
-region<br><br>Stop both scans at buf.  If there is no earlier newline, trea=
-t the<br>start of the record as the start of the previous line.  Records th=
-at<br>have a preceding line keep the previous labelling.<br><br>Fixes: f096=
-54bb8812 (&quot;tools/vm/page_owner_sort.c: provide allocator labelling and=
- update --cull and --sort options&quot;)<br>Signed-off-by: Emir Faruk Topal=
- &lt;<a href=3D"mailto:topalemirfaruk1@gmail.com">topalemirfaruk1@gmail.com=
-</a>&gt;<br>---<br> tools/mm/page_owner_sort.c | 12 ++++++++----<br> 1 file=
- changed, 8 insertions(+), 4 deletions(-)<br><br>diff --git a/tools/mm/page=
-_owner_sort.c b/tools/mm/page_owner_sort.c<br>index 81ec8192c..a277c930e 10=
-0644<br>--- a/tools/mm/page_owner_sort.c<br>+++ b/tools/mm/page_owner_sort.=
-c<br>@@ -498,12 +498,16 @@ static int get_allocator(const char *buf, const =
-char *migrate_info)<br> 	tmp =3D strstr(buf, &quot;__vmalloc_node_range&quo=
-t;);<br> 	if (tmp) {<br> 		second_line =3D tmp;<br>-		while (*tmp !=3D &#39=
-;\n&#39;)<br>+		while (tmp &gt; buf &amp;&amp; *tmp !=3D &#39;\n&#39;)<br> =
-			tmp--;<br>-		tmp--;<br>-		while (*tmp !=3D &#39;\n&#39;)<br>+		if (tmp &=
-gt; buf) {<br> 			tmp--;<br>-		first_line =3D ++tmp;<br>+			while (tmp &gt;=
- buf &amp;&amp; *tmp !=3D &#39;\n&#39;)<br>+				tmp--;<br>+			if (*tmp =3D=
-=3D &#39;\n&#39;)<br>+				tmp++;<br>+		}<br>+		first_line =3D tmp;<br> 		tm=
-p =3D strstr(tmp, &quot;alloc_pages&quot;);<br> 		if (tmp &amp;&amp; first_=
-line &lt;=3D tmp &amp;&amp; tmp &lt; second_line)<br> 			allocator |=3D ALL=
-OCATOR_VMALLOC;<br>-- <br>2.47.3<br><br></div>
+<div dir=3D"auto">read_block() copies a &quot;PFN&quot; line into ext_buf, =
+and get_allocator() uses<br>that string to see whether the allocation came =
+from CMA.  ext_buf is<br>allocated with malloc() and is not cleared when a =
+record has no &quot;PFN&quot;<br>line.<br><br>The first such record therefo=
+re passes uninitialized heap memory to<br>get_allocator().  A later record =
+without a &quot;PFN&quot; line reuses the &quot;PFN&quot;<br>line of an ear=
+lier record, so it can be labelled with the wrong<br>allocator.  For exampl=
+e, a record that follows a CMA record and has no<br>&quot;PFN&quot; line of=
+ its own is printed as &quot;allocated by CMA&quot; instead of<br>&quot;all=
+ocated by OTHERS&quot;.<br><br>Clear ext_buf at the start of read_block(), =
+so a record without a &quot;PFN&quot;<br>line is classified from an empty s=
+tring.<br><br>Fixes: f09654bb8812 (&quot;tools/vm/page_owner_sort.c: provid=
+e allocator labelling and update --cull and --sort options&quot;)<br>Signed=
+-off-by: Emir Faruk Topal &lt;<a href=3D"mailto:topalemirfaruk1@gmail.com">=
+topalemirfaruk1@gmail.com</a>&gt;<br>---<br> tools/mm/page_owner_sort.c | 2=
+ ++<br> 1 file changed, 2 insertions(+)<br><br>diff --git a/tools/mm/page_o=
+wner_sort.c b/tools/mm/page_owner_sort.c<br>index a277c930e..13aea2ccd 1006=
+44<br>--- a/tools/mm/page_owner_sort.c<br>+++ b/tools/mm/page_owner_sort.c<=
+br>@@ -123,6 +123,8 @@ int read_block(char *buf, char *ext_buf, int buf_siz=
+e, FILE *fin)<br> {<br> 	char *curr =3D buf, *const buf_end =3D buf + buf_s=
+ize;<br> <br>+	ext_buf[0] =3D &#39;\0&#39;;<br>+<br> 	while (buf_end - curr=
+ &gt; 1 &amp;&amp; fgets(curr, buf_end - curr, fin)) {<br> 		if (*curr =3D=
+=3D &#39;\n&#39;) { /* empty line */<br> 			return curr - buf;<br>-- <br>2.=
+47.3<br><br></div>
 
---000000000000e24175066411745d--
+--000000000000fae0100664117477--
 
