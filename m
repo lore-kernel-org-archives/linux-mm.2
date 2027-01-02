@@ -1,140 +1,99 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8CEA5606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 09:51:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 668CB606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 10:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rnr01SiC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MietCQ3s
 Received: by kanga.kvack.org (Postfix)
-	id 361016B00EF; Sat,  2 Jan 2027 04:51:23 -0500 (EST)
+	id F04CA6B05B4; Sat,  2 Jan 2027 05:13:36 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 2EAA06B05B1; Sat,  2 Jan 2027 04:51:23 -0500 (EST)
+	id EDD946B05B5; Sat,  2 Jan 2027 05:13:36 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 18CAF6B05B2; Sat,  2 Jan 2027 04:51:23 -0500 (EST)
+	id E19EF6B05B6; Sat,  2 Jan 2027 05:13:36 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	by kanga.kvack.org (Postfix) with ESMTP id DFBB36B00EF
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 04:51:22 -0500 (EST)
-Received: from smtpin19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay07.hostedemail.com (Postfix) with ESMTP id 2742A16023E
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 09:51:22 +0000 (UTC)
-X-FDA: 85611068004.19.5F14A05
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf07.hostedemail.com (Postfix) with ESMTP id 078B040004
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 09:51:19 +0000 (UTC)
-Authentication-Results: imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rnr01SiC;
-	spf=pass (imf07.hostedemail.com: domain of devnull+still_.mailum.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+still_.mailum.com@kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org
-ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
-	t=1798883480;
-	b=u0E1E+HESYUYlJK5NeRXZXLtuvwSZaZJqgfPLv8CAUOJWXN6qH659rLc9dFhTO3Blsrd4v
-	fce2Rp8GV53PHmK0tohZrfsv7BDN93/HhjTYPhq0mRUwEhKszpl5BHEKvx4cN3D49vvO/j
-	6BGJXaeoAwTpbIkJ13dUBC5Fgbd50mA=
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798883480;
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	by kanga.kvack.org (Postfix) with ESMTP id B9AB06B05B4
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 05:13:36 -0500 (EST)
+Received: from smtpin28.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay02.hostedemail.com (Postfix) with ESMTP id 9BD7D120531
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 10:13:34 +0000 (UTC)
+X-FDA: 85611123948.28.890DC21
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by imf17.hostedemail.com (Postfix) with ESMTP id D949A40003
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 10:13:32 +0000 (UTC)
+Authentication-Results: imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MietCQ3s;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
+	t=1798884813;
+	b=eVocVKymEE/ruFkT0EeBbE+Jv6lYY5V+GhkmrXxyn5EqImP88xAdKpoKvQd6upZQq4JeQ5
+	cLxEKK9S8Yslrw1iFJqMSpxzPLXhdIJrZdzYmcAPcs50Z3VzjbLqeAaih6zmloyThEupgo
+	2cV556EAJDTIw3hNaaK1DnbATcXM9RM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798884813;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=F9at4LxiaH/G7lxI0rQr1ueuCLrUhO/wFPPvRIfea8g=;
-	b=kWk+zVYVk8XbOuWVFHAp4qGod6NODNWRH83C61NFzcAkQiYC8ZNrzk34EyA6IrpMgHeN2n
-	uIOkRSsOTJ7I9IhyxIpdEwIKNHTRJoEyrRe2UGkIVfOg45F5QzLzCz5W3TqL53B9CKObhs
-	lbtC/wWlnkrimV/s12ZiPyAK3uwd3Rk=
-ARC-Authentication-Results: i=2;
-	imf07.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=Rnr01SiC;
-	spf=pass (imf07.hostedemail.com: domain of devnull+still_.mailum.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+still_.mailum.com@kernel.org;
-	arc=pass ("kernel.org:s=arc20260519:i=1");
-	dmarc=pass (policy=quarantine) header.from=kernel.org
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=iMQSuC+srLIKsyOnjIxpQzy76rw2qUSAFZUPbr/U/uE=;
+	b=sbt7fWyDq2GJ556HpAFdOVyjaLa7FQRPDn28KJDuaq8mtXRGVB2OIV91oQIniUUyt5c2QY
+	qsU6vROc/bOIVXSgEVrYq4PmWiuk6mikHqe9M2k+mfb4rDz9xSUREma6Blkvk7Op8S3xU6
+	GOfXbVg6Kdt2TkMqJ5Ckwja1OjhdiFI=
+ARC-Authentication-Results: i=1;
+	imf17.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=MietCQ3s;
+	dmarc=pass (policy=quarantine) header.from=kernel.org;
+	spf=pass (imf17.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EB84443ACC;
-	Sat,  2 Jan 2027 09:51:18 +0000 (UTC)
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798883478;
-	b=izpA1pRAEIFTCQJ95LIV5N1741x2xhogQmccRwCvBfCxa6ULJzdP0xqbxiX1Cc8fYcDZ
-	 lBIMbWDkSqo7jUJ7XzDlvZNTwQLk67+MYQcsx6PhcZ4ewQNPV/ABbmh/BeUXVgtsBMefU
-	 tHgyUcKXchkKJA51v/hkUWksEQJkIq4kLPqJJHC/R8gDENnvMyKmXh3OOCSKQsORaQ+qu
-	 eiPMa1Ubd2zZna3gKgCPBCWUeD5n4l+MLAQIKOqjhk1mMdosa5Bue/S3MPC7PrYmYGwns
-	 8DRyv06yHBsVNlo3DXVQDSNTu00sScv+zxfJO5IYJqqypfwYcZVDVtRiLKDyp2NFDEw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798883478;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F9at4LxiaH/G7lxI0rQr1ueuCLrUhO/wFPPvRIfea8g=;
-	b=xm21DycxV50kPRLpV1n2swrOEXwS57PL+kf0cFJ+beYTPtkne3sBwTzqQXdQKjJ2CtNi
-	 Ihg2NfxSwQsZ3VDxDzKMkkebuK0whz3LvywhYclKXEkl58rlnOCYxDpa71nZtuKNbzE3d
-	 8lAkKeJs1+3b0bqqrL4VVD6R6Sr0sRYOM4hERx9hYbQBqcPem1LtBQ9ZqnkiR6CliiU1Y
-	 tJDNBRpYli6OZHHyB9OZQdQVyGfqkcgMTEE61V7YKeuaAYTLAr0QrKrxGYbcHtDk+C5rT
-	 OK/zZdO+hkIQ0O7jCEbT4qHz2nrCztopQYtwBCm83IdaIHh8jJxAAFCBFefEaje2QwA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5CE061F000C4;
-	Sat,  2 Jan 2027 09:51:18 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 06E4E60E8E;
+	Sat,  2 Jan 2027 10:13:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 188E31F000C4;
+	Sat,  2 Jan 2027 10:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798883478;
-	bh=F9at4LxiaH/G7lxI0rQr1ueuCLrUhO/wFPPvRIfea8g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Rnr01SiCG5y9eMhsvvVYkf/G762hd9T/DfWMVh0pNkWoqg5+z+HsCIs1iTAoQDeIA
-	 cXd7susXsdfFgw4prasVgLQrZ6+Xtwnj6J1sVyAY2xdywLe6VxoXgWnzt/6V9exLuV
-	 j4tZ7hW0ZV4nKm9p+sU6/JNrqPdExOfn7oDM4VbeIgm9JIhUaMJTrQWMRXdhH63OXP
-	 tmVABJtXmAgJEp941LW+JXcrrs1sv8tLUlKvLWYkXkkaeqw5otN70jy4L/hYwUEB+z
-	 7Sj/Ucupgll7d9zE0+/pRW8C/sFI3EB1Y1KXzzbHWUu7+bZzTDFBhRh1gnOTI9K4Sa
-	 Zky9/ptPxCEkw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B34F859515;
-	Sat,  2 Jan 2027 09:51:17 +0000 (UTC)
-From: Joseph Morse via B4 Relay <devnull+still_.mailum.com@kernel.org>
-Date: Sat, 02 Jan 2027 04:51:14 -0500
-Subject: [PATCH] selftests/mm: gup_longterm: fix VMA leak and mkstemp()
- error path
+	s=k20260515; t=1798884811;
+	bh=iMQSuC+srLIKsyOnjIxpQzy76rw2qUSAFZUPbr/U/uE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MietCQ3sYPu0Bq2o9nQKREneyF6PIeGZ1eymyqDrc/aj0R2C9+ha684xk3y6Magmr
+	 pB6DIIKVxXNKU53ZP8auHBBx9Zp8ZGgLa8hRLZzhQ54oFAqrR0OTVSNoOpGr+ihNLv
+	 R3eyvgyNM/C2lF4BpzE2KWmBkXbLiOLZFks6JYMXID/d34Tsiwt6zT0AyL49saNyEJ
+	 sAbF1KhPdjzyDi2LtajmA6CoPZ0h/ZnKFg2dTMPpwP0GGdFA4L3sM1rmF2EySeAtwQ
+	 vWYkbKQa1OnY/x0dAJ4eoUUtv6Q6A5opYsubO0b0+8MLwOaDKprc0IafisezUyMxHs
+	 6Q4nh3czZoqZg==
+Message-ID: <sashiko-outbox-295302@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] mm/khugepaged: fix bufferless folio left behind on
+ collapse rollback
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Jelasin <captainai@foxmail.com>, "David Hildenbrand" <david@kernel.org>, "Zi
+ Yan" <ziy@nvidia.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Nico
+ Pache" <nico.pache@linux.dev>, "Dev Jain" <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance
+ Yang" <lance.yang@linux.dev>, "Usama Arif" <usama.arif@linux.dev>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Jan Kara" <jack@suse.cz>, linux-ext4@vger.kernel.org, "Pedro
+ Falcato" <pfalcato@suse.de>, tytso@mit.edu
+In-Reply-To: <tencent_B0B9599744017303A1706652EA3613ED6709@qq.com>
+References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+ <sashiko-outbox-293872@kernel.org>
+ <tencent_B0B9599744017303A1706652EA3613ED6709@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270102-cat5-gup-longterm-l1-v1-1-9a1a2eb96ea8@mailum.com>
-X-B4-Tracking: v=1; b=H4sIAJLIOGsC/x3MTQqAIBBA4avErBvQAennKtEibbKBstCKILp70
- vJbvPdA4iicoC0eiHxJki1k6LIANw/BM8qYDaSoUloRuuEw6M8dly34g+OKi0ZNtTPGuMZagpz
- ukSe5/23Xv+8HcDVuemYAAAA=
-X-Change-ID: 20270102-cat5-gup-longterm-l1-128c555c9bb2
-To: David Hildenbrand <david@kernel.org>, 
- John Hubbard <jhubbard@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-kselftest@vger.kernel.org, 
- Joseph Morse <still_@mailum.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798883477; l=1585;
- i=still_@mailum.com; h=from:subject:message-id;
- bh=Vx8etHmLkZI4U/giyfxRoQpgzyAl3EFVgfL6kg9STh4=;
- b=nkGIotv1Wy3GRCCzImN+vxjEHEp5L6HnXvhC5TgNvp57jujfylbuFvxsMI7U3rmIIrPLAIsO3
- tQSWUeRpbGOCuvXCHvme3q0C5rfs2RrEexpNLG4Z5TNQJwPYWhfJU8g
-X-Developer-Key: i=still_@mailum.com; a=ed25519;
- pk=d7bcGc+qnTDxWd1aJoR3V3NFdLQI+2CPCFcfY0+641o=
-X-Endpoint-Received: by B4 Relay for still_@mailum.com/default with
- auth_id=2077
-X-Original-From: Joseph Morse <still_@mailum.com>
-Reply-To: still_@mailum.com
-Content-Transfer-Encoding: 7bit
+Date: Sat, 02 Jan 2027 10:13:30 +0000
+X-Rspamd-Server: rspam11
 X-Rspam-User:
-X-Rspamd-Server: rspam06
-X-Rspamd-Queue-Id: 078B040004
-X-Stat-Signature: xogbkxopb76k5txt65hosjp4bd5bjaka
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Stat-Signature: 144xp8hsbbq41jbf3fie3kpdbb81jbwx
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798883479-538924
-X-HE-Meta: U2FsdGVkX18TGKDb/fx4k7j+GyUVZtPNLPWPI2slQ4otIEpXsqS1onCC1QYkOaYIV4L7YhFDNSBGLmmd+gP8k+lGYso6N58TQHSi+IRw/IdKNfZgo4H6HrH9HEJESKbgp7agrWia6L6U7lSfb7yYJfA75vVjp3d9Rtn7gES57wx16VuNO2Q+9fWCFC7BS6qH08jv3GJrHsCShNttqaeNmvWMGKFXm0fINjrWfvQTB6Gp5wmR/qaVImB4Xwg1dmo0RKKwoEfuCk3Y5WBW6tIcQ6VepAH0qEzGcAML3kJW5gANPSq3lDKk+I3LlMB2ey2qSt7vbWKj635pnslW8ZRR4Mch5+BjfA//TytjSSaJhBPasspQ6zsHmr0EEjg7hYw5Tjf0Cqo/B00lYzvCu8JgKg13XDnM+/GKvpS5pKwo80tRk/3Y7EQ5O2KN199VDWUf30TrjTGikhqfzY+wd5xTe3auUW57BzLfyMviTyXoMQB+tsOP4Tc3WhUG58XyEoagJiVUNJnA1KL128+EaYhk1cSgrrOYcOWYtk3BNSl0jB76Kr8CpgN8yGRX8vGtxrJ+3q/ylawdGhgElkZqB7VY/H8089CpjEywLL0CRUoWAVwvuLny/CQIjpsqJys05pI8mgtdmrJigfUXYZv2hJ1XWp1YnkV6MpNt3DR9lsSPkMxcvj6QkFuFlU4FQm+n/rGhd/dRjOgBYwDK8zKSHOZeV+VUt25AuZW1a43s/IfUxRM65hNPFmG8cnqJ8d9bRgNGsZMNhUYI4Oynioee7Myg/fVH7rMfATiTHznalxaQlCtCcEqv1I+S3bNo7Pg1tU+25v/Qr7MmtOSllMpmyxK3QYci8w6H/0M4/KnQQ5wgY1M8zBWOZk4LX0hDSAgl809o2nrXwRtfDgNecXSAjqXHRoymPXXl/hxczK/7F9baTT8hI5agh0za4OJv51o7WtTD8sQAYc5/xV+RUM/lUvO
- eU936edu
- 7cpFp9qggDWwJ90Uct/fkleC/dZqL2qa3rk7+h9sZBh//Bi4kPgFF4JyZgqNueOma90qy9xCGzNEaiF2OgClwsvd+M+LtaJQvURr4bjUFiiWna2xQKBvw0NtEt7lex38YyNWCsM+EtCIPCLu7rv2YW2gQoOzhFZLH8FDUJUaeD1PBqQ9BlxZiZJe7ydi2nqyVbMcHuUhNXS/qEtZ9k7OrFE1Yas7us6a+IkeKQk2xn4vsIwxthe2EBoUW3ZBcFi7JXPrrTLOetIsjvq9t38LXA1TT58jR4QSG+uCiEq/bxFTuZQtyNOQoOl1hOHkPNJA2iHwKck9EYjgQ531YbynxJIzKXv1EPylfBumNIFXtQY4jShEBixjLw5Bt5MjohdrbYrIYVvMZnu851/iUunyy3WjiGBoyI8Zw7HVUzqA/sz3xqrwIp+mHlKkbb+0sW2bmeWRvbj0Fynh6aMoHkahb3yju66joJ0fceDs3Orme+0QkQJTYiv808P5lRPrJ+3JUbHmLRS9S7qGPK2tz2e/NUfVq0IEN2YF3YdGGovOnB7CBUj46+KOsd8o2YXYVOFXo8HrInCXNeEcf/Mdjod75wyJ+/zuMearzc79KYaHDwtYCLxDnsr0rOYU2y60NZjQhsAiykkVsizPasc1FBceKLcswKFpIgu7Q/XrRqIOQ4f9kdahQJlALJrPgeldwXW+TPpJRfnGnQKKnT71DZPA8usgLKuAM8Htwo2S2AIxgXnAQvEwGeeZR3TXGBg4cvjhAIV0jrB6/Hw6WnAXKzMaoAUIJJsU/c9YUrBn6x2f1isAO4B/4yMg89tZ5yMIgpkfJ1lrb2NkmL+XfFT8=
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: D949A40003
+X-HE-Tag: 1798884812-120170
+X-HE-Meta: U2FsdGVkX1+6/X7aS2EfTbZ2zZKYjJVCYYTjE0o7EtEaXaTDSiEuCH1Z0d+Pwqo9cxsHPp0fv6gqwLdjHHmJI7xP0bs1ydooumDs59c1NBoe95lqOBWOVkixuTGIan4XA6NVlZwWLDSzNww7q2Iq5ZV5aTJnsyQmcFW36IR53M2/p6Yde0IIMV1d9hzbk13/vuan8F9w/T9ZuBwjDAqhj4vslDK5lsg+JmHqgR7XsDG2kdo9QJtc6zwEmoL2Cn9joxA1U1XAkvHuEIDhBtJ9UmCxcHzDqBdjpsZPYBxXYXwQVg48e/WR6Te0rek113+xc0qI9e6zIMG3RnYymKV0wnHLTZ3asFpZZM5nanfSB7FFH7X8hwAlyvwuAfvrL7+pxv8I44f2QXDrS+kWxCXtEjTjNB0FnLmopapRRT/sDxq20nRe2cfEhbg70E+PbdcxHx3/xyljOSuaZM0o599Mml7rW1vTExlzq1zbP2xI00K7RLN/1rDptW6G1YIq/5iwsqS8ZZEVYtlh2OEJ+GnvfbKxqcHEmwTIq7V4Blr/hHJacKxm6XSzHuUwBkQkOknD9f5YD5WTxF9V/zRqTmGCn0PQ+4WSyVpHjObXWtCbWbx8ulfeB73Fg3kZ6ZW4PlFv5pJFeY109kqmJjisy69C9vUC/e8BbFTdXzJ0gnXhhbeq02X0ygU1QZUcBb6MrvPhn8qvqINlMN7th0oBPW1SWhffXakHEkU0Th3967LGkEJSEZOLk5N734bZx6Inuk/ynxj9CZKx92gXkZZ+oP5pECe7IuBLdSqkgDwL4JPFkPb3pGhbtppi7NnMzC5HnUC1MFPeQ2q4CyYw6gdg6Pi71WhgbPxyxBhfdQwTI2gHhIPFN/Poro4ZF+O7RrrJ7bsdGddzRl0AmQSlrW47Fh2tUzml5IzgsL9IXPI7pl0oP4xTVzEW5kMgrJ535x9tvRH1XKM7io469TJoKidSYZ1
+ FdxlXHyS
+ YDzQ2Gl4GJqes4cDBUblskwxaxwDL9IH29SDcRnthQjV5hkRhftHRVoUxoH9WirYnp5JlFlKUnAHI59nmtUEOTez3nIfwXmEG6zi6H2aDBfy2x0cuQpZG3AHkFMPpx9ss4JyFRafi7+Ca7ONNIXpxTkIOuNr2VgQ/hnaiBr9I947zYgfkRF/vCgqEdrGnDUNjaQ3k+TvBOIFLYp4RZHXOu39XrRvrxtx/e8MaFEFwrYQ7Jhze7B1+xs9CuN0KoVGWO28yquXcp0kwZ61/ugCPRlT/v3CvF9YwGOADfJAQVsDBpXYwpGRAjo5BxXa9WctcdsmIgJG7LtLQ6A07532SJhdvzPweMtOXr9+cI6xPzGXhj8zuX2y1aKsJ5+yl5Edgh5VMmPOIdUeC9PPEBUZ7r6ivbw2Ey1Zb5E/6LbwZCvnKrOLHazoFm0hbPHqa+twQ6ml4VqMTU44+DX8RwxQVI5RzgSk+x0v/MORAgJTrYywsqUz7hTovFII93MDBirv1TUtpbd6y4/LV+1b1WK09dsHI2A291FD4ZqIh+JleOSux9IGfPkghvv2lnpZr3yqdOoLISdD7tmxUGXxRyGvC9he6OrU/MBtqKT09jS+hUMsnFiE/Vu6H7t3RwUosnzCh0A6rF+EvagnDbuXqegqeDpIr9CfeWPmWWGf0fOWcHqcKKA3WMDz7vdKX3Ovk/ANbToDCFvU3gtpR1jN6B8NWWtqmBvi0m1n5PfjcrLv80oQc1Iec3VF/TMRl9Kez9aCS+8Hb1kgdWPwzs/Bc8g7WtdGn/oZkjw8rrEQDFbL2i1fGuOMIR7bniVozBoIiKvHlogk+ds1BW9nysXGjffShnarO9c7V9MCb1A+sev2Td0XV8LCe0lEwwAESInEsjlKaShu3ii0gfUA8upU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -143,51 +102,169 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Joseph Morse <still_@mailum.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mm: collapse_file() misses dirty re-check after post-release
+  refcount check
+- [Medium] mm: collapse_file() doubles mapping xa_lock_irq cycles per
+  private folio
+- [Low] mm: collapse_file() omits PG_private_2 refcount in pre-release
+  check
+--
 
-Break out of TEST_TYPE_IOURING instead of jumping straight to report
-when skipping an unknown filesystem so mem gets unmapped, and skip
-unlink() if mkstemp() fails to create the temporary file.
+commit 0c550430cd8690269109f78ac63effe008613618
+Author: Jelasin <captainai@foxmail.com>
 
-Signed-off-by: Joseph Morse <still_@mailum.com>
----
- tools/testing/selftests/mm/gup_longterm.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+mm/khugepaged: fix bufferless folio left behind on collapse rollback
 
-diff --git a/tools/testing/selftests/mm/gup_longterm.c b/tools/testing/selftests/mm/gup_longterm.c
-index c9d8b44912638834e70cfaa0e4d46a4648701268..ec9e5e00c5382a9d9bcea1909f17db2fb13a13b1 100644
---- a/tools/testing/selftests/mm/gup_longterm.c
-+++ b/tools/testing/selftests/mm/gup_longterm.c
-@@ -235,7 +235,7 @@ static void do_test(int fd, size_t size, enum test_type type, bool shared)
- 		if (shared && fs_is_unknown(fs_type)) {
- 			ksft_print_msg("Unknown filesystem\n");
- 			result = KSFT_SKIP;
--			goto report;
-+			break;
- 		}
- 		should_work = !shared ||
- 			      fs_supports_writable_longterm_pinning(fs_type);
-@@ -348,10 +348,9 @@ static void run_with_local_tmpfile(test_fn fn, const char *desc)
- 	log_test_start("%s ... with local tmpfile", desc);
- 
- 	fd = mkstemp(filename);
--	if (fd < 0)
-+	if (fd < 0) {
- 		ksft_print_msg("mkstemp() failed (%s)\n", strerror(errno));
--
--	if (unlink(filename)) {
-+	} else if (unlink(filename)) {
- 		ksft_print_msg("unlink() failed (%s)\n", strerror(errno));
- 		close(fd);
- 		fd = -1;
+This commit moves filemap_release_folio() in collapse_file() after
+try_to_unmap(), the refcount check, and the dirty check so that
+buffer_heads are not stripped from folios that are later rolled back.  It
+also guards the release call with folio_needs_release() and re-checks the
+folio refcount and private state afterward.
 
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20270102-cat5-gup-longterm-l1-128c555c9bb2
+> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+> index 964f78c3856ba..e65ed47550e53 100644
+> --- a/mm/khugepaged.c
+> +++ b/mm/khugepaged.c
 
-Abra cadabra,
--- 
-Joseph Morse <still_@mailum.com>
+[ ... ]
 
+> @@ -2431,13 +2425,17 @@ static enum scan_result collapse_file(struct mm_s=
+truct *mm, unsigned long addr,
+>  		 *  - we hold a pin on it;
+>  		 *  - nr_pages reference from page cache;
+>  		 *  - one from lru_isolate_folio;
+> +		 * In addition, private data attached to the folio (e.g.,
+> +		 * buffer_heads) holds one reference.
+>  		 * If those are the only references, then any new usage
+>  		 * of the folio will have to fetch it from the page
+>  		 * cache. That requires locking the folio to handle
+>  		 * truncate, so any new usage will be blocked until we
+>  		 * unlock folio after collapse/during rollback.
+>  		 */
+> -		if (folio_ref_count(folio) !=3D 2 + folio_nr_pages(folio)) {
+> +		if (folio_ref_count(folio) !=3D
+> +		    2 + folio_nr_pages(folio) +
+> +		    folio_has_attached_private(folio)) {
+>  			result =3D SCAN_PAGE_COUNT;
+>  			xas_unlock_irq(&xas);
+>  			folio_putback_lru(folio);
 
+[Severity: Low]
+Does this refcount check reject folios with PG_private_2 set?
+
+folio_start_private_2() takes an extra reference on the folio (used by NFS
+fscache copy-to-cache), which folio_has_attached_private() does not account
+for.  Previously, filemap_release_folio() ran first and waited for
+PG_private_2 via folio_wait_private_2(), whereas now these folios fail with
+SCAN_PAGE_COUNT before reaching filemap_release_folio().
+
+The post-release check below also tests folio_has_attached_private()
+instead of folio_has_private().
+
+[ ... ]
+
+> @@ -2465,6 +2463,47 @@ static enum scan_result collapse_file(struct mm_st=
+ruct *mm, unsigned long addr,
+>  			goto out_unlock;
+>  		}
+> =20
+> +		/*
+> +		 * Release filesystem private data (e.g., buffer_heads) only
+> +		 * after verifying that the folio is unmapped and has no
+> +		 * unexpected references. filemap_release_folio() may drop
+> +		 * buffer_heads and clear the folio dirty bit, which is not
+> +		 * reversible; doing that before try_to_unmap() and the
+> +		 * refcount check can leave a bufferless folio in the page
+> +		 * cache if we later have to roll back.
+> +		 *
+> +		 * Avoid bouncing xa_lock when there is nothing to release
+> +		 * (e.g., shmem folios and file folios without private data).
+> +		 */
+> +		if (folio_needs_release(folio)) {
+> +			xas_unlock_irq(&xas);
+> +			if (!filemap_release_folio(folio, GFP_KERNEL)) {
+> +				result =3D SCAN_PAGE_HAS_PRIVATE;
+> +				folio_putback_lru(folio);
+> +				goto out_unlock;
+> +			}
+> +			xas_lock_irq(&xas);
+> +		}
+
+[Severity: Medium]
+Does this double mapping->i_pages.xa_lock acquisitions for every folio
+that needs release?
+
+No XArray update happens between try_to_unmap() and
+filemap_release_folio(), lockless filemap_get_entry() lookups do not
+serialize on xa_lock, and holding the folio lock already prevents removal
+from the XArray.  Acquiring xas_lock_irq() right after try_to_unmap() and
+then dropping and reacquiring it here doubles IRQ-disabling xa_lock cycles
+from 512 to 1024 per 2 MiB collapse on ext4 buffer_head folios and
+AS_RELEASE_ALWAYS mappings.
+
+Acquiring xas_lock_irq() once after the folio_needs_release() block would
+avoid the extra lock bounce and simplify the pre-release error paths.
+
+> +		/*
+> +		 * Private data can be detached asynchronously without the
+> +		 * folio lock (e.g., by NFS commit completion), so the
+> +		 * private-data reference accounted for above may have gone
+> +		 * away before filemap_release_folio() ran. If that masked an
+> +		 * extra reference (e.g., a GUP pin), collapsing the folio
+> +		 * would orphan the pinned folio. Re-check after private data
+> +		 * has been released (or was detached asynchronously) that no
+> +		 * private data is still attached and only the expected base
+> +		 * references remain.
+> +		 */
+> +		if (folio_has_attached_private(folio) ||
+> +		    folio_ref_count(folio) !=3D 2 + folio_nr_pages(folio)) {
+> +			result =3D SCAN_PAGE_COUNT;
+> +			xas_unlock_irq(&xas);
+> +			folio_putback_lru(folio);
+> +			goto out_unlock;
+> +		}
+
+[Severity: Medium]
+Can a folio become dirty during the filemap_release_folio() window and then
+be collapsed into a clean new_folio?
+
+On a writable NFS file with fscache, nfs_fscache_init_inode() sets
+AS_RELEASE_ALWAYS so folio_needs_release() remains true even after
+folio->private is asynchronously detached.  On a large folio where
+folio_has_pincount() is true, a FOLL_PIN holder (such as
+netfs_rreq_assess_dio()) adds +1 to folio_ref_count() and marks the folio
+dirty via set_page_dirty() without holding the folio lock:
+
+CPU0 (collapse_file)      CPU1 (NFS commit)       CPU2 (GUP writer)
+folio_has_attached_private()
+  -> true
+                          nfs_inode_remove_request()
+                            folio->private =3D NULL
+                            folio_put()
+folio_ref_count()
+  (masks GUP +1 ref)
+folio_test_dirty() -> false
+xas_unlock_irq()
+filemap_release_folio()
+                                                  set_page_dirty()
+                                                    __folio_mark_dirty()
+                                                  unpin_user_page()
+xas_lock_irq()
+folio_ref_count() =3D=3D base
+list_add_tail(&pagelist)  <-- dirty folio collapsed into clean new_folio
+
+Because folio_test_dirty() is not re-checked after the post-release
+refcount check, the dirty folio is copied into a clean new_folio and freed
+while still marked dirty, losing the write and leaking NR_FILE_DIRTY and
+WB_RECLAIMABLE accounting.
+
+Re-checking !is_shmem && (folio_test_dirty(folio) ||
+folio_test_writeback(folio)) after the post-release refcount check would
+close this race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_B0B95997440=
+17303A1706652EA3613ED6709@qq.com?part=3D1
 
