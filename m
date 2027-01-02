@@ -1,93 +1,91 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC674606A684
-	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 02:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 734F5606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 02:25:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jXSJhE+R
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rl/UWIdd
 Received: by kanga.kvack.org (Postfix)
-	id C48816B00EF; Fri,  1 Jan 2027 21:24:46 -0500 (EST)
+	id DCFCE6B05B1; Fri,  1 Jan 2027 21:25:00 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id BF8CF6B05B1; Fri,  1 Jan 2027 21:24:46 -0500 (EST)
+	id DA7066B05B2; Fri,  1 Jan 2027 21:25:00 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id AE8306B05B2; Fri,  1 Jan 2027 21:24:46 -0500 (EST)
+	id CBCF46B05B3; Fri,  1 Jan 2027 21:25:00 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	by kanga.kvack.org (Postfix) with ESMTP id 887E96B00EF
-	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 21:24:46 -0500 (EST)
-Received: from smtpin17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id E2F0912051F
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 02:24:45 +0000 (UTC)
-X-FDA: 85609942530.17.A3885A1
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	by imf25.hostedemail.com (Postfix) with ESMTP id DFF76A0007
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 02:24:42 +0000 (UTC)
-Authentication-Results: imf25.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=jXSJhE+R;
-	spf=pass (imf25.hostedemail.com: domain of xialonglong2025@163.com designates 220.197.31.4 as permitted sender) smtp.mailfrom=xialonglong2025@163.com;
-	dmarc=pass (policy=none) header.from=163.com
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
+	by kanga.kvack.org (Postfix) with ESMTP id A93EC6B05B1
+	for <linux-mm@kvack.org>; Fri,  1 Jan 2027 21:25:00 -0500 (EST)
+Received: from smtpin09.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 348A7A03FD
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 02:25:00 +0000 (UTC)
+X-FDA: 85609943160.09.955AFD2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	by imf14.hostedemail.com (Postfix) with ESMTP id 793B8100002
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 02:24:57 +0000 (UTC)
+Authentication-Results: imf14.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b="Rl/UWIdd";
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf14.hostedemail.com: domain of xialonglong2025@163.com designates 117.135.210.4 as permitted sender) smtp.mailfrom=xialonglong2025@163.com
 ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798856684;
-	b=h35nr/q4RFWoQUGoOslssM6iaXFAye0jd7J7kNdYDl1LKs+TJTi71po6W3Qk7qmebY2EIm
-	QxJ+qpH4ggVWc9SSbBMr71rJRe5GbZFGi+v7uEa2TnjXKCSg27EDBtuu7uVUU9AYOfrcWO
-	dsB62gwtuv5vOkYywG83mwD92VbLHoM=
+	t=1798856698;
+	b=H7OohMznuUZVwyKffmy6rwQ+4iwh/FDHD/8vBvA82BLa1Qua15EvHFMGtIywxtIT+HNr00
+	RXiCGRiyEZQ/kY4j58mH7mSjIQw74l9V8H8EkZZ++2F8vfVmWkNlax5wRorzDWD/n2Z9bh
+	Wh3Q1DxDczMawueEJQZbeDf4x5LgSlU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798856684;
+	s=arc-20220608; t=1798856698;
 	h=from:from:sender:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=/nt23iFG7K5tFz7xRc4nn2d0lXSZQYy0stYPT0qOatk=;
-	b=QwERmKDcdXUg5OqPNKeD5ByOFzYm23ifNN0YVytafIY0RxzjH2KOsdWr6YzOmtdErH+M5/
-	1S2qqIkzd6iOS/oBZ5ioyRwH3dPzOaoQA/KzNIXdkQ38DlNKR2EOxccuwSfESeFsVYKXdz
-	GBuioYwC8P0fP3IEr+WolHuFq7MD7ys=
+	 in-reply-to:references:dkim-signature;
+	bh=5BQm5Xc1T82AzFBcuWJpIzyz60VU4n/qNV80bDJuh1U=;
+	b=iCZoL9/zsxpulSKw5Vi2DNSSB9OEHBO51DalckoF7XC9RLtJjFhupotOPIQuao3Y1gmz2+
+	/lhEjV7tDJW1FID2qG0nU8HJzClNEsn7A34mp2MAwlDwrjBDux9Cb9J1q4/uZbmaHrSiuJ
+	dUvh6qLc463KH8B9z/Yu1mPmuoQvgLk=
 ARC-Authentication-Results: i=1;
-	imf25.hostedemail.com;
-	dkim=pass header.d=163.com header.s=s110527 header.b=jXSJhE+R;
-	spf=pass (imf25.hostedemail.com: domain of xialonglong2025@163.com designates 220.197.31.4 as permitted sender) smtp.mailfrom=xialonglong2025@163.com;
-	dmarc=pass (policy=none) header.from=163.com
+	imf14.hostedemail.com;
+	dkim=pass header.d=163.com header.s=s110527 header.b="Rl/UWIdd";
+	dmarc=pass (policy=none) header.from=163.com;
+	spf=pass (imf14.hostedemail.com: domain of xialonglong2025@163.com designates 117.135.210.4 as permitted sender) smtp.mailfrom=xialonglong2025@163.com
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/n
-	t23iFG7K5tFz7xRc4nn2d0lXSZQYy0stYPT0qOatk=; b=jXSJhE+Rsiex/6SBpx
-	Zqnwlr//H4YM64sEGJs42LI3pDvBr5KB8LbEBW/jqXidAvaQg3HS0kKkIJRAOnNM
-	830NXTDhA9TlcE6J+4jTakWTQNvbs5n3s+caY9cIA5bl9Hgqrdsn69jDEGC98OgL
-	GLiHBNcPA21XaZ2T+6YbUaWss=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5B
+	Qm5Xc1T82AzFBcuWJpIzyz60VU4n/qNV80bDJuh1U=; b=Rl/UWIddR9GGLw5kAO
+	qLP7rgDP7OVJKZhCEAOZh4Av9hQUau3VaWpLsMpon0Hc5DYnl/WusDF3ztSAuCZc
+	2Lfz8cVNLi93VSorA92uEKZ0kjynldF4R1TWIVKpzSH0MOacKz9RQ4xJP7H7xXo2
+	XchBaeTT/z3uBa5sP/4uUeKuw=
 Received: from XLL-9950X.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBXXZbSXzhrda_TRw--.50354S4;
-	Sat, 02 Jan 2027 10:24:20 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wBXXZbSXzhrda_TRw--.50354S2;
+	Sat, 02 Jan 2027 10:24:19 +0800 (CST)
 From: Longlong Xia <xialonglong2025@163.com>
 To: Minchan Kim <minchan@kernel.org>,
 	Sergey Senozhatsky <senozhatsky@chromium.org>
 Cc: Jens Axboe <axboe@kernel.dk>,
 	linux-mm@kvack.org,
 	linux-block@vger.kernel.org
-Subject: [PATCH 2/2] zram: scan post-processing buckets once
-Date: Sat,  2 Jan 2027 10:24:14 +0800
-Message-ID: <20270102022414.1936603-3-xialonglong2025@163.com>
+Subject: [PATCH 0/2] zram: reduce post-processing overhead
+Date: Sat,  2 Jan 2027 10:24:12 +0800
+Message-ID: <20270102022414.1936603-1-xialonglong2025@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270102022414.1936603-1-xialonglong2025@163.com>
-References: <20270102022414.1936603-1-xialonglong2025@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBXXZbSXzhrda_TRw--.50354S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur1ktw18WF43JF45Jr1rtFb_yoW8trW8pF
-	WUJ34Yyr4kKa10grn8Jr4Fkr9xuw18JrWDGrW3Cw1YgFZ5tryUZas5t34Yk343Wr95Gw4a
-	gFWY9r15Ja10gFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2oGQUUUUU=
-X-CM-SenderInfo: x0ldz0pqjo00rjsqjki6rwjhhfrp/xtbC3BT17ms4X9RiTwAA3m
-X-Rspamd-Server: rspam12
-X-Rspamd-Queue-Id: DFF76A0007
+X-CM-TRANSID:_____wBXXZbSXzhrda_TRw--.50354S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF18Zr4DtF17Gr1xWr1DGFg_yoW8GFyDpF
+	W3Gry3Crs7X34xJws3AayvgFy5JrW8AF15JF12vryxCas5Z34IqFWjgF1ktrWUJr1fWa9x
+	uw4qqr95Kr1jqaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UPHUkUUUUU=
+X-CM-SenderInfo: x0ldz0pqjo00rjsqjki6rwjhhfrp/xtbC3BP07Ws4X9NiPwAA3U
+X-Rspamd-Server: rspam02
 X-Rspam-User:
-X-Stat-Signature: 5iu49p7a6isiyzjfa93gunyzccm8eioy
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
-X-HE-Tag: 1798856682-850328
-X-HE-Meta: U2FsdGVkX1+teG8wlZ0V2b2F1yzTg4Exhghy6iU33C/Er+ed5b+7fJQKuu+edXc/DVbjmh4GyoAHjoI/SycK3saJla2kxBKPV68GBmKcBllCxgTnSNiZAeOZai0b9hW2U2lQ0x8y70SFwKjzsdkQ5mmwWwmc/M6iOa2UNN5p5xo+y9u6QO2i/UKYJBmOrxUiphliCKQc+iZCnjcAoyiLNjt6shl/vYuKSpBEvzQkxzoQAkm29eIMKI0WSkEQ7nd0wXAlDdPCHC6xYzJywQDyRHdmIMpnIIU1EXcm4Qa3o64flF0wbtGV+aizpYqiSrpILz5SwUz8hUFNIfZZoKhgGI0pW2rAKTtifxLVezZrDrLiD3K9nJ7FIQ9qwPw9tAzaAKpDvpWsrA5nkkWNJpB2JmHTwZZT1CTpE5uaC+d3N3KtukauV4v+nP3IlHsoQs+47duOjgxDP9YMYjMMb+AsPgW/UHC2+wuHPrAeZ+ujt5VKJCAe4e0D8YaNIjVvEKb/DLfQOZysruCbgT47m1En5PEswvqSIcZJGzuyGHyNMTl2qiOsvDmYob5d5Km6O/X+7DFq+C0pwBLU0+57kXKRlmq1d6JGU/KUTOTGM88+oHAmY5ejse9qTHuD/0xjSDEVn1erYrUCf3d1Fka+tUtjNXsm2wxibxeH1a6ojkbora0M35Uy6a5AiH9b57p7DsCE5NyZBTrpqSRjQCQk1I2AzTgz+MlrspIOYQ8oTPuhMD43aZWbpqQhr1cTRs1Cy+kGIvn1mmql16IdXHKYxn/GSv+aj478l8MmgQFQYlo9qFBKSjOqHJf8b0zZIoeQIhlh99BRaBzL7N5iHm9/8EGz0TGhXRSqlmk0s7i6neGzyWgvVGxEZCs46sRNdwRr/OhyGI2gYv7PEgGi+Nui3jzHoxxwar2iBOAMUIs+5IKr+PIVK8Rnn49+/enr9sHb8QbgDXl37nzKOjiDZmasM8Q
- cvNtAMSp
- kTFFG4GCeVgZnjDrAZ857l3y5SU85D9w6orF7Ubrj4kEbR2Odu8UOmtGjIQ++jpYEuHyiejWHDwgE+NCasDP/ZsrEKRI6kOjheFunipjcX06dtCzrCZS+EUANjDipgu4PhUo0E6IPoahFaJSSTkIPA6GZ7oOIhDWEXIuPp74sYuhNCmVo6yD3bWojoA866s94xznHUaKjGgi9xwuFlKS0gLF2L+I0d2TMH7UkFrH651TJ19CezXFOCLQzhFf+LzPm2LPEt8JIzN3dzj/hsGquydHhJM8GQVP2HPA1u4IfIXi48liG7GpWB7HM4hRrGgyZclBKajoq1n/w6Al+of2CM4BjwTS7dDLmRT82H49OQHLeONcH96lmtH+Aqb6rMAfQ75TSDuPrnRqkI5RWLQA/Sd8RaKLEnQqbul5CIMeOwxlDdTuQGrTU+vlG3GNSnmnwAEKTZ2JfCflzBx9XRomOMps6OaNU79QteagrbWj3BObwiMizBj26V2gkofmurEdcTMd0U67rwFpUaik=
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Stat-Signature: e6wxbpbmfj6ah45ad1xhfzon8bsf85zm
+X-Rspamd-Queue-Id: 793B8100002
+X-HE-Tag: 1798856697-609969
+X-HE-Meta: U2FsdGVkX1/AgoT0k5ZXAIwzonYjh5Lrw4VNW2ve4dGDQ/gHicSO1sL5DIhx3LPY9weHJ4+Z3gsuVZMXvytm8JSLyI5gdIQ2tpYyzCNB+2lNGr3mr82pQpzPArF6PmMaLZqHQGslVqKdX//ClNEj9pxzaSHqneS7K25y7IiYCaqn153K6Yy1IrRYj4kvci7mwVBf6NTuAlim/WypXHYFCRKRJYPh7wmiTOrSCg/1zNaIfGI/06re/kSDeRA6ewSdizahMhNcW1vKKn0WHCiM2VKAFgbkjvEvR5iP+GpGmtalcZbuHc0cNsGrOLcxVjz3UhPnF02dxtaw2YPdMopXcSNKI+Ffs9HCWJc+5CTtMiSYQQWji3vAvj9pDEM5TybaKPk8rwO4egzUoUO5OuX3fNuYOZWxuB7uqHffo3+2jTjT87g4mDeRFj+aZ+2qq9RnHZjoTtZ7SD1RNpJdGRpIFa85UKYG8s/nXvftAXVbnfIFlG2OakxTkR9558TGRu1tYX09sF8s5dmEap/YCVQHBzArxNyGuGzrjDyIosEqlXgvumId92eKPJXfkikZudZAhIqUuoxUPmc3uJD6b7z4STKweAL/RKGM0cvB61te9vgs/UT+KcWqoyHzJeolJsQJLjhuG6t1zjISpj/D7fY1c8PaJ6ioQ7YJE3SVURanCbWn3qLjAz8E+NN93iarTpbeAbEc8Zut/omQZfRnsA1+460ZghpZfTgY5aoQhYukzynOxWvDSrYMyzto2JTVhJyfyCtg65cNefqOnKv2A1gNOa3dVTYVuLPrEkqHB8tOWWXOLZlMmYPQIWz85i5oNkZ7teXBhuv8qc0qWO/2uASu9STX+xv3Q5vATVuXdZJiy24M0h0aGq2GqSGi2Rkb0LGHMeEr/M48Vw8SKzFhy+BJJbptTw5WAeBDA9FJfqkEdaWDfGmY5pX6m/lRDoFptlxmX2JVPHQ5xTAsBN/uqDt
+ zc0P6rIT
+ z/hrZN3EelMBwvoTPJd4L7WcCo856WMc/Clltu5hQwCdKXtjRYsD9RF154HYofhwVuGseWYFWY8G1brLdmasMa6BHyjE6vaRGu1coR0G2ZAAXU1S3OX4nm3uH6e8sb5T4gTFAG1/YVLeS3RTcncZ/MPIAVhQ82YVinW5lhic8yLRYoFX/Vd4ubg6nKb7ZO1NGrqbVw0uT3izE5YBGDDnAkl5KNIHwt6bVIDTPTTaJgpcABCTdyW9aIQwzNJN7CbKw+vkm5ZM8qffX3tNLBxh8bITwkIqpPDms9p8xyBt4qD8qAjmWssPEpPkNx6Dmq6wbxeN+0LoJmK6oPqQDzYmrgmrNaMaS+zx7ONGX9EltFEtjW4k9J1lYn64GwypGjDhIl1/Py8v2Pw9J6h6Z/cNvv3bVSibkB4czFYSRGmrs/xvjvvbfuUmzNL9UbN9tY3mnDXRJMsjYrIL8zd9taKWi9nf+IFpwtDM7IrFwLnkS42+l3pPFV30m+R1huIYd4DGRqnWMWaqkiQVM5lw=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -96,74 +94,40 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Longlong Xia <xialonglong@kylinos.cn>
+Skip objects below the recompression threshold before allocating
+candidate nodes.  Keep a bucket cursor so recompression and writeback
+scan each empty bucket only once per operation.
 
-select_pp_slot() starts at the highest post-processing bucket for every
-candidate.  On large-page systems this repeats many empty-list checks
-when candidates are concentrated in small size classes.
+Native tests compared v7.4-22496-gf69035c81d74 with and without this
+series.  Each page had a pseudorandom prefix (xorshift32, seed 42)
+followed by zeros.  Short and Long count pages with prefixes of
+512-1792 and 2048-3400 bytes, respectively.
 
-Candidates are fully queued before selection starts in both writeback
-and recompression.  Keep a cursor in the per-operation control object
-and move it down after each empty bucket.  Empty buckets are therefore
-scanned at most once per operation while the size-priority order stays
-unchanged.
+After lzo-rle compression, repeated zstd passes mostly measure the
+cost of rescanning idle pages.  Each writeback used fresh idle pages
+and a loop device.  The table shows median caller CPU time in ms for
+passes 2-11 (20 samples per result, 30 for the arm64 baseline).
 
-Signed-off-by: Longlong Xia <xialonglong@kylinos.cn>
----
- drivers/block/zram/zram_drv.c | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+  System     Operation   Threshold (B)  Short   Long   Base  Patched
+  x86_64 4K  recompress          2048  100000  20000   25.9     14.8
+             recompress             0  100000  20000   14.4     14.4
+             writeback              -   60000      0   83.8     82.4
+  arm64 64K  recompress          2048   60000   5000   98.1      3.3
+             recompress             0   60000   5000    3.7      3.7
+             writeback              -   20000      0  217.9    185.4
 
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 73c5ee506d4c..720df6978f1e 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -262,6 +262,8 @@ struct zram_pp_slot {
- 
- struct zram_pp_ctl {
- 	struct list_head	pp_buckets[NUM_PP_BUCKETS];
-+	/* Bucket cursor used while selecting post-processing slots. */
-+	s32			bucket_cursor;
- };
- 
- static struct zram_pp_ctl *init_pp_ctl(void)
-@@ -275,6 +277,7 @@ static struct zram_pp_ctl *init_pp_ctl(void)
- 
- 	for (idx = 0; idx < NUM_PP_BUCKETS; idx++)
- 		INIT_LIST_HEAD(&ctl->pp_buckets[idx]);
-+	ctl->bucket_cursor = NUM_PP_BUCKETS - 1;
- 	return ctl;
- }
- 
-@@ -332,20 +335,19 @@ static bool place_pp_slot(struct zram *zram, struct zram_pp_ctl *ctl,
- 
- static struct zram_pp_slot *select_pp_slot(struct zram_pp_ctl *ctl)
- {
--	struct zram_pp_slot *pps = NULL;
--	s32 idx = NUM_PP_BUCKETS - 1;
-+	struct zram_pp_slot *pps;
- 
--	/* The higher the bucket id the more optimal slot post-processing is */
--	while (idx >= 0) {
--		pps = list_first_entry_or_null(&ctl->pp_buckets[idx],
--					       struct zram_pp_slot,
--					       entry);
-+	/* Candidates are queued before selection, so empty buckets stay empty. */
-+	while (ctl->bucket_cursor >= 0) {
-+		pps = list_first_entry_or_null(&ctl->pp_buckets[ctl->bucket_cursor],
-+					       struct zram_pp_slot, entry);
- 		if (pps)
--			break;
-+			return pps;
- 
--		idx--;
-+		ctl->bucket_cursor--;
- 	}
--	return pps;
-+
-+	return NULL;
- }
- #endif
- 
+With 64K pages, median writeback wall time went from 549.0 to 542.8 ms.
+
+zram selftests and readback checks passed.
+
+Longlong Xia (2):
+  zram: filter small recompression candidates
+  zram: scan post-processing buckets once
+
+ drivers/block/zram/zram_drv.c | 30 ++++++++++++++++++------------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
 -- 
 2.43.0
 
