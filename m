@@ -1,97 +1,141 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AAE72606A31F
-	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 11:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D7DFD606A31F
+	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 11:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfZxBFDD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WflK7odn
 Received: by kanga.kvack.org (Postfix)
-	id 4EE2F6B00EF; Sat,  2 Jan 2027 06:05:27 -0500 (EST)
+	id B2AB26B00EF; Sat,  2 Jan 2027 06:37:02 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 49F526B05B1; Sat,  2 Jan 2027 06:05:27 -0500 (EST)
+	id B022B6B05B1; Sat,  2 Jan 2027 06:37:02 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 3DFDD6B05B2; Sat,  2 Jan 2027 06:05:27 -0500 (EST)
+	id 9A2B96B05B2; Sat,  2 Jan 2027 06:37:02 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
-	by kanga.kvack.org (Postfix) with ESMTP id BF9516B00EF
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 06:05:26 -0500 (EST)
-Received: from smtpin11.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id 2231240568
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 11:05:26 +0000 (UTC)
-X-FDA: 85611254652.11.2A05A80
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 26A256B00EF
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 06:37:02 -0500 (EST)
+Received: from smtpin26.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 825271404DA
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 11:37:01 +0000 (UTC)
+X-FDA: 85611334242.26.D8F7CCC
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
-	by imf10.hostedemail.com (Postfix) with ESMTP id 794FDC0007
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 11:05:24 +0000 (UTC)
-Authentication-Results: imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HfZxBFDD;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
-ARC-Seal: i=1; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=none;
-	t=1798887924;
-	b=ARfVF3MMM4cbFIdn5+ZjSmLcYhNPIuHEZsGs3VsIrf5FNq4muEqvWIPcLeDK8jxK3g/gS2
-	a3rUtyuW2nbKZgUDfVceLNnrRiIJCcidJ/ERUgi0z1p3jUxxCHSHJtXtQFohV8zoZus+4a
-	GHOSvEydKeDkvQyyW8JkE4/1Iab7uSM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
-	s=arc-20220608; t=1798887924;
+	by imf27.hostedemail.com (Postfix) with ESMTP id 6BACE40005
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 11:36:59 +0000 (UTC)
+Authentication-Results: imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WflK7odn;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf27.hostedemail.com: domain of devnull+topalemirfaruk1.gmail.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+topalemirfaruk1.gmail.com@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
+	t=1798889819;
+	b=XAI0OrdptrpHKMx7fvchw/XCmmlg7Obcipw0JI9PvlCU6MpIv0eHGLzV8cbNnAZSP2Uajx
+	i3KOuNAFw2qgjdeFhYIcDRUJfcxy80w55qP+197y8zxnACViCh/8x7V8v170qpZvCI2Hu/
+	eScpGGKkGzWJy6UlZTCbRKe3KwUC6eg=
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
+	s=arc-20220608; t=1798889819;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:dkim-signature;
-	bh=IVgxrrY6Sf7X2MweBD/rO6WAPsfkTjMzbEgEr4/Bjv0=;
-	b=lV1Z6535IplQ9I+7CVSSTtFdNF9hMN6xuzu0QVVD7bjOS/tB1Cbyd/Q8qYJZG/lCfCbxU4
-	c7QmLvi2ypQz20TUr9S+KeiADqPC89axjLGMgh1+1mN9twxOStWphsaeF3+aoK0TwvYJ80
-	FlgOl0gXB8JD95lr4poHtcHtJGbXqHk=
-ARC-Authentication-Results: i=1;
-	imf10.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=HfZxBFDD;
-	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf10.hostedemail.com: domain of sashiko-bot@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=sashiko-bot@kernel.org
+	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
+	 references:dkim-signature; bh=hpgRgwEG/9ycSGq8oDL3y3pc8HKS8p05RJvch3/4a70=;
+	b=E9gy/f164wY0mL23+sk4i5ZULw3Sy+hj9PMs5bV4BDYwJZDCPfPIvykeiZk0BjcFlIbnAc
+	cw/OqoV4vcMHHSiZne59960p0wmUomTflTf60HyidzKBw2HEGUzy6y89lrk3l62n65l5GJ
+	R1i6ySDsGtyAF1Cgn1Zw/du05cOECjY=
+ARC-Authentication-Results: i=2;
+	imf27.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=WflK7odn;
+	arc=pass ("kernel.org:s=arc20260519:i=1");
+	spf=pass (imf27.hostedemail.com: domain of devnull+topalemirfaruk1.gmail.com@kernel.org designates 172.105.4.254 as permitted sender) smtp.mailfrom=devnull+topalemirfaruk1.gmail.com@kernel.org;
+	dmarc=pass (policy=quarantine) header.from=kernel.org
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B2DD3605E7;
-	Sat,  2 Jan 2027 11:05:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 107861F000C4;
-	Sat,  2 Jan 2027 11:05:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C901560A03;
+	Sat,  2 Jan 2027 11:36:58 +0000 (UTC)
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798889818;
+	b=IROFLyZyiBvph25izQUF/rpjiKssadDqrVFL7Lro5iasVGtt77p1UBLBn4dw6ejAh58z
+	 0/rjXLEVXORIyuQkPld1p7QpZotOgHqtdOHtXMow+KRUm4od23gqKcbHSmpKhWKzFy5RA
+	 bnlT71tdf+P1FjKAcExlG4ZgbOZ5sdKKNhZZDlYmRb3Yqmqox7OHDbwvr0I2jLUUdrEuu
+	 Xg+UR8yOzqzpCd9OeDtAWRLnBXXcQfu2FSsP3ONrQkwOzBz7DECZPpcpAIkPxKtRRT7+E
+	 tYNsFSYr0H+5fUYk0VZ934kc2h2/3CVUCtJN8r5OnjBYJrbC0WwyIaOJIxsdNjoUVfw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798889818;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hpgRgwEG/9ycSGq8oDL3y3pc8HKS8p05RJvch3/4a70=;
+	b=qo9vnkKBsRijjdkpOPSMnJRt5DzN8kK0eMyNujj8fkDojplAy5wnKRcGhag8T6wasPFi
+	 44mjjrc0sMyFptUOLG1EFtTuAVCJt9neBreiW/woz6Y+AWdj+RWEigvSTH1eh+FiS3Vdy
+	 heT0RBXjK9fyRZkq3EmRk/7ErDxcZNnRhQacQURXPimQy7We9LnKjmT4ue+aDfhsStwAA
+	 1ZReqhV3PnEDTrDDW4ybRY7QAY0Y5+XRx+n60udEUJ0BpT3CP/OLRYV8Yrd07mXrZ+JMF
+	 SV4jDC7HVWXGAjAaFCJJASWi6bzmYQuoPaLNZqQfsbyp/OZ+G5VhO4wH2FGMkGH0UiA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0BBF11F000C4;
+	Sat,  2 Jan 2027 11:36:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798887923;
-	bh=IVgxrrY6Sf7X2MweBD/rO6WAPsfkTjMzbEgEr4/Bjv0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HfZxBFDDLLfTOSTbJoJOgd23I4xf+mqfRKglUeHrw3rV198yg/mSp6HMcM2cNrJzX
-	 2ooZCmZYhXxUpC8wohnMQgsxt74EjImSn7MO1OdJan8YCpVqb7Ibf5EQbqRUDiivBk
-	 Rd1vLMvwY/8ubBd0DfMo11WSSQpL7LL6LfwiLlFVkFx49dJJE9WatebC0irzPw1/By
-	 +xZpWn5BNiiJi+dCbar23kE0IxWHGxxyTFp4lEimRRJHjfpG6kxBMjdYNDQUENOX9p
-	 5SwWyHvIiS3i4VRg+9qeYIm2CNsFXZw+Rer4n7Uj12k71YYuE7qjGlVWtqOoEtdUU1
-	 8xULmD3jsTgqg==
-Message-ID: <sashiko-outbox-295342@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: let stack randomization follow vm.mmap_rnd_bits
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ahmed Mohamed Sabri" <ahmedsabri85@gmail.com>, "Catalin Marinas" <catalin.marinas@arm.com>, "Will
- Deacon" <will@kernel.org>
-Cc: "Mark Rutland" <mark.rutland@arm.com>, "Kees Cook" <kees@kernel.org>, "Anshuman
- Khandual" <anshuman.khandual@arm.com>, "David Hildenbrand" <david@kernel.org>, "Liam
- R . Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Jonathan
- Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, "Daniel Micay" <danielmicay@gmail.com>, linux-mm@kvack.org
-In-Reply-To: <20270101110511.2901389-1-ahmedsabri85@gmail.com>
-References: <20270101110511.2901389-1-ahmedsabri85@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798889818;
+	bh=hpgRgwEG/9ycSGq8oDL3y3pc8HKS8p05RJvch3/4a70=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WflK7odnvxNVj7Qj7g4m117RZE3IoqslHyWHBODAkvT+r4b2O5VLEJqa599hyyBtc
+	 ALBYK29Q0Jwotjk/7/pvVFcd/aXpX+IfPlqJFEKiYz8DroPYVgqgLgeuZ/qOwXJ9HC
+	 SWzAs68TMMfwXZAXqiIPLYY/QMl6hCSeIS6xVKeuhzpjXhSf/U+sZsR9ZQYUfW/bok
+	 Mrj7GZoshdjVEf2bsySi6mGdMSt5t3L2T+DMGk8cAUbLeVLdzKwemZTjyXA6qr/Blf
+	 sF34lJ03nT9PYIRD+w5TDmxnuNmX6wfXiFPQqj28dpC048GY50cZQIPorYAi9szxtm
+	 CTrYa0ytSE/Ng==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 535775954F;
+	Sat,  2 Jan 2027 11:36:57 +0000 (UTC)
+From: Emir Faruk Topal via B4 Relay <devnull+topalemirfaruk1.gmail.com@kernel.org>
+Subject: [PATCH RESEND 0/4] tools/mm/page_owner_sort: fix memory handling
+ bugs
+Date: Sat, 02 Jan 2027 14:36:56 +0300
+Message-Id: <20270102-b4-page-owner-sort-fixes-v1-0-ba4f7c687623@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 11:05:21 +0000
-X-Stat-Signature: ssyznbnpjgsdghp1f8g8z14i8381wdja
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFjhOGsC/yWMOw7CQAwFrxK5xtJ6QYlETVoKKBFFErxgit3ID
+ h8pyt0xUM48zZvBWIUNttUMyk8xKdmBVhUMty5fGeXiDDHEJlCI2G9w7FyXV2ZFKzphkjcbEqe
+ GUk1rqiN4Pir/Bq9PcGiP7X4H57+3R3/nYfr+wrJ8ALksy4+EAAAA
+X-Change-ID: 20270102-b4-page-owner-sort-fixes-1ef71f613162
+To: vbabka@kernel.org, hannes@cmpxchg.org, akpm@linux-foundation.org, 
+ david@kernel.org
+Cc: surenb@google.com, mhocko@suse.com, brendan.jackman@linux.dev, 
+ ziy@nvidia.com, liam@infradead.org, rppt@kernel.org, aquini@redhat.com, 
+ audra@redhat.com, caoyixuan2019@email.szu.edu.cn, linux-mm@kvack.org, 
+ Emir Faruk Topal <topalemirfaruk1@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798889817; l=1354;
+ i=topalemirfaruk1@gmail.com; s=20270102; h=from:subject:message-id;
+ bh=5jUDTqM8TRJKlD2+jUR87AfGgV9whACchmStSmdnV1E=;
+ b=0Ks+kSSxUijc/2VbKsJTjHNWLOrtv62MNgPccVgChPtBKyvGCtyn3wwiJuq/VU+MkVq0PdPTd
+ 4YA/BaM9zI6CyPxWYE3WbwVxfYq8YXNDAdIkG9UD44HY7YvObFF8qyG
+X-Developer-Key: i=topalemirfaruk1@gmail.com; a=ed25519;
+ pk=sJyGqxY2+7IhwfepHMbk+wkQRiIqWUk3jbsPfB4XWlc=
+X-Endpoint-Received: by B4 Relay for topalemirfaruk1@gmail.com/20270102
+ with auth_id=2091
+X-Original-From: Emir Faruk Topal <topalemirfaruk1@gmail.com>
+Reply-To: topalemirfaruk1@gmail.com
+X-Stat-Signature: 6ho3g7si9zwebkp9jmtj5s6u17kwcsxg
 X-Rspam-User:
-X-Rspamd-Server: rspam10
-X-Rspamd-Queue-Id: 794FDC0007
-X-HE-Tag: 1798887924-601337
-X-HE-Meta: U2FsdGVkX1+VBSlruuY92FgfnEtr4OvvdCRWOx1EnReATxnd/4pgIvQ7JQWCeLqwOmAjFdHX7vwj+Qla5jHiPma7VXcRCyO1kxN32VTyHmE9LaGZrGDBX0Bkg3e2yxey28kjmpyZz5jfmuEjxgjW1gm/9bh4eucDZcjrSP//uWejY/7RQSfKF4RQgGznqBkcQz0IZHvemuLT6e/nAqA5pHh+0nuQTsAYQ9a+fN+enqqSlHP1FDJ8ZwnEqck9z0oDMSWIDfEi/t/wqYnZYVVdL9jWVisi8TfAxscOxZqQN6xUL/rHe01hUlQ5cjh/t+4tZeU5FfPLZY1F7lvcyRnsuB4nqQ5/SINyMRT0KdWbU5ydYXPKxWPP0PIqkPuO6mhWEEtXN2crYC94m8mrI8Y7/mqN/ao64TMOi5OpTUD8JEe2Pi8OA6oGAuL1fZpSPumpB1SZhJXSeEhmhzSS6SIrCCktnFdAZjMwDx1/50OSJms1z+y8Pi7TxikMBtt4pJuFgDfSyGiTdQv6pXx+yADHaImV9L2DgZ0yCvWg/aJhujjqiNzgxMH4TitlLPBtz3WzZSpdyLH/sLn7O4ww/InkFbKn4BrAfnkvqiN+W7hIsqS92ApErSOWCl19H1l8/DavDnLj7zmtwwsX4fRlKHnp0GXIGlrpXn9D7WiVkAL9KDn6vBwZaN9slH9ZE2KXTjvWGVTIALwB9DNtU/+WHQ5+DbgT0wxeibfSx3tBRThiQpil26aAEQ4PNpb0R+Qu81gaLsn4CnF9o92Ma4ZZHTy1Cg9cD8yWIOrPNIibAZ/zue7WMRL0qCQJtkGYlcT4rfmgPxrCfhNnAHzd4Zbz+vd3vM0cDmJ7sGHtaniAl5TnN+er6QD/2JITriqn+e7FcNdaY+M2zXCD70N8wS+oRhNDJrtRwRsZhAT4yuZhcdBQwfk2ozhtXul8IGg2/ZTG47Px/1bZqqMf2eyWRCibuqg
- raBXyjUc
- gxPTmbrbx++VnSDmyYb4oXAqHBmDEK26cPOSwUQ4Gc0E37kLrHs4iID/jTIOE0aYbPoZflQWfYgDDp64zklTFeV6AFo2FN+2aPx5etVl0/are/NpPjFNxWzHdTr1PBm32vmESayFuagqwJRDgbyzoWyS+oq155Doq2CzNoUOtYXbx0oWH+6TVJ9va1+vM7v70hJtscToV/AWZJRz6GJUdqiBmJ0uAx3HcNSMM0RMyH12+zIo56lGAU9c3ilYPHw5+0bOA8QgGZ2heTNBpVP7yp9McpowdU41Mb9fA3AFQ2daZEKVVGkVJdQJ0dbSVVut6Zp4665sjBB1x2om4OW8DgHqVR+8/wCeI7q9nWbXqP92pmUyhdbL05ZQlbX2nfJJs9IG1M3Iwp3+qtIGK0DaP3jkSFB5ywoYOHZ29noYPoPJcZDoHmwDxg7fQW1ozfVFvzZEbFuoGwETqnV7tyMxiyNsXn/PsvpbehUcdt1Qt8vk9LN2Cx+hCYhkITVpf502bm03iKcIenGs9Yd2hiAaVALf3zHLz1L2Lx37soV/PMIMZmWlKee6i6jbEuCawbH2/+jv0h4DaCJmdKIdCTuujGRInKNpPemlb9OJZAZWE83cpnzTiih6xIAi2SZHC+o6FkC2XMqYhpphIAulM5JE1SJj4/UNtgbpiiViNXefDYFPiE6s0nUPk0/rpQ7o+GaS3St1hTLfYXkJuH6UvZaTyknKmFwtmwRhfUmnLPtsWTBF/OeZVlCHHzAG8vQn5eKWica7ovLWOLyN8XOJiTsZB/rH4xmuA972DKL/ZXfZv39G2+Ir+ws37ZXek/YxwiTwLMmmRWQa4TI4XImbcXADpmps8SoVFtgzByMtqxPW4Rd5hNwk86P5BxR/TfEn1sbw6OgBSaU1PsNsOaIip18DAREfLFxv+EVNnItAWB4Q4jqV/4Dk=
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
+X-Rspamd-Queue-Id: 6BACE40005
+X-Rspamd-Server: rspam01
+X-HE-Tag: 1798889819-917133
+X-HE-Meta: U2FsdGVkX18B0kzGjcmp2gSSTzweirllBbqAzyYzxbvf1PFjLmBTQy+FffAnTYb2+if3xoUtGkBtSi63Ibn0tL0/Se1KGFvU2XzEBZ3Vkh6bbAlbvopVS6z1DfIH67KxwDMs9hSvWiCzjVYuh5dcMTQU8NgY6bLBxfvHNN7O+J+/g2PV5rMCoNsyzcJi7AY/6j/nMCHWrvsuIGIlYOvX8YzXJ9Ld4Y83WTGbv+Oyk3sT7uSVNNTsVn0Ht6th1QhBPZuLOERDSyZNDzJTgO7zK7ul9qYN/lzXwBY/QI0RtZrIz21REjEE4PcF+mPqsXe4whI3Ep9z+aQffHf2opM9XX8VS7/gj6VIYw4+tZA+4VLwEk/B5vij7e3+GVUWGs+tQzTrkA9JryI1dBQRiuN2BFKuow/8NUwRDrP6ep57NcWhGW4Vud4tnizZSMO4L9uHBByR6hhFlSJeFoedz7ZChQKeSVDMrqXc45AdXjY1vk3OalKL5+totIiFMInjfKeEazP55B34Hu3BIQcmhIopX3tJJg1DPGa4axiV37vVe5ejy/9ESOEFk28R/X8QDavKLCHfyIOJej1yoebzr0C0WCXS0UnVBppU8moZfyomoD7wpb0lL+A0EePcK9/KRGU8VLin2qIzF2jAVey+tHiSaHHtljkBF652ogV6Ob+hzh9Q6i9KMcTIufn4kr0q7k/oBkNFYDmsgm1LbKLTJJQv9/t7Rr5Ycq+DzgGBnD9aHBpNOSw8bbjG4pNIJlPkz0i3Ks65cRlxor7R7fQnn3nMpigZKS31Oo4nSIVtcZRG9dJ1H9Z6hugqjRGnm5pnQjnSYX+SfRlIP617geBCaTEQdkpjlxPKfJRU1FaCZmUkGbHaKm8AbMSn3Bd1IKDiJzChy9GIm3iNGuiy2BKQNVpCMCAVJM9nIwXb70qFR/5jFIjCXNkSBq3I0OkuQfOIGM7VhOYfXGgPx+7ov7rTd1/
+ giXdEO+r
+ ZjAHVTyo5ZLuDyZDTg/D/M3pmW1kVARLh1qS+HQhbF0agna6RBAnUOu7spZjNYw2G4Bf4IJduEFQ+1cwuxNF303nRtI+idZoKojMcPg9iHN9rcEEumx/U60g0nZRK4IqlNu6H5IjbYGa73kqVtklshc6830SBVotuptFn3AuS0BwZ3ky+XUUqsru6vOp/dFMebgUht+NsNZvf3BKPrIJInSyyTZkf2O5hBxbHIKNTvCgCeVuiJM3TD7ta4XIXBJTydtFMT+G1vTdJ7MdKOgeF6rewZ3VUnaYcfzllG0kYUZ5vXYSbgletPcLrffab/58V/x7lKF2v0gj2eguxf/Rb42f8kX+zVdQpufpTu71YZQ11XRnsp9545hfG72zXCkiXVsrY4N90njkIrw87Tz/pA/ijjxRfhfDurHRs/JsO9lzbwQY+noWvfpt3EETthlIo/1cebZ1TJeJnCIU8m75TbgUZpdea83vHVhN+zmYXvBRN71fbqZOAbT50sWMQUn/lolPgOZ7V1jpoXUOmLO4OHysM8JERTcM0bjq8phi+qSRYRoCruQJG1vXb4fPuePm/rcVg94346njY41u5o96HY1TNye5uxbep2m/sMO3J6FbJ2a9rrtoZieb++x0inFrJGlA/2kd56lgr0y29AQah5uaqHxM1zUZffy26q7bt2/EHmNcwSNtvoRr7Go5uHVXQX3I1ox+UG44AgleOVU1iQlIoe0TLAwQnGztexobbz3eLMQVZzmm3UqSYsgfgNeDLC5qN4vYJy0p9LuwmL64Q9fGmTPsncs814LTNdKU0IokGbB780A3Vus50HHuw5KZlwVLQe/aTiOsvKZamKiVQ97zMLVqS1ZAgnOm1AddsRySxBhQhg6rGB3Qn2rFoiL7SEj2godX57nAZf/rjYfygD64qoiozuXbnVQQevkSxwiybIyWqPDrFWbMOItP759q9R0WjN/x7a3bZVIjByVOnBXYdPd7n
+ qALA43PD
+ DlNDayZ4/M5oERzFePAq7FqwIbFVWzWYtXrVkU+GZxgAfPUtTslBfDTRD8jvi4dCOUf2O3GoyFDRO2G2uxABtngjw2rPFF+dcqJkTHZ30lU=
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -100,95 +144,37 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] arm64: TOCTOU race on mmap_rnd_bits between mmap_base() and
-  stack setup
-- [Low] arm64: unmarked read of mmap_rnd_bits in STACK_RND_BITS min()
-  macro
---
+This series contains four fixes for tools/mm/page_owner_sort.c found
+with AddressSanitizer: an out-of-bounds read of non-terminated record
+text, an overlapping copy when stripping timestamps, a read before the
+start of a record in get_allocator(), and the use of stale or
+uninitialized data from ext_buf.
 
-commit 0c2eece9c297f992952dc90101c5bffed3342bc3
-Author: Ahmed Mohamed Sabri <ahmedsabri85@gmail.com>
+I am resending these patches as plain text because my mail client
+damaged the whitespace in the previous posting, which made the patches
+impossible to apply. The code is unchanged. Please disregard the
+previous posting.
 
-arm64: let stack randomization follow vm.mmap_rnd_bits
+Previous posting:
+https://lore.kernel.org/all/CAPRA58a1AfmwBwGMWMVSaa1bG+EzUx_QgifXTMgOuK=mJEf-JQ@mail.gmail.com/
 
-This commit changes arm64 STACK_RND_MASK for native tasks to follow
-vm.mmap_rnd_bits, capped two bits below mmap_rnd_bits_max, instead of a
-fixed 1GB range, and documents the behavior in vm.rst.
+Signed-off-by: Emir Faruk Topal <topalemirfaruk1@gmail.com>
+---
+Emir Faruk Topal (4):
+      tools/mm/page_owner_sort: NUL-terminate record text before remove_pattern()
+      tools/mm/page_owner_sort: use memmove() to strip the timestamp
+      tools/mm/page_owner_sort: avoid reading before the record in get_allocator()
+      tools/mm/page_owner_sort: reset the PFN line before reading each record
 
-Link: https://github.com/KSPP/linux/issues/279
+ tools/mm/page_owner_sort.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270102-b4-page-owner-sort-fixes-1ef71f613162
 
-> diff --git a/arch/arm64/include/asm/elf.h b/arch/arm64/include/asm/elf.h
-> index 5a0bd3d38b1a7..fe78c38ed9248 100644
-> --- a/arch/arm64/include/asm/elf.h
-> +++ b/arch/arm64/include/asm/elf.h
+Best regards,
+--  
+Emir Faruk Topal <topalemirfaruk1@gmail.com>
 
-[ ... ]
 
-> @@ -178,13 +179,19 @@ struct linux_binprm;
->  extern int arch_setup_additional_pages(struct linux_binprm *bprm,
->  				       int uses_interp);
-> =20
-> -/* 1GB of VA */
-> +/*
-> + * Native tasks follow vm.mmap_rnd_bits, whose minimum gives 1GB of VA. =
-Stay two
-> + * bits below its maximum, so that mmap_base() remains above the highest=
- PIE
-> + * load address (except at the maximum with 16K pages and 52-bit VA).
-> + */
-> +#define STACK_RND_BITS			min(mmap_rnd_bits, mmap_rnd_bits_max - 2)
-
-[Severity: Low]
-Should mmap_rnd_bits be read with READ_ONCE() here?
-
-Writes to /proc/sys/vm/mmap_rnd_bits update mmap_rnd_bits locklessly via
-WRITE_ONCE() in proc_int_conv(), so this plain load is a data race that
-KCSAN will flag.  Because min() expands via __careful_cmp_once() without
-volatile semantics, the compiler may also reload mmap_rnd_bits after the
-comparison and bypass the mmap_rnd_bits_max - 2 cap.
-
-> +
->  #ifdef CONFIG_COMPAT
->  #define STACK_RND_MASK			(test_thread_flag(TIF_32BIT) ? \
->  						0x7ff >> (PAGE_SHIFT - 12) : \
-> -						0x3ffff >> (PAGE_SHIFT - 12))
-> +						(1UL << STACK_RND_BITS) - 1)
->  #else
-> -#define STACK_RND_MASK			(0x3ffff >> (PAGE_SHIFT - 12))
-> +#define STACK_RND_MASK			((1UL << STACK_RND_BITS) - 1)
->  #endif
-
-[Severity: Medium]
-Can a concurrent write to vm.mmap_rnd_bits place the new stack below the
-region reserved by mmap_base()?
-
-STACK_RND_MASK was previously a compile-time constant, but now depends on
-mmap_rnd_bits and is evaluated twice during execve().  Between those two
-reads, setup_new_exec() drops exec_update_lock and cred_guard_mutex and
-runs exec_mm_put_old(), which can sleep.
-
-CPU0                                  CPU1
-load_elf_binary()
-  setup_new_exec()
-    arch_pick_mmap_layout()
-      mmap_base()
-        /* reads STACK_RND_MASK (18) */
-    exec_mm_put_old()
-                                      proc_dointvec_minmax()
-                                        proc_int_conv()
-                                          WRITE_ONCE(mmap_rnd_bits, 33)
-  randomize_stack_top(STACK_TOP)
-    /* reads STACK_RND_MASK (31) */   <-- stack below reserved gap
-
-When randomize_stack_top() observes a larger mask than mmap_base() reserved
-for, stack_top can land inside the RLIMIT_STACK + stack_guard_gap margin
-(so top-down mmaps block stack growth and trigger premature SIGSEGV) or
-below mm->mmap_base.  Snapshotting the stack randomization bound once per
-execve() would keep the reservation and stack placement consistent.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101110511.2901=
-389-1-ahmedsabri85@gmail.com?part=3D1
 
