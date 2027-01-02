@@ -1,108 +1,107 @@
 Received: from kanga.kvack.org (kanga.kvack.org [205.233.56.17])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A195606A683
-	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 11:45:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4EB90606A684
+	for <linux-mm@archiver.kernel.org>; Sat,  2 Jan 2027 11:45:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UsTjtjAC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVtk234z
 Received: by kanga.kvack.org (Postfix)
-	id 5C4146B05BC; Sat,  2 Jan 2027 06:45:32 -0500 (EST)
+	id 7E1E66B05BA; Sat,  2 Jan 2027 06:45:32 -0500 (EST)
 Received: by kanga.kvack.org (Postfix, from userid 40)
-	id 56DC16B05BA; Sat,  2 Jan 2027 06:45:32 -0500 (EST)
+	id 792986B05BB; Sat,  2 Jan 2027 06:45:32 -0500 (EST)
 X-Delivered-To: int-list-linux-mm@kvack.org
 Received: by kanga.kvack.org (Postfix, from userid 63042)
-	id 39CA76B05BC; Sat,  2 Jan 2027 06:45:32 -0500 (EST)
+	id 682866B05BE; Sat,  2 Jan 2027 06:45:32 -0500 (EST)
 X-Delivered-To: linux-mm@kvack.org
-Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
-	by kanga.kvack.org (Postfix) with ESMTP id B331F6B05B9
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 06:45:31 -0500 (EST)
-Received: from smtpin29.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay03.hostedemail.com (Postfix) with ESMTP id 39FF3A04B8
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	by kanga.kvack.org (Postfix) with ESMTP id 295776B05BB
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 06:45:32 -0500 (EST)
+Received: from smtpin13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id A899514034B
 	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 11:45:31 +0000 (UTC)
-X-FDA: 85611355662.29.350C5B1
+X-FDA: 85611355662.13.2E9D333
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	by imf06.hostedemail.com (Postfix) with ESMTP id 1DA5F180007
-	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 11:45:28 +0000 (UTC)
-Authentication-Results: imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UsTjtjAC;
+	by imf11.hostedemail.com (Postfix) with ESMTP id 8973240005
+	for <linux-mm@kvack.org>; Sat,  2 Jan 2027 11:45:29 +0000 (UTC)
+Authentication-Results: imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AVtk234z;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of devnull+topalemirfaruk1.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+topalemirfaruk1.gmail.com@kernel.org;
+	spf=pass (imf11.hostedemail.com: domain of devnull+topalemirfaruk1.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+topalemirfaruk1.gmail.com@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 ARC-Seal: i=2; a=rsa-sha256; d=hostedemail.com; s=arc-20220608; cv=pass;
 	t=1798890329;
-	b=gChqYxlAKZ9GqsxRbiHilsaw/ZoJTEqT0DbCZHu+RY40CtcG5kkzytUOJBXyoh7z6BGHFq
-	IkY+Pn/lg7/CCF0t18MRVVfqVTVgvjHZvjYi33xtWxzwUUpM9mHzm1OZy9sZwSfHWKYkwQ
-	SWDojkR069tz/cF0BQtLT9ViEMJOLfg=
+	b=aKHVMmoMdeQgKPhmFb4gpzi/x0SrI3LenPAUpiZgBQf9Ej/UqeOo3LJi1uk3NV2ZGqXzCO
+	A4UmG9++nvGfXuAskX1zeZXg3s21T2IJaqkdCYYT5awlUcGlTfgi90aQU7jlUkV1AWLqcw
+	ahfY/O9yA8Tkk+0P3rs+wb6w+wHG1/w=
 ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=hostedemail.com;
 	s=arc-20220608; t=1798890329;
 	h=from:from:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:in-reply-to:
-	 references:dkim-signature; bh=Zm7rjE1K2NNF0nuOShy/A32BDAkhLxu66LB2dXle7hk=;
-	b=T+wW6JGnDZjRYgud3XxYLBIS5Lz5v1FtxUUggGXR5m/bt0UQvd256kJjzuSbEFRITReoWJ
-	cOGzkxHwsLrkmFKvchbGcYvjjk3ijh61HalWLovZiiuPErmBWHlZSLtHC3KYHMmmR5atY8
-	IfalM162CYP8+/5zfOewt8A8Dd487iw=
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=vQ0QHWQhqQi2DwrY9n5Os831ntGIPqrRgUl/wV6aHN0=;
+	b=CUPvC35ouVOlKJP/IuOUgxAJ/v07D4THDmHKpRYDrotOCQrGxigRtkX+UG05PVEbxuwRmT
+	SBEDbbq8nWup5KpguWdSLh+C/AIUrlosmNUX8Mzku01sWgsdL04N6gUmsYh8snCOietjlF
+	sTyP9Dt+ltLE9Xh+RnnFcMGIAxMiSkQ=
 ARC-Authentication-Results: i=2;
-	imf06.hostedemail.com;
-	dkim=pass header.d=kernel.org header.s=k20260515 header.b=UsTjtjAC;
+	imf11.hostedemail.com;
+	dkim=pass header.d=kernel.org header.s=k20260515 header.b=AVtk234z;
 	dmarc=pass (policy=quarantine) header.from=kernel.org;
-	spf=pass (imf06.hostedemail.com: domain of devnull+topalemirfaruk1.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+topalemirfaruk1.gmail.com@kernel.org;
+	spf=pass (imf11.hostedemail.com: domain of devnull+topalemirfaruk1.gmail.com@kernel.org designates 172.234.252.31 as permitted sender) smtp.mailfrom=devnull+topalemirfaruk1.gmail.com@kernel.org;
 	arc=pass ("kernel.org:s=arc20260519:i=1")
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4010D412F2;
+	by sea.source.kernel.org (Postfix) with ESMTP id BF6E4443D2;
 	Sat,  2 Jan 2027 11:45:28 +0000 (UTC)
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798890328;
-	b=XoAGHblTM9fr60obVv4IhhImJMIyAz/rxORvQhOhnVio1QceYyu1U5IC5RYyej7zUKZI
-	 OUAQAuG+3O9fzKvkenuyxuDKDgfDeUPg8AKk5GN8MRniJINeoIkxqwBtf9liboX6mzZhx
-	 0R521/u2vo6YGfiV18vOL0Dib1g3zt7GEogORv0CPDZyI83F9hrv1yqLWJwSHOrS2edQX
-	 cBLn4myViEhYmNrJLjcERSRjXXBUHxMan9Qzd6I8ssFF3eMpvQlVjZSUF7JC3Qem34OnQ
-	 zgsY0d8+R93xcnPcmatHmsaubyN82B0U6mcxsd3l4ekeqiOCAVZDOTAHrTs4/s6C9zQ==
+	b=NJJuoVuqCk+/zRYTHgYHIlkxiNnFn1sWhibujxOeUY4YG4uLjN5RFUNoAPIEs5KAxiI4
+	 4O8lnao3hH/lVHXbDxZQ8wUOwUj5KWnNcJtENHbF/AJOFeytc5SUhr7yVja+yMbPqeICy
+	 wteUyT4rT9Rvsvm95MRQ+bd7NZWsSyhiBQGm0AGPyx1optXtfaA6mU8hpC0mBEXGFkcBI
+	 9PoJzCRRiIn2SJLVttWcuHsEYqCRSQCqprcT+Q84vKPZ2kR4gMW3+6gbVRE7sbTSQJGZW
+	 +sLUD/R3FcvuXGcTdc2MBEcEJBPWKlLskhykvmroC/Sc0nt34VZvP5zsq2xG2k93nTQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798890328;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=Zm7rjE1K2NNF0nuOShy/A32BDAkhLxu66LB2dXle7hk=;
-	b=na1uaZWgs/9v1eUxRtxUszb9elEa33b1bolO1cBPbbJuemboRe0IzvxmIa4VWYwb9W66
-	 KRM63+OFi0S6ax4T9Y8PKLXLvkxUWGAjPWcdxLff8dRjDpvl0GoylL5tVemM2nScBerdU
-	 b0pVcNj4+kLeX/CjzaO0pNlOO2fJUoVU9v4dw9FknUZxyKYEqsifW4jtSUPHXFZYvi0gc
-	 D6meeEUyPp6Z5SHr8O/coQJ0PEJEvOV1bS0zlRM3ooZNeiwyLYEx2VGEyoqDY9aU3uUb0
-	 gCzjo7jGxpzjKuhjWcPxtrEaoNfpSwoWpK+DFuj1J1pp7EWIUUQKNHO7hn8TRXawcIQ==
+	bh=vQ0QHWQhqQi2DwrY9n5Os831ntGIPqrRgUl/wV6aHN0=;
+	b=nAaZgEQVNeVAZC8r0o2aljCHMrQ4vHoNf0H/bGGt+aAKbzrt8BLEp7ZTWxyLiwk5wlIv
+	 /wRbpCdwu+XLhq6yuQ8YFpHJCR+5oJptxRrzJHiYxf56kWJVGV/p8ZxyzAZDenbBp3l0b
+	 2C9W9kgtUgpne2Lcoz4cQ7hsBBHfslvni19rsgWcjtqa5ZUxXxpZ1FzPNzG1HwTU8quTQ
+	 7xB/ZSLAInXN7E18FOO45B0BLcOiaaMkHiol4U7XGG+ZsGmzB6I8ld67Z9uaQJ2x1WdiK
+	 Esc7NJmgviMYUhulsBqRDsvIuLnS1XgfNSO/YRg/ByDBDcvMcCUIyTVe9C/kXjAZifQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A6B1F1F00A00;
-	Sat,  2 Jan 2027 11:45:27 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 377081F000E6;
+	Sat,  2 Jan 2027 11:45:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798890328;
-	bh=Zm7rjE1K2NNF0nuOShy/A32BDAkhLxu66LB2dXle7hk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=UsTjtjACF+125YvljZtZhni4hnDeg1smHk61D29GE363THBzNARrvoG9ThEPNI0OI
-	 iH67GoQk0gCIaHvsrxS+pih3ZUQKrcKQZJAQ0ZAgndg1NMmtJTDWaJbBE3OQfGdYGk
-	 2u+NLF1540VZPiM5WlMpmIieOt6JuGaAPIGyt9RJ6kzZgWMkhBq1M4610nJdc/6f6r
-	 j7X0bXl69M4z3Lket3bD9zz3P82gnemYmx+pHf52GhHBYOmSYXcpbyDQd4dIe4VXos
-	 fk5LN/OGwKwE5ZYbdNFCbgAUh2ybzqPzxBTPqOCbVDIksc7busOExsNihQf9k5bf0b
-	 AePrcjxvnO1Lg==
+	bh=vQ0QHWQhqQi2DwrY9n5Os831ntGIPqrRgUl/wV6aHN0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AVtk234zzY7ITg565MHgKNAcVyzx0f43LfytVsAKbLnEoCaNL6X/r2aXGWpt7zHGi
+	 hrYudsUbQoGS6jUK4q+eiez/6gE017HD2XD6GQNeLSr+l+lyH+CsD4tSDvqq+43zBF
+	 9wrofnVuLFj8KWiO/uf5nB943cukXOVVNLU6CDQz+Kh0KlJQLLXxqFqaFBBhME5xgk
+	 pBHizNnYSXOjMKxUNxSTGPZUd/5hkxO7nVKTdNO+CgfbC8v37/PeyAhjWl9afDbhbK
+	 HdvQu6aKEGR7XX1ZyMO9hg6fzO8LX2XSKRvUYej2LUFeERXjm48pxOFH3Im8MAZBUG
+	 H0bIf6PuvHH6w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A3E059562;
+	by lkml.kernel.org (Postfix) with ESMTP id C20395956C;
 	Sat,  2 Jan 2027 11:45:27 +0000 (UTC)
 From: Emir Faruk Topal via B4 Relay <devnull+topalemirfaruk1.gmail.com@kernel.org>
-Subject: [PATCH v2 0/4] tools/mm/page_owner_sort: fix memory handling bugs
-Date: Sat, 02 Jan 2027 14:45:26 +0300
-Message-Id: <20270102-b4-page-owner-sort-fixes-v2-0-98ae62354c64@gmail.com>
+Date: Sat, 02 Jan 2027 14:45:28 +0300
+Subject: [PATCH v2 2/4] tools/mm/page_owner_sort: use memmove() to strip
+ the timestamp
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAFbjOGsC/42NSw6CMBCGr0K6dkynkNa48h6GRalTqBFKOogaw
- t0teAGX3/9cBFMKxOJcLCLRHDjEIYM6FMJ1dmgJwi2zUFIZiVJBU8FosxxfAyXgmCbw4U0MSN6
- g11iiViLXx0S7kdvX+sf8bO7kpm1vS3SBp5g++/eMW+6PmxlBQmMrb5w+Ga3KS9vb8Di62It6X
- dcvZUcFiNIAAAA=
-X-Change-ID: 20270102-b4-page-owner-sort-fixes-1ef71f613162
+Message-Id: <20270102-b4-page-owner-sort-fixes-v2-2-98ae62354c64@gmail.com>
+References: <20270102-b4-page-owner-sort-fixes-v2-0-98ae62354c64@gmail.com>
+In-Reply-To: <20270102-b4-page-owner-sort-fixes-v2-0-98ae62354c64@gmail.com>
 To: vbabka@kernel.org, akpm@linux-foundation.org, hannes@cmpxchg.org, 
  david@kernel.org
 Cc: caoyixuan2019@email.szu.edu.cn, linux-mm@kvack.org, audra@redhat.com, 
@@ -110,32 +109,32 @@ Cc: caoyixuan2019@email.szu.edu.cn, linux-mm@kvack.org, audra@redhat.com,
  mhocko@suse.com, brendan.jackman@linux.dev, liam@infradead.org, 
  rppt@kernel.org, aquini@redhat.com
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798890327; l=1202;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798890327; l=1402;
  i=topalemirfaruk1@gmail.com; s=20270102; h=from:subject:message-id;
- bh=ZVpYc7MjjtLI2szVDE4DQvwZ4E2+4RDN0QzOrneMgLc=;
- b=CPr3bYd4FEyV15O5COU9tH07ixPCNpIH39xJYIrY+0PTwwqBwKbtpJpuP7AiSS4lnKN9aY2O8
- 8N6jIhlRvVJA4CWnDN9B1+pAlu7JW5CDEU5n6EnHq0xlORr3vilWBsa
+ bh=6wGtqVeJH+KTxm/OQptx4z4hRN/H/GGgf4rLWq9BmEM=;
+ b=jHfFRfXA0ZFrdJ9G54h1o+y3nYv6ABglycPSj5A3iLoyB9eNRZoxglXpb9BoSgAPyKP+niuTm
+ zXUwe3GdDw7Cdp25qlLt5ueud8sPBNtQc8YSV4ac6J45yHxTFcOoLzb
 X-Developer-Key: i=topalemirfaruk1@gmail.com; a=ed25519;
  pk=sJyGqxY2+7IhwfepHMbk+wkQRiIqWUk3jbsPfB4XWlc=
 X-Endpoint-Received: by B4 Relay for topalemirfaruk1@gmail.com/20270102
  with auth_id=2091
 X-Original-From: Emir Faruk Topal <topalemirfaruk1@gmail.com>
 Reply-To: topalemirfaruk1@gmail.com
-X-Rspamd-Server: rspam02
+X-Rspamd-Server: rspam11
 X-Rspam-User:
+X-Stat-Signature: oafykh9gucg1ubmiooo857wpzpxdy7n3
 X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FREEMAIL_REPLYTO_END_DIGIT,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
-X-Stat-Signature: 9p6s6ehibknm8no5sm347q8191j9r7wp
-X-Rspamd-Queue-Id: 1DA5F180007
-X-HE-Tag: 1798890328-202790
-X-HE-Meta: U2FsdGVkX18HIOknBP8M/SRdNU5iW8EQhC25+JUOmvIltDnuZ5Q20xGKysNtguHN+9uBw/MT6p7By2tbKwF4YjCmHhLXry+JtXP9K0BDzIuvhVbrhcM95bZRrpu+KIcOxPktEygzV5t1ClcCAZMhnmjcxmXPM8QyeIKiJUxr+UbDSzGkTjudxd+Fv8iFAsp1Q4DpI+6+/9eknn2xJFCyWspdnxhAM0TccksczBsGk8toCkA9JzY4SSZ3IV5QT6QVRjr6rKiJDAszKFqX8LiLqM6ZWkKMt7g+vyVGTgd3+jQ5Ya5wjG+qMxlCV3bMfOTLsLJSul2Brv5u0lt6pKUWgnDFWq8AdC356jehFgovpJ05H01N0fF2rimb9EGO/tlu0Mf40xPDj5XMd9cvTdt+WH8fwaVYTD3fBONjp81sskZ5JmKVu6Vu9IuKTbh6pFC4K9PX9jMffR+3xQJjWuMpA0/E5IZibEdz6IBdt13eW0Xm11szCXGBEqV1lv/MS9+KuAnstUtSlTeTdLkmy9wuXyeJ9MJV1PWLgb0FoFCdYqLxfRgaeU0cl1Xs6DABlRqhr+cn1CPg8x3bAa3hWdNdyE8KMPwr3kCrmWf2YYIK8dXreFgkDBSFbFRwVc72kSWDOlN9XJwZa2+gMh305O4ZnRfLuu847SgSTNWT56XH7fOjWLLQhPEVKB6c1jqNoZF2P31ZDVJdfpxXkFlwMelQMVgBuYcQ2WjWeHF/wE9jNIUxxaN/xa2li9LGnyNcKpTlEr5bLrMEK3AMcG91z81e+M7NaeNu0SKqKk17YVT0y/oP0uZtD9RYVj2AdviSGzzJMR6VzoPLaw74DMXb0KQfmeFTl5HPR2V9EL9ruUodmEDodSFZpZLULBRCjmrAq7eNa42IyPhIQiNSZ+1YB9sOjFW2mjvqNU9egssOywaYRddTPMK4niplREfIKWhn5F+rDRcmU0GkufC2ogqSJw5
- J66GiB5S
- oL+HgKjsfvw/Tnep8eVNRFyzcCod7Y/qjGrZjMMZvbzsRhHi6vwqOnGxmJLnQcFQWkXnBEkh78m47Gq3AdV7gzcGUOPRNR/xChjoycjv4luqfOJL7nP0rm+bdaPiFXQ0QYaotNpyzV0bofIFRMGd9dFMJBf8mpJdIhcP4iFx1Na1u5pHcK0vlX1NF/kTm4/Jg5mvd9ccBrkXPnNRWxC8QJerHH/KZj0Qlllp+s9+7u2IV/Sj0E3hOIXC5rsSwmUVejptOmfOKGFVm7zNq9x0/q6ikKFw1AOFw7oe/UFRWbWgbEvzHMFy5+uLaglLS9OyPLPkclqFMKfqGhzt/QybEACmHv+SMu4QuxVfJ0IVIe2MKjloDNUQnq4jLA3KYQbdTfUb9G8aqul8wgvKRlj38C8HaQ/gyzkWpE+KSKQfrFRcpyYdTg2w4FdJcGaUuhGiIcbzk8zASrBjlx7WrX7bSFw3GqIIsf3W4B1lUf69UKHbgdWKDGAjNiW0g+SJ+9Z8uUXWhirXTq0Ak5re8FIMN31tBW+/x5gRW+MELdD26qjX73DDAHpa+5oni+BK2Iwe7cH4NavkEclR/3H163JbYG4ageuZz8diQtMa4zwkW0daHMcDTUFD7ODeoI+8FFB8CDrEN1oUZUQ3mLNK77LxvaBOIkoag9HyccxtN9Wec34kWHCZL+1nOS/kI+ck3teDTqZJnVMBstwcLs5VzdGrDGRdxymHPSGy8uKegn35XsgA1KHX3obYnZDzvQJ/Qkwc+PA7ob8SQUN3dPjdHPicRX+ArdNHnun/tMyjNN7yj2WfUlVQ9AYtg9QtqTZiYRftHSJ/bsoejsmELY8M3FTJTthiYMTp5r6Qrvx0UJ57sFZEkMvxJscMHYUOSgQuCPOsPeRMUKWQsUeuDxNWBHzWlnHkIggWrrRz63S4xN2fDPu0pGPromfAr0rq0+lkEtaX7mpuC0BQXGBtOxz1MlwXBRCP8XeSB
- qY7BMYaX
- I1+Z2RCUix4Ifhsg9kYNowK0A3/VNmGbe1eLcfYr0l7BRjtY7A1j0ejvcfjSbEAbQCAsaWBl6kbzNbAZtgKbFrG6Jo6O1PUO0aFF0UCcAKDb/OSEX33SmpsAQ7SL6YVFuRQBflFkO4TLVd4fsJIDDGuKTyG022cqsW/3nR0Ud3A=
+X-Rspamd-Queue-Id: 8973240005
+X-HE-Tag: 1798890329-727552
+X-HE-Meta: U2FsdGVkX1+XK9/Tn4FFSfo5NG2VTE7n9c+M2glslbQaWTwIqbNhN0OGMhnE+C458CWaRyBXt5JmW8TuMTGROEICGzZvrf9n8JGUE4GNLcmPO3cXHFguL9SwwNzE7ZKRbp7yd+hhAsDzFmGeTcbcvCsHBDBJpCrZo9nV/cVBcH0bwa1XaXbHLRAl34zbgACO3jPKurmRYhu3/LlsVbhAjKhkWNJr8BLYfXkZSPseSShLhPTaZaMdHWsNCQ7Y9U5FLIJzufIwICqGk13iC2ccKHFBjEYx+8naAqjmwOV1z/7MFbdGds2twYL6uIJgbDwifWyW7poNbUP0R8gIWAVvatolAMz2/WIr70F7FqQiQEqVjOiFR4FMo3beqezkitYYGwIFpbR38Rb9vSOnokVkeZqs9Sq1j79qzvG7uhvxFZxnqNRM/bwvMrlefv+sY9YT3tcfesG3kbVeJBFJvM4P2ah99Jm0ehGjUJPO1TXiAoqOolCo7u2lzcAMYl3qPGQmBnX4+isaAZ2rHO18eqMF7zxWP4nToBjPo5+E7TgApSzqAmDinpRACRhdkl35+NDnqfwAdeR0BBmKGxZxLDs1NILUo3dU19JrPQ5zAd0C7kQcr++g/QVqlXBy1kzZZaUq2VKM1krkhzy9Rj5aXqCeBq88OgpZ762DQOikD0YjQABFD9t3C+7zgcbcHpvjqTbUDAnq9Qn7lNL3k6M7QyfjOdH5oDbwqpBzsv6wi/bVjYxdKSFG4nt483wq28QgKH6hafVjdPqzrT84MzV1SvvMuHWKsRvZUF2qD3WU+ryE9jba27tAEs02rJcmNvUhKyqebVYX4I/zgFJPDyR1E4kvK0oYisdTf9oEfZwz4y2imONRDkjK0RtISci/Sp+J8NyEaBhSCbneXA2mJOnRcFysGYFMYmsTeOoYI2qazPalLJdIAD5dPgSkoGlHt6h0mZjhj7QiJnb0kWx0R8jclFv
+ YQEWD2+I
+ tLLc+/ACO5tc2aTBtdHi1CCi+NC0JjDMQm3jI7b9e+aljka8ohprOA8bbSiQdIXZ1UeLrA2ArOubB1ObzW7sWMMehQe6la3nPoq1QJdlDlMPIkZALwAFaZIs610G23vjgH4XCkCm/gGnCSfWawhszsefywlWyQXRhcVVkW+JEkHwEuOljVJn+eGD4HYhSs8PdaBcmvIl2wxX0wtpOrCd+H6pHSH3dRa0trOV9krLvHKiaAkeaKAACHF5TpQhQh/FgvZf/Pm/XyN1lSkH6ECIiyIXBUEYQrbksurtAaX95HEZ28CzOU6GPfGlr4A1V9TbAJaM+YYnoWkqEulVHxV9L1hZKQsD28vEtS1EbhEykFYO6JHibItlJm4f5ykUarBt4bjVHTg+Pj6dGORhfm3EKqlbKk0+nwvrw92jAnKFAYPt9oQgMHNnfcyOZkHgV7hAQ9pCKQDAHZD9y4ik7A2vmATmO/2MuuV89s01Us3r3BB+LBZ1TweRw7IQdl2zr41hFD4HXssJOHUWcRSTFQ3kRd47xV4F/f5zfxvD7HLJwxgUozSJQQvDweQ4hHGhyT24wnKSnSP7Ywz12ZvlSj5jD9tfmMM7VTueXzagpFJ8QE3bP7KKu77G3yuPf0XH+uaf8TtgiHpqT+mpX0mILKfGSI66RoSbbXsMaWbq98uRzGPQnDSO+w7ZT3Tfozx30paSvw+PUbjy+vR3/jGZLL0zjPKcIYHEkV1AxD7JIRkvs+troIx6M5H/2r++X1wfMU5ox/sJcF+lHYrWi2ibvvBtpnMi7Lb+hFsFk1tXtcEDJa326Zf7C7H4ttayhV8NWxpC5XxGZkU74AgVGm+O947vuJ9dV0N7A9ggeJoI8yD6bm0qSyc02LXPfQ5gZ/dO23VJu47nmy62znDxV646pAOveqxKwx+qBPdiL877anNGfpkHpbUIRorFy/sAhYw5Fs1GIWm2nLl4qz+xBcRskgoodbXqV6kqu
+ 3C8RCucB
+ XkX+503URyRIEyzQ+afCcCYm6IwzqE6wdwSOKY2bQz72KTQTYMSapuh3xXbXzJ6TrM+QDVniNo5NPTCizqv97BUDXTihzuYfxjV+nnA1si08ff6bO0m+8VB9I4MiRJtI
 Sender: owner-linux-mm@kvack.org
 Precedence: bulk
 X-Loop: owner-majordomo@kvack.org
@@ -144,34 +143,46 @@ List-Subscribe: <mailto:majordomo@kvack.org>
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series contains four fixes for tools/mm/page_owner_sort.c found
-with AddressSanitizer: an out-of-bounds read of non-terminated record
-text, an overlapping copy when stripping timestamps, a read before the
-start of a record in get_allocator(), and the use of stale or
-uninitialized data from ext_buf.
+From: Emir Faruk Topal <linuxgundem@protonmail.com>
 
+remove_pattern() deletes the matched timestamp by copying the rest of
+the record over it.  The source and destination overlap, so memcpy() is
+undefined for this operation.
+
+The overlap is hidden until the record is NUL-terminated before
+remove_pattern() is called.  Once that is fixed, AddressSanitizer
+reports it on ordinary input:
+
+  ERROR: AddressSanitizer: memcpy-param-overlap: memory ranges
+  [0x...19ab,0x...1a2d) and [0x...19b4, 0x...1a36) overlap
+      #0 in memcpy
+      #1 in remove_pattern tools/mm/page_owner_sort.c:255
+      #2 in add_list tools/mm/page_owner_sort.c:598
+
+Use memmove(), which is defined for overlapping regions.
+
+Fixes: 63a150623a2b ("tools/mm: filter out timestamps for correct collation")
 Signed-off-by: Emir Faruk Topal <linuxgundem@protonmail.com>
 ---
-Changes in v2:
-- Update author and Signed-off-by email address; no code changes.
-v1: https://lore.kernel.org/linux-mm/20270102-b4-page-owner-sort-fixes-v1-0-ba4f7c687623@gmail.com/
+ tools/mm/page_owner_sort.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-Emir Faruk Topal (4):
-      tools/mm/page_owner_sort: NUL-terminate record text before remove_pattern()
-      tools/mm/page_owner_sort: use memmove() to strip the timestamp
-      tools/mm/page_owner_sort: avoid reading before the record in get_allocator()
-      tools/mm/page_owner_sort: reset the PFN line before reading each record
+diff --git a/tools/mm/page_owner_sort.c b/tools/mm/page_owner_sort.c
+index ff64315d03..81ec8192ca 100644
+--- a/tools/mm/page_owner_sort.c
++++ b/tools/mm/page_owner_sort.c
+@@ -252,7 +252,7 @@ static int remove_pattern(regex_t *pattern, char *buf, int len)
+ 	if (err != 0 || pmatch[1].rm_so == -1)
+ 		return len;
+ 
+-	memcpy(buf + pmatch[1].rm_so,
++	memmove(buf + pmatch[1].rm_so,
+ 		buf + pmatch[1].rm_eo, len - pmatch[1].rm_eo);
+ 
+ 	return len - (pmatch[1].rm_eo - pmatch[1].rm_so);
 
- tools/mm/page_owner_sort.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
----
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
-change-id: 20270102-b4-page-owner-sort-fixes-1ef71f613162
-
-Best regards,
---  
-Emir Faruk Topal <topalemirfaruk1@gmail.com>
+-- 
+2.47.3
 
 
 
